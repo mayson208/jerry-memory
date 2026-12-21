@@ -76,6 +76,16 @@ A voice-controlled, always-on PyQt5 HUD desktop companion powered by **Porcupine
 
 ---
 
+## Memory Engine
+
+A local search engine over this vault: heading-based chunks, SQLite keyword (BM25) plus vector search fused with RRF, and a token-budgeted result. Measured on a 40-question hand-labelled set: keyword search reaches Recall@5 0.94 on the test split; hybrid with a semantic embedder reaches 0.82. It cannot yet say "no answer". Usage, results table and limits: [`docs/ENGINE.md`](docs/ENGINE.md). MCP tool contract: [`docs/MCP.md`](docs/MCP.md).
+
+```
+python -m jerry_memory.cli search "how do I commit and push" -k 5
+```
+
+---
+
 ## Engineering Standards & Templates
 
 - **[Engineering Standards](07-Reference/Standards/README.md)** — Reusable [Definition of Done](07-Reference/Standards/DEFINITION_OF_DONE.md) and [Token Efficiency](07-Reference/Standards/TOKEN_EFFICIENCY.md) playbooks applied across repositories.
