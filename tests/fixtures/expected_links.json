@@ -1,0 +1,330 @@
+{
+  "included": [
+    "01-Projects/Boat-Shed",
+    "01-Projects/Index",
+    "01-Projects/KEEPER",
+    "01-Projects/Lighthouse",
+    "02-Research/Deep/Currents",
+    "02-Research/Index",
+    "02-Research/Tide-Tables",
+    "03-People/Keeper",
+    "04-Ideas/Broken-Frontmatter",
+    "04-Ideas/Empty",
+    "04-Ideas/Stub",
+    "Home"
+  ],
+  "excluded": [
+    "04-Reference/Private/Diary",
+    "04-Reference/Secret-Places"
+  ],
+  "links": [
+    {
+      "source": "01-Projects/Boat-Shed",
+      "line": 8,
+      "raw": "[[Lighthouse.md|the lamp project]]",
+      "path": "Lighthouse",
+      "anchor": null,
+      "alias": "the lamp project",
+      "is_embed": false,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Boat-Shed",
+      "line": 13,
+      "raw": "[[03-People/Keeper]]",
+      "path": "03-People/Keeper",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "03-People/Keeper",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Index",
+      "line": 3,
+      "raw": "[[Lighthouse]]",
+      "path": "Lighthouse",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Index",
+      "line": 4,
+      "raw": "[[Boat-Shed]]",
+      "path": "Boat-Shed",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/Boat-Shed",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Index",
+      "line": 5,
+      "raw": "[[Index]]",
+      "path": "Index",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/Index",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Lighthouse",
+      "line": 12,
+      "raw": "[[../03-People/Keeper|the keeper]]",
+      "path": "../03-People/Keeper",
+      "anchor": null,
+      "alias": "the keeper",
+      "is_embed": false,
+      "target": "03-People/Keeper",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Lighthouse",
+      "line": 12,
+      "raw": "[[Boat-Shed]]",
+      "path": "Boat-Shed",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/Boat-Shed",
+      "status": "resolved"
+    },
+    {
+      "source": "01-Projects/Lighthouse",
+      "line": 29,
+      "raw": "[[../02-Research/Tide-Tables#Spring Tides]]",
+      "path": "../02-Research/Tide-Tables",
+      "anchor": "Spring Tides",
+      "alias": null,
+      "is_embed": false,
+      "target": "02-Research/Tide-Tables",
+      "status": "resolved"
+    },
+    {
+      "source": "02-Research/Deep/Currents",
+      "line": 2,
+      "raw": "[[../../01-Projects/Lighthouse]]",
+      "path": "../../01-Projects/Lighthouse",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "02-Research/Deep/Currents",
+      "line": 3,
+      "raw": "[[../Tide-Tables|tides]]",
+      "path": "../Tide-Tables",
+      "anchor": null,
+      "alias": "tides",
+      "is_embed": false,
+      "target": "02-Research/Tide-Tables",
+      "status": "resolved"
+    },
+    {
+      "source": "02-Research/Deep/Currents",
+      "line": 3,
+      "raw": "[[../../../Outside]]",
+      "path": "../../../Outside",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": null,
+      "status": "dangling"
+    },
+    {
+      "source": "02-Research/Index",
+      "line": 3,
+      "raw": "[[Tide-Tables]]",
+      "path": "Tide-Tables",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "02-Research/Tide-Tables",
+      "status": "resolved"
+    },
+    {
+      "source": "02-Research/Index",
+      "line": 4,
+      "raw": "[[Deep/Currents]]",
+      "path": "Deep/Currents",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "02-Research/Deep/Currents",
+      "status": "resolved"
+    },
+    {
+      "source": "02-Research/Tide-Tables",
+      "line": 43,
+      "raw": "[[Boat-Shed\\|shed]]",
+      "path": "Boat-Shed",
+      "anchor": null,
+      "alias": "shed",
+      "is_embed": false,
+      "target": "01-Projects/Boat-Shed",
+      "status": "resolved"
+    },
+    {
+      "source": "03-People/Keeper",
+      "line": 4,
+      "raw": "[[KEEPER|alarm]]",
+      "path": "KEEPER",
+      "anchor": null,
+      "alias": "alarm",
+      "is_embed": false,
+      "target": "01-Projects/KEEPER",
+      "status": "resolved"
+    },
+    {
+      "source": "03-People/Keeper",
+      "line": 4,
+      "raw": "[[Beacon]]",
+      "path": "Beacon",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": null,
+      "status": "dangling"
+    },
+    {
+      "source": "Home",
+      "line": 3,
+      "raw": "[[01-Projects/Lighthouse|lamp project]]",
+      "path": "01-Projects/Lighthouse",
+      "anchor": null,
+      "alias": "lamp project",
+      "is_embed": false,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 3,
+      "raw": "[[Tide-Tables]]",
+      "path": "Tide-Tables",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "02-Research/Tide-Tables",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 4,
+      "raw": "![[01-Projects/Lighthouse#Wiring]]",
+      "path": "01-Projects/Lighthouse",
+      "anchor": "Wiring",
+      "alias": null,
+      "is_embed": true,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 4,
+      "raw": "[[#Quick Links]]",
+      "path": "",
+      "anchor": "Quick Links",
+      "alias": null,
+      "is_embed": false,
+      "target": "Home",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 10,
+      "raw": "[[01-Projects/Lighthouse\\|Lighthouse lamp]]",
+      "path": "01-Projects/Lighthouse",
+      "anchor": null,
+      "alias": "Lighthouse lamp",
+      "is_embed": false,
+      "target": "01-Projects/Lighthouse",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 11,
+      "raw": "[[Boat-Shed\\|Boat shed]]",
+      "path": "Boat-Shed",
+      "anchor": null,
+      "alias": "Boat shed",
+      "is_embed": false,
+      "target": "01-Projects/Boat-Shed",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 12,
+      "raw": "[[04-Reference/Secret-Places\\|Where keys live]]",
+      "path": "04-Reference/Secret-Places",
+      "anchor": null,
+      "alias": "Where keys live",
+      "is_embed": false,
+      "target": null,
+      "status": "excluded"
+    },
+    {
+      "source": "Home",
+      "line": 13,
+      "raw": "[[02-Research/Lost-Chart\\|Lost chart]]",
+      "path": "02-Research/Lost-Chart",
+      "anchor": null,
+      "alias": "Lost chart",
+      "is_embed": false,
+      "target": null,
+      "status": "dangling"
+    },
+    {
+      "source": "Home",
+      "line": 17,
+      "raw": "[[Index]]",
+      "path": "Index",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": null,
+      "status": "dangling"
+    },
+    {
+      "source": "Home",
+      "line": 18,
+      "raw": "[[Keeper]]",
+      "path": "Keeper",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "03-People/Keeper",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 18,
+      "raw": "[[KEEPER]]",
+      "path": "KEEPER",
+      "anchor": null,
+      "alias": null,
+      "is_embed": false,
+      "target": "01-Projects/KEEPER",
+      "status": "resolved"
+    },
+    {
+      "source": "Home",
+      "line": 19,
+      "raw": "![[harbor-map.png]]",
+      "path": "harbor-map.png",
+      "anchor": null,
+      "alias": null,
+      "is_embed": true,
+      "target": null,
+      "status": "excluded"
+    }
+  ]
+}
