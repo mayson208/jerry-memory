@@ -52,8 +52,15 @@ Remaining:
    `main()` and `memory_loader_tokens` are untested until the engine exists: fix what breaks.
 2. Tune only on dev; report test once.
 
-### P3 MCP: after P1
-Build `mcp_server.py` from `docs/MCP.md`, including its list of tests.
+### P3 MCP: done (code + tests), not yet registered
+Done: `src/jerry_memory/mcp_server.py` (mcp 2.x `MCPServer`, stdio, `python -m
+jerry_memory.mcp_server`), `tests/test_mcp_server.py` (every item in MCP.md's test list). Verified:
+`python scripts/verify.py` -> ruff, mypy clean; 244 passed, 3 skipped (2 symlink tests need Windows
+symlink privilege; a junction test covers the same check). Choices: a missing `06-Sessions` is an
+error (not created); blank-only summary or items are refused; tools are `async` so SQLite stays on
+the event-loop thread.
+Next: Rachel registers the server (snippet at the end of `docs/MCP.md`) and tries one live
+`search_memory` call; run the two symlink tests once in an elevated or Developer Mode shell.
 
 ### P4 Docs: after P2 and P3
 README section (usage, measured results with their limits, "lexical, not semantic" for the default).
