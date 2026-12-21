@@ -17,7 +17,6 @@ FILES = [
     ("05-Preferences/Claude-Rules.md", "PREFERENCES & CLAUDE RULES"),
     ("05-Preferences/Tech-Stack.md",   "TECH STACK"),
     ("01-Projects/JERRY.md",           "PROJECT: JERRY AI ASSISTANT"),
-    ("01-Projects/YouTube-AI-Studio.md", "PROJECT: YOUTUBE AI STUDIO"),
     ("04-Ideas/_INDEX.md",             "IDEAS & FUTURE PLANS"),
     ("06-Sessions/_INDEX.md",          "SESSION LOG INDEX"),
 ]
