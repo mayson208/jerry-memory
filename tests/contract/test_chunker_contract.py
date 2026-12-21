@@ -12,8 +12,6 @@ from jerry_memory.chunker import chunk_note, make_chunk_id, normalize_text, pars
 from jerry_memory.tokens import ApproxTokenCounter
 from jerry_memory.types import Chunk
 
-pytestmark = pytest.mark.xfail(strict=False, reason="awaiting P1 implementation")
-
 
 def chunks_of(text: str, **limits: int) -> list[Chunk]:
     return chunk_note(parse_note("Dir/Name", text.encode("utf-8")), ApproxTokenCounter(), **limits)
@@ -82,7 +80,9 @@ def test_oversized_table_splits_between_rows_and_long_lines_stay_whole() -> None
 
 def test_tiny_section_merges_only_below_the_previous_parent() -> None:
     long = "w" * 200
-    chunks = chunks_of(f"# T\n\n{long}\n\n## A\n\n### A1\n\n{long}\n\n### A2\n\ntiny\n\n## B\n\nb\n")
+    chunks = chunks_of(
+        f"# T\n\n{long}\n\n## A\n\n### A1\n\n{long}\n\n### A2\n\ntiny\n\n## B\n\nb\n"
+    )
     assert [c.heading_path for c in chunks] == [(), ("A", "A1"), ("B",)]
     assert chunks[1].covered_headings == (("A", "A1"), ("A", "A2"))
     assert chunks[1].text.endswith("\n\n### A2\n\ntiny")

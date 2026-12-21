@@ -9,8 +9,8 @@ class ApproxTokenCounter:
     @property
     def name(self) -> str:
         """Always ``"approx-chars/4"``."""
-        raise NotImplementedError
+        return "approx-chars/4"
 
     def count(self, text: str) -> int:
         """Approximate number of tokens in ``text``."""
-        raise NotImplementedError
+        return (len(text) + 3) // 4
