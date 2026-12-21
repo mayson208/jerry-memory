@@ -77,7 +77,7 @@
 
 ## Memecoin Trading — Axiom / Solana
 
-*Researched 2026-03-27 — comprehensive deep dive, 16 notes*
+*Researched 2026-03-27 — comprehensive deep dive, 20 notes*
 
 | File | What's In It |
 |------|-------------|
@@ -98,6 +98,8 @@
 | [[Memecoin-Trading/14-KOL-Calls\|14 · KOL Calls]] | How to use without getting rugged, legit vs predatory |
 | [[Memecoin-Trading/15-Timing-The-Market\|15 · Timing the Market]] | Best hours (3PM–7PM EST), days, momentum signals |
 | [[Memecoin-Trading/16-Cheat-Sheet\|16 · Cheat Sheet ⭐]] | Everything at a glance — start here every session |
+| [[Memecoin-Trading/17-Market-Moving-Accounts\|17 · Market-Moving Accounts]] | High-signal accounts and catalysts to track |
+| [[Memecoin-Trading/18-Video-Notes-VPw5ad-791E\|18 · Video Notes]] | Distilled strategy notes from video breakdown |
 | [[Memecoin-Trading/19-Bundled-Launch-Strategy\|19 · Bundled Launch Strategy]] | Insider multi-wallet bundling — detection tools, ride FOMO vs wait for dump strategies |
 
 ---

@@ -11,14 +11,15 @@ import os
 from pathlib import Path
 from datetime import datetime
 
-VAULT_PATH = Path(r"C:\Users\Rachel\Desktop\JERRY-MEMORY")
+VAULT_PATH = Path(__file__).resolve().parent
 
 FILES = [
-    ("preferences.md", "PREFERENCES & RECURRING INSTRUCTIONS"),
-    ("projects.md",    "PROJECTS"),
-    ("people.md",      "PEOPLE"),
-    ("ideas.md",       "IDEAS & FUTURE PLANS"),
-    ("session-log.md", "SESSION LOG"),
+    ("05-Preferences/Claude-Rules.md", "PREFERENCES & CLAUDE RULES"),
+    ("05-Preferences/Tech-Stack.md",   "TECH STACK"),
+    ("01-Projects/JERRY.md",           "PROJECT: JERRY AI ASSISTANT"),
+    ("01-Projects/YouTube-AI-Studio.md", "PROJECT: YOUTUBE AI STUDIO"),
+    ("04-Ideas/_INDEX.md",             "IDEAS & FUTURE PLANS"),
+    ("06-Sessions/_INDEX.md",          "SESSION LOG INDEX"),
 ]
 
 DIVIDER = "=" * 70
