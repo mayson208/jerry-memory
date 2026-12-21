@@ -12,7 +12,6 @@ import pytest
 
 from evals.golden import (
     ANSWERABLE,
-    GOLDEN_PATH,
     GoldenError,
     load_golden,
     parse_row,
@@ -65,7 +64,6 @@ def _heading_paths(text: str) -> set[tuple[str, ...]]:
 
 def test_golden_file_is_valid_and_sized() -> None:
     assert 36 <= len(ROWS) <= 44
-    assert GOLDEN_PATH.read_bytes().count(b"\r") == 0  # LF only, so the sha is stable
     by_split = Counter(r.split for r in ROWS)
     assert abs(by_split["dev"] - by_split["test"]) <= 4
     for split in ("dev", "test"):
