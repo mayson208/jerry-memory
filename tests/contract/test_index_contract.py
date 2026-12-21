@@ -18,8 +18,6 @@ from jerry_memory.store import Store
 from jerry_memory.tokens import ApproxTokenCounter
 from jerry_memory.types import EmbedderUnavailableError, SyncReport
 
-pytestmark = pytest.mark.xfail(strict=False, reason="awaiting P1 implementation")
-
 
 def open_store(vault: Path, dim: int = 64) -> Store:
     return Store(Config.for_vault(vault).db_path, f"hashing-v1-{dim}", dim)
@@ -183,6 +181,7 @@ def test_incremental_sync_equals_a_rebuild(vault_copy: Path, tmp_path: Path) -> 
             assert snapshot(store) == snapshot(fresh)
 
 
+@pytest.mark.xfail(strict=False, reason="awaiting P1 implementation")
 def test_default_index_location(vault_copy: Path) -> None:
     with Searcher(Config.for_vault(vault_copy)) as searcher:
         searcher.sync()

@@ -6,6 +6,7 @@ import hashlib
 import math
 import re
 from collections.abc import Iterable, Sequence
+from itertools import pairwise
 from typing import Any
 
 import numpy as np
@@ -55,7 +56,7 @@ class HashingEmbedder:
         """See :class:`~jerry_memory.types.Embedder`."""
         words = _WORD.findall(text.lower())
         features = [(word, 1.0) for word in words]
-        features += [(f"{a} {b}", 0.5) for a, b in zip(words, words[1:], strict=False)]
+        features += [(f"{a} {b}", 0.5) for a, b in pairwise(words)]
         vector = np.zeros(self._dim, dtype=np.float64)
         for feature, weight in features:
             digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8).digest()
@@ -100,7 +101,8 @@ class FastEmbedEmbedder:
 
     def embed_query(self, text: str) -> FloatMatrix:
         """Uses the model's query encoding, which differs from the document one."""
-        return self._normalised(self._model.query_embed(text), 1)[0]
+        vector: FloatMatrix = self._normalised(self._model.query_embed(text), 1)[0]
+        return vector
 
     def _normalised(self, vectors: Iterable[Any], count: int) -> FloatMatrix:
         matrix = np.asarray(list(vectors), dtype=np.float64).reshape(count, self.dim)
