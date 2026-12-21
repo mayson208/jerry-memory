@@ -48,5 +48,6 @@
 | [[07-Reference/Installed-Tools\|Installed Tools]] | Python 3.12 · Node 24 · FFmpeg 8.1 · GitHub CLI 2.88 |
 | [[07-Reference/API-Key-Locations\|API Key Locations]] | Where all keys live |
 | [[07-Reference/Standards/README\|Engineering Standards]] | Definition of Done & Token Efficiency guidelines |
+| [[07-Reference/GitHub-Portfolio-Review\|GitHub Portfolio Review]] | AI Engineering strengths, weaknesses & career roadmap tracker |
 | [[08-Templates/Project-Starter/CLAUDE\|Project Starter Template]] | Reusable `CLAUDE.md` and `docs/` scaffold for new repos |
 | [[03-People/Jerry\|Jerry (the person)]] | Friend whose voice will be cloned |
