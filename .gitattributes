@@ -1,0 +1,2 @@
+# Keep fixture bytes exact: one note is CRLF on purpose.
+tests/fixtures/mini_vault/** -text

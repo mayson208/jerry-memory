@@ -1,0 +1,511 @@
+{
+  "notes": [
+    {
+      "note_id": "01-Projects/Boat-Shed",
+      "title": "Boat Shed",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "46d995627b2fda515c503897defb76b9b3c6f0e917c1c6eec49c7c94ac63608d"
+    },
+    {
+      "note_id": "01-Projects/Index",
+      "title": "Projects Index",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "2f53933957da27858938f575249abddf76cadfe41b4dfd4c0b29a3f115b83d8b"
+    },
+    {
+      "note_id": "01-Projects/KEEPER",
+      "title": "KEEPER Alarm",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "0a898e630c8a9a826cdf825df6664845645d733476e942ae1a201984eb77cd19"
+    },
+    {
+      "note_id": "01-Projects/Lighthouse",
+      "title": "Lighthouse Lamp",
+      "tags": [
+        "project",
+        "lamp"
+      ],
+      "aliases": [
+        "The Lamp",
+        "Beacon"
+      ],
+      "body_start_line": 9,
+      "content_hash": "c69aad66c4f0e3f5aa025b5a2fecc20bca6f2f41a71313b829264fcc1ab5c7ab"
+    },
+    {
+      "note_id": "02-Research/Deep/Currents",
+      "title": "Late Title",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "8c62d2ef5bb41ac56f70149ca59f5eae5e70ee669d3fb3798de8c4c9c4ef5e19"
+    },
+    {
+      "note_id": "02-Research/Index",
+      "title": "Research Index",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "44305244c6614859ad176debd87ac1eab1272211ee36102a2955dfb605937f20"
+    },
+    {
+      "note_id": "02-Research/Tide-Tables",
+      "title": "Tide Tables",
+      "tags": [
+        "research",
+        "tides"
+      ],
+      "aliases": [
+        "Tides"
+      ],
+      "body_start_line": 5,
+      "content_hash": "7c9851c517e73480034e4f848bee71fb3db9d86f51d9e601fcfa349c3ae56a81"
+    },
+    {
+      "note_id": "03-People/Keeper",
+      "title": "The Keeper",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "2556a641486dfff9001edf0d2ea2cfcaa7c7bbc09f19ddb4aa5cd40251c74c28"
+    },
+    {
+      "note_id": "04-Ideas/Broken-Frontmatter",
+      "title": "Broken Frontmatter",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "f234fa36378dcc9b0640aaa461bdbd5663c578caf8fc9548017182fb05277541"
+    },
+    {
+      "note_id": "04-Ideas/Empty",
+      "title": "Empty",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "note_id": "04-Ideas/Stub",
+      "title": "Only a Title",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "0209b15229b0c043b8ed256b2bef4d661a9e364e698f313e1bc2ffa7e22ede0c"
+    },
+    {
+      "note_id": "Home",
+      "title": "Harbor Home",
+      "tags": [],
+      "aliases": [],
+      "body_start_line": 1,
+      "content_hash": "fcf89cabd27430f4acebe95533c16b27f0ac32adf9052086faf147725fc402b3"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "e0d28677567c2000",
+      "note_id": "01-Projects/Boat-Shed",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Boat Shed\n\nThis note is stored with Windows line endings so that chunk ids can be compared across systems.",
+      "start_line": 1,
+      "end_line": 3,
+      "token_count": 27
+    },
+    {
+      "chunk_id": "aecc16f4cda860ee",
+      "note_id": "01-Projects/Boat-Shed",
+      "heading_path": [
+        "Inventory"
+      ],
+      "covered_headings": [
+        [
+          "Inventory"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Boat Shed > Inventory\n\nTwo rowing boats, one dinghy with a cracked hull, and four life jackets hang on the north wall.\nThe dinghy repair is described in [[Lighthouse.md|the lamp project]] for no good reason at all.",
+      "start_line": 5,
+      "end_line": 8,
+      "token_count": 54
+    },
+    {
+      "chunk_id": "6269de37a5f2c360",
+      "note_id": "01-Projects/Boat-Shed",
+      "heading_path": [
+        "Rules"
+      ],
+      "covered_headings": [
+        [
+          "Rules"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Boat Shed > Rules\n\nAlways wear a life jacket on the water, and never take a boat out after the harbor bell has rung\ntwice. Report damage to [[03-People/Keeper]] the same day.",
+      "start_line": 10,
+      "end_line": 13,
+      "token_count": 44
+    },
+    {
+      "chunk_id": "7d838ec46e9b432b",
+      "note_id": "01-Projects/Index",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Projects Index\n\n- [[Lighthouse]]\n- [[Boat-Shed]]\n- [[Index]]",
+      "start_line": 1,
+      "end_line": 5,
+      "token_count": 15
+    },
+    {
+      "chunk_id": "90e943c098b6bcc1",
+      "note_id": "01-Projects/KEEPER",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "KEEPER Alarm\n\nA small alarm program that wakes the night watch. Its name differs from a person's note only by\nletter case, which must never matter to the operating system but always matter to link resolution.",
+      "start_line": 1,
+      "end_line": 4,
+      "token_count": 52
+    },
+    {
+      "chunk_id": "cbcfd0dfba64299c",
+      "note_id": "01-Projects/Lighthouse",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Lighthouse Lamp\n\nA synthetic project about keeping a rotating lamp lit through the winter storms, written only\nto exercise the chunker. It depends on [[../03-People/Keeper|the keeper]] and on [[Boat-Shed]].",
+      "start_line": 9,
+      "end_line": 12,
+      "token_count": 52
+    },
+    {
+      "chunk_id": "13488d884109597a",
+      "note_id": "01-Projects/Lighthouse",
+      "heading_path": [
+        "Setup",
+        "Linux"
+      ],
+      "covered_headings": [
+        [
+          "Setup",
+          "Linux"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Lighthouse Lamp > Setup > Linux\n\nInstall the controller, then run the start script from the tower room and wait for the green light.\n\n```bash\n# this is a comment, not a heading\n## neither is this\necho \"[[Fake-Link]]\"\n```",
+      "start_line": 16,
+      "end_line": 24,
+      "token_count": 55
+    },
+    {
+      "chunk_id": "687d4b4fdf0a4d61",
+      "note_id": "01-Projects/Lighthouse",
+      "heading_path": [
+        "Setup",
+        "Windows"
+      ],
+      "covered_headings": [
+        [
+          "Setup",
+          "Windows"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Lighthouse Lamp > Setup > Windows\n\nUse the service manager instead; the script is the same but the service must be registered by hand\nbefore the first start. Details are in [[../02-Research/Tide-Tables#Spring Tides]].",
+      "start_line": 26,
+      "end_line": 29,
+      "token_count": 55
+    },
+    {
+      "chunk_id": "c2ac72dd88b5475d",
+      "note_id": "01-Projects/Lighthouse",
+      "heading_path": [
+        "Wiring"
+      ],
+      "covered_headings": [
+        [
+          "Wiring"
+        ],
+        [
+          "Status"
+        ],
+        [
+          "Next"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Lighthouse Lamp > Wiring\n\nThe lamp takes twelve volts from the battery bank and the motor takes twenty-four, so there are two\nseparate fuses. Never swap them, because the motor fuse will not protect the lamp.\n\n##### Fuse colors\n\nRed is the lamp and blue is the motor. This H5 stays inside Wiring.\n\n## Status\n\nLit.\n\n## Next\n\n- [ ] Order spare bulbs ^bulbs",
+      "start_line": 31,
+      "end_line": 46,
+      "token_count": 89
+    },
+    {
+      "chunk_id": "3a27501fb82109b9",
+      "note_id": "02-Research/Deep/Currents",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Late Title\n\nCurrents have no title heading, so the file name is the title. The cold current runs south past the\nbreakwater every morning and turns at noon. Compare [[../../01-Projects/Lighthouse]] with\n[[../Tide-Tables|tides]], and note that [[../../../Outside]] leaves the vault.",
+      "start_line": 1,
+      "end_line": 3,
+      "token_count": 70
+    },
+    {
+      "chunk_id": "68f29bee2d4a1b23",
+      "note_id": "02-Research/Deep/Currents",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 1,
+      "text": "Late Title\n\nThe first H1 is the title even when text comes before it. This paragraph sits directly below that\ntitle, so its heading path is empty just like the text above, and only the ordinal differs.",
+      "start_line": 5,
+      "end_line": 8,
+      "token_count": 51
+    },
+    {
+      "chunk_id": "67530ef5d3ff762b",
+      "note_id": "02-Research/Deep/Currents",
+      "heading_path": [
+        "Second Top Heading"
+      ],
+      "covered_headings": [
+        [
+          "Second Top Heading"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Late Title > Second Top Heading\n\nA second H1 is an ordinary heading: it appears in the breadcrumb and in the heading path below. The\nwarm current is measured here every week with a drifting bottle and a stopwatch.",
+      "start_line": 10,
+      "end_line": 13,
+      "token_count": 54
+    },
+    {
+      "chunk_id": "4b5fab5d23fa163b",
+      "note_id": "02-Research/Deep/Currents",
+      "heading_path": [
+        "Second Top Heading",
+        "Bottle Method"
+      ],
+      "covered_headings": [
+        [
+          "Second Top Heading",
+          "Bottle Method"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Late Title > Second Top Heading > Bottle Method\n\nDrop the bottle at the pier, start the stopwatch, and stop it when the bottle passes the red buoy.\nDivide the distance by the time and write the speed in the log book.",
+      "start_line": 15,
+      "end_line": 18,
+      "token_count": 54
+    },
+    {
+      "chunk_id": "ef7904eb77835495",
+      "note_id": "02-Research/Index",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Research Index\n\n- [[Tide-Tables]]\n- [[Deep/Currents]]",
+      "start_line": 1,
+      "end_line": 4,
+      "token_count": 14
+    },
+    {
+      "chunk_id": "a2e9e52f8962f706",
+      "note_id": "02-Research/Tide-Tables",
+      "heading_path": [
+        "Spring Tides"
+      ],
+      "covered_headings": [
+        [
+          "Spring Tides"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Tide Tables > Spring Tides\n\nSpring tides happen shortly after a full or a new moon, when sun and moon pull along one line. The harbor floor is then dry at low water, and small boats must be moved to the outer mooring before the evening. Plan the move two days ahead.\n\nNeap tides follow about a week later. The range is small, the water stays calm around the piles, and it is the best time to inspect the ladder and the lower lamp cable. Bring the short rope and a dry cloth.\n\nThe table in the harbor office is corrected by hand. Pressure matters: a deep low can raise the water by thirty centimeters above the printed value, and a strong high can lower it by twenty. Wind from the north adds to both effects.\n\nThe small program below prints the correction. It is one code block with an empty line inside, so it must stay in one piece:\n\n```python\n# correction in centimeters\ndef correction(pressure_hpa: float) -> float:\n\n    return 1013.0 - pressure_hpa\n```\n\nWrite every correction into the log with the date, the pressure, and your initials. A correction without initials is ignored by the next watch, and the printed value is used instead.",
+      "start_line": 8,
+      "end_line": 25,
+      "token_count": 286
+    },
+    {
+      "chunk_id": "bef10c3f8d5e83bd",
+      "note_id": "02-Research/Tide-Tables",
+      "heading_path": [
+        "Spring Tides"
+      ],
+      "covered_headings": [
+        [
+          "Spring Tides"
+        ]
+      ],
+      "ordinal": 1,
+      "text": "Tide Tables > Spring Tides\n\nWhen the bell rings during a spring tide, stop all work on the ladder at once and walk back along the upper path. The lower path floods first.",
+      "start_line": 27,
+      "end_line": 27,
+      "token_count": 43
+    },
+    {
+      "chunk_id": "3acd3c9c4b9d20cf",
+      "note_id": "02-Research/Tide-Tables",
+      "heading_path": [
+        "Moorings"
+      ],
+      "covered_headings": [
+        [
+          "Moorings"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Tide Tables > Moorings\n\nDepth at each mooring at low water:\n\n| Mooring | Depth | Side | Check |\n| :--- | ---: | :--- | :--- |\n| Mooring 01 | 1.3 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 02 | 1.4 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 03 | 1.5 m | open water side | checked by watch 1 after the morning bell |\n| Mooring 04 | 1.6 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 05 | 1.7 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 06 | 1.8 m | open water side | checked by watch 1 after the morning bell |\n| Mooring 07 | 1.9 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 08 | 2.0 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 09 | 2.1 m | [[Boat-Shed\\|shed]] side | checked by watch 1 after the morning bell |\n| Mooring 10 | 2.2 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 11 | 2.3 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 12 | 2.4 m | open water side | checked by watch 1 after the morning bell |",
+      "start_line": 29,
+      "end_line": 46,
+      "token_count": 289
+    },
+    {
+      "chunk_id": "794ea4357ff7658d",
+      "note_id": "02-Research/Tide-Tables",
+      "heading_path": [
+        "Moorings"
+      ],
+      "covered_headings": [
+        [
+          "Moorings"
+        ],
+        [
+          "Sources"
+        ]
+      ],
+      "ordinal": 1,
+      "text": "Tide Tables > Moorings\n\n| Mooring 13 | 2.5 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 14 | 2.6 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 15 | 2.7 m | open water side | checked by watch 1 after the morning bell |\n| Mooring 16 | 2.8 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 17 | 2.9 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 18 | 3.0 m | open water side | checked by watch 1 after the morning bell |\n| Mooring 19 | 3.1 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 20 | 3.2 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 21 | 3.3 m | open water side | checked by watch 1 after the morning bell |\n| Mooring 22 | 3.4 m | open water side | checked by watch 2 after the morning bell |\n| Mooring 23 | 3.5 m | open water side | checked by watch 3 after the morning bell |\n| Mooring 24 | 3.6 m | open water side | checked by watch 1 after the morning bell |\n\n## Sources\n\nHarbor office, by hand.",
+      "start_line": 47,
+      "end_line": 62,
+      "token_count": 270
+    },
+    {
+      "chunk_id": "f28e8ab157a0291c",
+      "note_id": "03-People/Keeper",
+      "heading_path": [],
+      "covered_headings": [
+        [],
+        [
+          "Habits"
+        ],
+        [
+          "Contact"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "The Keeper\n\nThe keeper lives in the tower, prefers tea, and answers only to the bell. Asked about the\n[[KEEPER|alarm]], the keeper shrugs. Asked about the lamp, see [[Beacon]], which is an alias and\ndoes not resolve.\n\n## Habits\n\nWalks the upper path at dawn.\n\n## Contact\n\nRing twice.",
+      "start_line": 1,
+      "end_line": 13,
+      "token_count": 71
+    },
+    {
+      "chunk_id": "d8f1d88a867f252f",
+      "note_id": "04-Ideas/Broken-Frontmatter",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Broken Frontmatter\n\n---\ntags: [unclosed\n---\n\n# Broken Frontmatter\n\nThe YAML above does not parse, so the block is kept as body text and there are no tags.",
+      "start_line": 1,
+      "end_line": 7,
+      "token_count": 39
+    },
+    {
+      "chunk_id": "d858d9a5f432a338",
+      "note_id": "04-Ideas/Empty",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Empty",
+      "start_line": 1,
+      "end_line": 1,
+      "token_count": 2
+    },
+    {
+      "chunk_id": "e8da9f5a3b106da4",
+      "note_id": "04-Ideas/Stub",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Only a Title",
+      "start_line": 1,
+      "end_line": 1,
+      "token_count": 3
+    },
+    {
+      "chunk_id": "96471bb656443502",
+      "note_id": "Home",
+      "heading_path": [],
+      "covered_headings": [
+        []
+      ],
+      "ordinal": 0,
+      "text": "Harbor Home\n\nStart with the [[01-Projects/Lighthouse|lamp project]] or read [[Tide-Tables]] first.\nSee ![[01-Projects/Lighthouse#Wiring]] for the diagram and [[#Quick Links]] below.",
+      "start_line": 1,
+      "end_line": 4,
+      "token_count": 46
+    },
+    {
+      "chunk_id": "1ee47b018f4b53e7",
+      "note_id": "Home",
+      "heading_path": [
+        "Quick Links"
+      ],
+      "covered_headings": [
+        [
+          "Quick Links"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Harbor Home > Quick Links\n\n| Topic | Note |\n| :--- | :--- |\n| Lamp | [[01-Projects/Lighthouse\\|Lighthouse lamp]] |\n| Boats | [[Boat-Shed\\|Boat shed]] |\n| Keys | [[04-Reference/Secret-Places\\|Where keys live]] |\n| Old plan | [[02-Research/Lost-Chart\\|Lost chart]] |",
+      "start_line": 6,
+      "end_line": 13,
+      "token_count": 66
+    },
+    {
+      "chunk_id": "7ea216a100d98be7",
+      "note_id": "Home",
+      "heading_path": [
+        "Loose Ends"
+      ],
+      "covered_headings": [
+        [
+          "Loose Ends"
+        ]
+      ],
+      "ordinal": 0,
+      "text": "Harbor Home > Loose Ends\n\nThe bare name [[Index]] is ambiguous because two notes share it, so it must dangle, and\n[[Keeper]] is a person while [[KEEPER]] is a project: letter case decides which one is meant.\nThe picture ![[harbor-map.png]] is an attachment, and `[[Not-A-Link]]` is only code.",
+      "start_line": 15,
+      "end_line": 19,
+      "token_count": 73
+    }
+  ]
+}
