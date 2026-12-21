@@ -93,7 +93,9 @@ def measure(
     return out
 
 
-def summarize(outcomes: Sequence[RowOutcome], mode: str, split: str, category: str) -> dict[str, Any]:
+def summarize(
+    outcomes: Sequence[RowOutcome], mode: str, split: str, category: str
+) -> dict[str, Any]:
     """One ``runs`` entry. ``category`` is ``all`` or an answerable category."""
     group = [o for o in outcomes if category in ("all", o.row.category)]
     answerable = [o for o in group if o.row.relevant]
@@ -214,7 +216,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m evals.run_eval")
     parser.add_argument("--vault", type=Path, default=Path.cwd())
     parser.add_argument("--golden", type=Path, default=GOLDEN_PATH)
-    parser.add_argument("--reference", action="store_true", help="write evals/results/<date>-<id>.json")
+    parser.add_argument(
+        "--reference", action="store_true", help="write evals/results/<date>-<id>.json"
+    )
     args = parser.parse_args(argv)
 
     from jerry_memory.chunker import parse_note
