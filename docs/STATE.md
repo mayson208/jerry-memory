@@ -37,11 +37,21 @@ ID: P0 contracts · Status: in-progress (ruff, mypy and CI have not been run, se
 Rules: do not change signatures, `expected_*.json` or contract tests to make code pass. If one looks
 wrong, write an ADR note and report it. Run modules with `python -m`, never by path (ADR-0001).
 
-### P2 Eval Engineer (can start now, in parallel)
-1. Write `evals/golden.jsonl`, its loader and validator, and the metrics as pure functions with unit
-   tests on hand-made `Hit` lists. None of this needs the engine.
-2. After P1: the test that all labels resolve, then the runner and the first committed results.
-   Use only `Searcher` (`search`, `sync`, `store.chunks()`) and `types.py`.
+### P2 Eval Engineer
+Done (step 1, no engine needed): `evals/golden.jsonl` (40 rows: dev 20 / test 20; per split lookup 6,
+paraphrase 5, rule 3, multihop 3, unanswerable 3), `evals/golden.py` (loader, validator, label
+matching), `evals/metrics.py` (pure metrics), `evals/run_eval.py` (runner, `python -m evals.run_eval
+--vault . [--reference]`, not yet run against the real engine), `evals/fakes.py` (fake retrievers),
+`tests/evals/`. Verified: `python -m pytest -q tests/evals` -> 39 passed, 1 skipped. Guards: (b)
+metrics on hand-computed cases pass; (c) oracle scores 1.0 and fixed-wrong / seeded-random
+retrievers score 0 / <0.1, pass; (a) `test_every_label_resolves_to_a_chunk` SKIPS until P1 lands
+(chunker raises NotImplementedError), but `test_labelled_headings_exist_in_the_note_source` already
+checks every label heading against the note source.
+Remaining (after P1):
+1. Run `python -m pytest -q tests/evals`: (a) must now run, not skip. Fix any label it names.
+2. `python -m evals.run_eval --vault . --reference`; commit the file in `evals/results/`.
+   `main()` and `memory_loader_tokens` are untested until the engine exists: fix what breaks.
+3. Tune only on dev; report test once.
 
 ### P3 MCP: after P1
 Build `mcp_server.py` from `docs/MCP.md`, including its list of tests.
