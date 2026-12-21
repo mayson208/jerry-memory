@@ -7,7 +7,7 @@
 ---
 
 ## What It Is
-JERRY is Rachel's personal AI desktop assistant. Named after and inspired by her real friend Jerry. Voice-controlled, always-on HUD companion — eventually using a clone of the real Jerry's voice via ElevenLabs.
+JERRY is Rachel's personal AI desktop assistant. Named after her real friend Jerry — an offhand naming choice early on, not a deep tie to the person; a rename is on the table eventually. Voice-controlled, always-on HUD companion.
 
 ---
 
@@ -98,7 +98,7 @@ SILENCE_THRESHOLD=500
 - [x] hey_jerry.ppn auto-load system
 - [x] requirements.txt organized with version pins + pyttsx3
 - [ ] API keys filled in `.env`
-- [ ] Jerry's voice cloned in ElevenLabs → `ELEVENLABS_VOICE_ID` updated
+- [ ] TTS voice chosen → `ELEVENLABS_VOICE_ID` updated
 - [ ] hey_jerry.ppn downloaded from console.picovoice.ai
 - [ ] Full pipeline tested end-to-end
 
@@ -107,7 +107,7 @@ SILENCE_THRESHOLD=500
 ## Next Steps
 
 1. Fill in `.env` with real API keys (Anthropic, ElevenLabs, Porcupine)
-2. Clone Jerry's voice → see [[../04-Ideas/Jerry-Voice-Clone]]
+2. Pick a TTS voice → see [[../04-Ideas/Jerry-Voice-Clone]]
 3. Download `hey_jerry.ppn` from console.picovoice.ai → place in project root
 4. Run `pip install -r requirements.txt` → `python main.py`
 5. Test full pipeline: wake word → STT → Claude → ElevenLabs → UI response
@@ -116,5 +116,5 @@ SILENCE_THRESHOLD=500
 
 ## Related
 
-- [[../04-Ideas/Jerry-Voice-Clone]] — Voice cloning plan and ElevenLabs steps
+- [[../04-Ideas/Jerry-Voice-Clone]] — Voice selection options
 - [[../07-Reference/API-Key-Locations]] — Where to find/store all keys

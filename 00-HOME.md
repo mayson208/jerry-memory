@@ -13,7 +13,7 @@
 
 | Project | Status | Repo | Next Action |
 |---------|--------|------|-------------|
-| [[01-Projects/JERRY\|JERRY AI Assistant]] | 🟡 Built — needs API keys | [JERRYBOT](https://github.com/mayson208/JERRYBOT) | Fill `.env` → clone Jerry's voice → test |
+| [[01-Projects/JERRY\|JERRY AI Assistant]] | 🟡 Built — needs API keys | [JERRYBOT](https://github.com/mayson208/JERRYBOT) | Fill `.env` → pick a TTS voice → test |
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Idea | Status | Notes |
 |------|--------|-------|
-| [[04-Ideas/Jerry-Voice-Clone\|Jerry Voice Clone]] | 🔜 Soon | After API keys set — record 2–3 min, upload to ElevenLabs |
+| [[04-Ideas/Jerry-Voice-Clone\|JERRY Voice Selection]] | 🔄 Open | One-to-one clone of Jerry dropped — choosing a voice model instead |
 | [[04-Ideas/Discord-Bot\|Discord Bot]] | 💡 Someday | Auto-respond when specific person messages |
 
 ---
@@ -50,4 +50,4 @@
 | [[07-Reference/Standards/README\|Engineering Standards]] | Definition of Done & Token Efficiency guidelines |
 | [[07-Reference/GitHub-Portfolio-Review\|GitHub Portfolio Review]] | AI Engineering strengths, weaknesses & career roadmap tracker |
 | [[08-Templates/Project-Starter/CLAUDE\|Project Starter Template]] | Reusable `CLAUDE.md` and `docs/` scaffold for new repos |
-| [[03-People/Jerry\|Jerry (the person)]] | Friend whose voice will be cloned |
+| [[03-People/Jerry\|Jerry (the person)]] | Friend the project was named after |
