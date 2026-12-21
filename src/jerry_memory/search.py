@@ -2,12 +2,31 @@
 
 from __future__ import annotations
 
+import re
+from collections import Counter, defaultdict
 from collections.abc import Sequence
+from dataclasses import replace
 from types import TracebackType
+from typing import get_args
 
-from .config import DEFAULT_K, DEFAULT_MAX_PER_NOTE, DEFAULT_TOKEN_BUDGET, RRF_K, Config
+import numpy as np
+
+from .config import (
+    CANDIDATES_PER_RETRIEVER,
+    DEFAULT_K,
+    DEFAULT_MAX_PER_NOTE,
+    DEFAULT_TOKEN_BUDGET,
+    RRF_K,
+    Config,
+)
+from .embed import HashingEmbedder
+from .indexer import sync_index
 from .store import Store
-from .types import Embedder, Hit, SearchMode, SearchResult, SyncReport, TokenCounter
+from .tokens import ApproxTokenCounter
+from .types import Citation, Embedder, Hit, SearchMode, SearchResult, SyncReport, TokenCounter
+
+_WORD = re.compile(r"[^\W_]+")
+_MAX_QUERY_WORDS = 64
 
 
 def fts_query(text: str) -> str:
@@ -17,13 +36,18 @@ def fts_query(text: str) -> str:
     first 64, each in double quotes, joined by ``" OR "``. So operators, quotes, ``*``, ``:`` and
     ``-`` lose their meaning. No words gives ``""``.
     """
-    raise NotImplementedError
+    words = list(dict.fromkeys(_WORD.findall(text.lower())))[:_MAX_QUERY_WORDS]
+    return " OR ".join(f'"{word}"' for word in words)
 
 
 def rrf_fuse(rankings: Sequence[Sequence[str]], k: int = RRF_K) -> list[tuple[str, float]]:
     """Reciprocal rank fusion: each id scores the sum over rankings of ``1 / (k + rank)``, rank
     starting at 1. Best first, ties by id ascending."""
-    raise NotImplementedError
+    scores: defaultdict[str, float] = defaultdict(float)
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] += 1 / (k + rank)
+    return sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))
 
 
 def truncate_text(text: str, budget: int, counter: TokenCounter) -> str:
@@ -35,7 +59,24 @@ def truncate_text(text: str, budget: int, counter: TokenCounter) -> str:
     character. For (1) and (2) the prefix, right-stripped, must reach past the first
     ``"\\n\\n"``, so that a hit is never the bare breadcrumb. The result is right-stripped.
     """
-    raise NotImplementedError
+    if counter.count(text) <= budget:
+        return text
+    # Longest prefix that fits. Counts never decrease as text grows, so bisect.
+    fits, too_long = 0, len(text)
+    while too_long - fits > 1:
+        middle = (fits + too_long) // 2
+        if counter.count(text[:middle]) <= budget:
+            fits = middle
+        else:
+            too_long = middle
+
+    head, separator, body = text.partition("\n\n")
+    body_start = len(head) + len(separator) + len(body) - len(body.lstrip())
+    # Cutting after body_start leaves at least one character of the body.
+    before_space = [p for p in range(body_start + 1, fits + 1) if separator and text[p].isspace()]
+    sentence_ends = [p for p in before_space if text[p] == "\n" or text[p - 1] in ".!?"]
+    cut = (sentence_ends or before_space or [fits])[-1]
+    return text[:cut].rstrip()
 
 
 def pack_hits(
@@ -53,7 +94,23 @@ def pack_hits(
     alone exceeds the whole budget, return just that one, cut with :func:`truncate_text`, with
     ``truncated=True`` and its token count updated.
     """
-    raise NotImplementedError
+    if candidates and token_budget is not None and candidates[0].token_count > token_budget:
+        text = truncate_text(candidates[0].text, token_budget, counter)
+        return (replace(candidates[0], text=text, token_count=counter.count(text), truncated=True),)
+    chosen: list[Hit] = []
+    per_note: Counter[str] = Counter()
+    used = 0
+    for hit in candidates:
+        if len(chosen) >= k:
+            break
+        if per_note[hit.note_id] >= max_per_note:
+            continue
+        if token_budget is not None and used + hit.token_count > token_budget:
+            continue
+        chosen.append(hit)
+        per_note[hit.note_id] += 1
+        used += hit.token_count
+    return tuple(chosen)
 
 
 class Searcher:
@@ -71,10 +128,13 @@ class Searcher:
     ) -> None:
         """Defaults: ``HashingEmbedder()`` and ``ApproxTokenCounter()``. Opens the store; does
         not sync."""
-        raise NotImplementedError
+        self._config = config
+        self._embedder: Embedder = HashingEmbedder() if embedder is None else embedder
+        self._counter: TokenCounter = ApproxTokenCounter() if counter is None else counter
+        self.store = Store(config.db_path, self._embedder.embedder_id, self._embedder.dim)
 
     def __enter__(self) -> Searcher:
-        raise NotImplementedError
+        return self
 
     def __exit__(
         self,
@@ -82,15 +142,17 @@ class Searcher:
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
-        raise NotImplementedError
+        self.close()
 
     def close(self) -> None:
         """Close the store. Idempotent."""
-        raise NotImplementedError
+        self.store.close()
 
     def sync(self, *, force: bool = False) -> SyncReport:
         """Run ``indexer.sync_index`` with this searcher's parts."""
-        raise NotImplementedError
+        return sync_index(
+            self._config.vault_root, self.store, self._embedder, self._counter, force=force
+        )
 
     def search(
         self,
@@ -111,4 +173,64 @@ class Searcher:
         A query without words gives no hits, not an error. ``k``, ``token_budget`` or
         ``max_per_note`` below 1, or an unknown mode, raises ``ValueError``.
         """
-        raise NotImplementedError
+        if mode not in get_args(SearchMode.__value__):
+            raise ValueError(f"unknown search mode: {mode!r}")
+        limits = {"k": k, "token_budget": token_budget, "max_per_note": max_per_note}
+        for name, value in limits.items():
+            if value is not None and value < 1:
+                raise ValueError(f"{name} must be at least 1, got {value}")
+
+        self.sync()
+        candidates = self._candidates(query, mode, max(CANDIDATES_PER_RETRIEVER, k))
+        hits = pack_hits(
+            candidates, self._counter, k=k, token_budget=token_budget, max_per_note=max_per_note
+        )
+        return SearchResult(
+            query=query,
+            mode=mode,
+            hits=hits,
+            token_count=sum(hit.token_count for hit in hits),
+            token_budget=token_budget,
+            truncated=any(hit.truncated for hit in hits),
+            embedder_id=self._embedder.embedder_id,
+        )
+
+    def _candidates(self, query: str, mode: SearchMode, limit: int) -> list[Hit]:
+        """Every retrieved chunk as an untruncated hit, best first."""
+        match = fts_query(query)
+        if not match:
+            return []
+        fts = self.store.fts_search(match, limit) if mode != "vector" else []
+        vector = self._vector_search(query, limit) if mode != "fts" else []
+        fts_ids, vector_ids = [i for i, _ in fts], [i for i, _ in vector]
+        ranked = rrf_fuse([fts_ids, vector_ids]) if mode == "hybrid" else fts or vector
+        fts_ranks = {chunk_id: rank for rank, chunk_id in enumerate(fts_ids, start=1)}
+        vector_ranks = {chunk_id: rank for rank, chunk_id in enumerate(vector_ids, start=1)}
+        chunks = self.store.get_chunks([chunk_id for chunk_id, _ in ranked])
+        return [
+            Hit(
+                chunk_id=chunk_id,
+                note_id=chunk.note_id,
+                citation=Citation(
+                    f"{chunk.note_id}.md", chunk.heading_path, chunk.start_line, chunk.end_line
+                ),
+                covered_headings=chunk.covered_headings,
+                text=chunk.text,
+                token_count=chunk.token_count,
+                score=score,
+                fts_rank=fts_ranks.get(chunk_id),
+                vector_rank=vector_ranks.get(chunk_id),
+                truncated=False,
+            )
+            for chunk_id, score in ranked
+            # Absent if another process re-indexed the note since the lists were read.
+            if (chunk := chunks.get(chunk_id))
+        ]
+
+    def _vector_search(self, query: str, limit: int) -> list[tuple[str, float]]:
+        ids, matrix = self.store.vectors()
+        # float64, so that rounding hides any difference between BLAS builds.
+        cosines = matrix.astype(np.float64) @ self._embedder.embed_query(query).astype(np.float64)
+        scores = zip(ids, np.round(cosines, 6).tolist(), strict=True)
+        positive = [(chunk_id, score) for chunk_id, score in scores if score > 0]
+        return sorted(positive, key=lambda pair: (-pair[1], pair[0]))[:limit]

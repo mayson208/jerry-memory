@@ -14,8 +14,6 @@ from jerry_memory.search import Searcher, fts_query, pack_hits, rrf_fuse, trunca
 from jerry_memory.tokens import ApproxTokenCounter
 from jerry_memory.types import Citation, Hit, SearchMode
 
-pytestmark = pytest.mark.xfail(strict=False, reason="awaiting P1 implementation")
-
 MODES: list[SearchMode] = ["hybrid", "fts", "vector"]
 NASTY = ['"', "a AND", "NEAR(", "x* OR -y", "text:z", "it's (a) ^b", "NOT", "_", "{}[]", "", "\0é"]
 

@@ -11,8 +11,6 @@ import pytest
 from jerry_memory.chunker import parse_note
 from jerry_memory.links import extract_links, resolve_links, resolve_path
 
-pytestmark = pytest.mark.xfail(strict=False, reason="awaiting P1 implementation")
-
 
 def test_mini_vault_links(mini_vault: Path, expected_links: dict[str, Any]) -> None:
     got = []
