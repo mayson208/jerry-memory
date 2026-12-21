@@ -2,7 +2,7 @@
 
 > Keys are never stored here — only where to find them.
 
-## JERRY Bot (`C:\Users\Rachel\Desktop\Coding\jerry\.env`)
+## JERRY Bot (`<repo root>/.env` — see `.env.example`)
 
 | Service | Variable |
 |---------|----------|
