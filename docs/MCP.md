@@ -1,4 +1,4 @@
-# MCP server specification (Phase 3, not built)
+# MCP server specification (Phase 3)
 
 `src/jerry_memory/mcp_server.py`, official `mcp` SDK, stdio only, extra `[mcp]`. Decision: ADR-0008.
 
@@ -76,3 +76,14 @@ never touches `_INDEX.md`; the Stop hook does both.
 A forged envelope marker in a note; each limit; a symlinked session directory (skip where symlinks
 need privileges); append after the `memory_saver.py` template keeps its bytes; the same call twice;
 the tool is absent without the flag; no subprocess is started.
+
+## Registering in Claude Code
+
+Not registered by default. To add it (read-only tools only), from the vault root:
+
+```text
+claude mcp add jerry-memory -- C:\Users\Rachel\Desktop\JERRY-MEMORY\.venv\Scripts\python.exe -m jerry_memory.mcp_server --vault C:\Users\Rachel\Desktop\JERRY-MEMORY
+```
+
+Append `--enable-log-session` only if session logging is wanted; whatever it writes is pushed to
+GitHub by the Stop hook.
