@@ -216,6 +216,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m evals.run_eval")
     parser.add_argument("--vault", type=Path, default=Path.cwd())
     parser.add_argument("--golden", type=Path, default=GOLDEN_PATH)
+    parser.add_argument("--embedder", choices=("hashing", "fastembed"), default="hashing")
     parser.add_argument(
         "--reference", action="store_true", help="write evals/results/<date>-<id>.json"
     )
@@ -223,6 +224,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     from jerry_memory.chunker import parse_note
     from jerry_memory.config import Config
+    from jerry_memory.embed import get_embedder
     from jerry_memory.indexer import discover_notes
     from jerry_memory.search import Searcher
     from jerry_memory.tokens import ApproxTokenCounter
@@ -230,7 +232,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     vault = args.vault.resolve()
     rows = load_golden(args.golden)
     counter = ApproxTokenCounter()
-    with Searcher(Config.for_vault(vault), counter=counter) as searcher:
+    embedder = get_embedder(args.embedder)
+    with Searcher(Config.for_vault(vault), embedder=embedder, counter=counter) as searcher:
         searcher.sync()
         chunks = searcher.store.chunks()
         notes = [
