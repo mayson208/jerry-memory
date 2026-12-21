@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "bd5bbc2d15f412c7",
+        "id": "e79bd2cfd84ef16d",
         "type": "tabs",
         "children": [
           {
-            "id": "5e6be50e54591db4",
+            "id": "58af87856f4a16b8",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -177,8 +177,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "5e6be50e54591db4",
+  "active": "58af87856f4a16b8",
   "lastOpenFiles": [
+    "06-Sessions/2026-04-19.md",
     "02-Research/Memecoin-Trading/00-INDEX.md.tmp.20688.1774670597429",
     "02-Research/Memecoin-Trading/18-Video-Notes-VPw5ad-791E.md",
     "02-Research/memecoin-trading-research.md",
@@ -202,7 +203,6 @@
     "02-Research/YouTube-AI-Automation/12-Indus-Valley-Niche-Deep-Research.md",
     "07-Reference/codingnomads_spring_boot_sections9_10.md.tmp.3944.1774475790712",
     "02-Research/YouTube-AI-Automation/History-Video-Ideas.md",
-    "02-Research/viewmax_io_research.md.tmp.16708.1774406942597",
     "02-Research/ranking_shorts_research.md",
     "02-Research/viewmax_io_research.md",
     "02-Research/history_shorts_style_guide.md",
