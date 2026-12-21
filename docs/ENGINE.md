@@ -49,8 +49,7 @@ hybrid) at p50, measured on one Windows machine, reported but never used as a pa
 ## Known limits
 - **Small eval.** 17 answerable questions per split, so one question moves a score by about 6 points.
   Differences of a few points are noise.
-- **Keyword search beats hybrid** on this vault. Fusion weighting has not been tuned, and was not tuned
-  on the test split.
+- **Keyword search beats hybrid** on this vault. The cause (fusion weighting, embedder noise, or the small set) has not been investigated.
 - **No "nothing relevant" answer.** On the 3 unanswerable questions per split, every mode returned a
   hit (false-hit rate 1.0). Search always returns its best guess.
 - **Hand-labelled and vault-specific.** Results say nothing about other vaults.
