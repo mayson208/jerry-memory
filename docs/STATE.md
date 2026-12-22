@@ -40,9 +40,10 @@ CI, and registration (see "Next").
 - none
 
 ## Next task (exact)
-1. Answerability check (LLM judge): neither the BM25 floor (ADR-0012) nor the cross-encoder
-   (ADR-0013) separates "answers it" from "on topic, fact missing" (dev `unans-chosen-voice-id`
-   reranks at 5.68, above most answerable rows). Design an opt-in judge step, tuned on dev only;
-   needs Rachel's OK for any API cost.
+1. Answerability is handled by the calling model (commit 2d6cb13, tool description). Live check
+   2026-12-21 (Opus 5.5 via MCP, 8 questions): 5/5 "topic present, fact missing" questions answered
+   "not recorded", 3/3 answerable answered correctly. Caveat: one model, one run, and the prompt told
+   it to follow the description. Next engine task: show "N more results left out" when the budget
+   drops whole hits (BACKLOG), or an offline LLM-judge eval if Rachel OKs API cost.
 2. Rachel: review the 24 new golden rows; decide whether the MCP registration gets `--rerank`
    (test R@1 0.48 -> 0.67, ~250 ms per search). Then regenerate reference results.
