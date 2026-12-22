@@ -32,3 +32,14 @@ The red Brembo calipers on the model are a styling choice.
 - https://silodrome.com/ferrari-f40-patent-drawings/ (design patent D306,274)
 - https://commons.wikimedia.org/wiki/File:F40_Ferrari_20090509.jpg and other Commons F40 photos
 - https://www.ferrarichat.com/forum/threads/f40-brakes.79922
+
+## Studio lighting in Blender 5.3 (2026-12-22)
+
+`jerry/tools/blender/stage_f40.py`. What mattered:
+- Light linking: `light.light_linking.receiver_collection`; for emissive cards set the same on the mesh
+  object. Verify by rendering each linked group alone from above and measuring what it lights.
+- Long reflections show every ripple in a lofted body. Relaxing each cross-section toward its
+  neighbours (capped at 6 mm) fixed it.
+- Wheel brushes need far less power than body scrims (3 W against polished alloy), or rims turn white.
+- Khronos PBR Neutral keeps Rosso Corsa (#C80808) red.
+- The EXACT boolean can return an empty mesh on a grazing face; retrying with a 0.1 mm shift helps.
