@@ -29,8 +29,10 @@ The index lives in `.memory/index.db` (gitignored). `search` brings it up to dat
 
 ## Measured results
 `python -m evals.run_eval --vault . [--embedder fastembed] --reference`
-Golden set: 40 questions (20 dev, 20 test), 17 per split have an answer, 3 per split are deliberately
-unanswerable. Hand-labelled against the vault's own notes. Full data: `evals/results/`.
+Golden set: 64 questions (32 dev, 32 test), 26 per split have an answer, 6 per split are deliberately
+unanswerable (3 of them "topic present, fact missing"). Hand-labelled against the vault's own notes.
+Full data: `evals/results/`. The table below is the committed reference run on the earlier 40-row set;
+it is re-measured once Rachel has reviewed the new rows.
 
 Test split, Recall@k and MRR@10 (higher is better):
 
@@ -47,7 +49,7 @@ Cost: one search returns about 1,480 approx tokens, against 17,772 for loading t
 hybrid) at p50, measured on one Windows machine, reported but never used as a pass/fail gate.
 
 ## Known limits
-- **Small eval.** 17 answerable questions per split, so one question moves a score by about 6 points.
+- **Small eval.** 26 answerable questions per split, so one question moves a score by about 4 points.
   Differences of a few points are noise.
 - **Keyword search beats hybrid** on this vault. The cause (fusion weighting, embedder noise, or the small set) has not been investigated.
 - **No "nothing relevant" answer.** On the 3 unanswerable questions per split, every mode returned a

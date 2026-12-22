@@ -30,15 +30,19 @@ CI, and registration (see "Next").
 
 ## Unverified / gaps
 - CI has never run and Linux is untested — whoever opens the PR
-- Golden set not yet reviewed by Rachel (40 rows, `evals/golden.jsonl`) — Rachel
+- Golden set not yet reviewed by Rachel (64 rows; 24 added 2026-12-21, `evals/golden.jsonl`) — Rachel
 - Server registered (local scope); no live `search_memory` call from a real session yet — Rachel
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
-- Hybrid-hashing still below fts at R@1/MRR on test; golden set is small (17 per split) — BACKLOG
+- Hybrid-hashing still below fts at R@1/MRR on test; golden set is small (26 per split) — BACKLOG
 - Floor misses in-vault-topic unanswerable questions (test false-hit 0.67); floor is off by default; the local MCP registration passes `--min-score 8` (2026-12-21) — BACKLOG
 
 ## Open errors (exact messages)
 - none
 
 ## Next task (exact)
-1. Grow the golden set (Rachel reviews new rows) so small differences mean something.
+1. Answerability check: try a local cross-encoder reranker (fastembed `TextCrossEncoder`) as a
+   second-stage relevance gate, tuned on dev only. Why: on the 64-row set no BM25 floor separates
+   dev answerable (min top score 7.70) from off-topic unanswerable (max 7.86), and the
+   "topic present, fact missing" rows score 14-17, far above any floor.
+   Ad hoc results (hashing, floor 8): dev false-hit 0.50, test 0.83.
 2. Rachel: try one live `search_memory` call in a new session. (PR #1 merged to master 2026-12-21; MCP registered with `--min-score 8`.)
