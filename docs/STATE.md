@@ -34,11 +34,11 @@ CI, and registration (see "Next").
 - Server registered (local scope); no live `search_memory` call from a real session yet — Rachel
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
 - Hybrid-hashing still below fts at R@1/MRR on test; golden set is small (17 per split) — BACKLOG
-- Floor misses in-vault-topic unanswerable questions (test false-hit 0.67); floor is off unless `--min-score` is passed, so the registered MCP server has no floor yet — Rachel/BACKLOG
+- Floor misses in-vault-topic unanswerable questions (test false-hit 0.67); floor is off by default; the local MCP registration passes `--min-score 8` (2026-12-21) — BACKLOG
 
 ## Open errors (exact messages)
 - none
 
 ## Next task (exact)
 1. Grow the golden set (Rachel reviews new rows) so small differences mean something.
-2. Rachel: decide whether the MCP registration gets `--min-score 8`; merge PR #1 (CI passed on 2 checks); try one live `search_memory` call.
+2. Rachel: try one live `search_memory` call in a new session. (PR #1 merged to master 2026-12-21; MCP registered with `--min-score 8`.)
