@@ -1,7 +1,7 @@
 # Memory engine: usage, results, limits
 
 Search over the vault's own notes. Local only: SQLite, no server, no API calls.
-Design reasons live in `docs/decisions/` (ADR-0001 to 0010); the MCP tool contract is `docs/MCP.md`.
+Design reasons live in `docs/decisions/` (ADR-0001 to 0012); the MCP tool contract is `docs/MCP.md`.
 
 ## How it works
 1. **Chunk**: each note is split at headings (H1-H4). Every chunk keeps its heading path and line range.
