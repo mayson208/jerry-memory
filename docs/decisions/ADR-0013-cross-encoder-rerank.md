@@ -40,6 +40,11 @@ this" from "the vault is on topic but lacks the fact". Dev: `unans-chosen-voice-
 above most answerable questions (range -8.3 to 6.8). The unanswerable false-hit rate stays at 1.0
 with `--rerank` alone. Abstention needs a different check (an LLM judge), tracked in STATE.md.
 
+**Also tried, rejected (dev only):** IDF-weighted coverage of the question's content words by the
+top 3 reranked passages, as a free lexical answerability check. Off-topic questions score low
+(0.00-0.27), but the "topic present, fact missing" rows score 0.53-0.64, inside the answerable
+range (0.17-1.00): paraphrases miss words too. Lexical signals are exhausted; it needs semantics.
+
 **Consequences.**
 - R@5 and recall-in-budget dropped a few points on test (0.85 -> 0.79): the reranker sometimes
   pushes a labelled chunk below unlabelled ones. One question is about 4 points here.

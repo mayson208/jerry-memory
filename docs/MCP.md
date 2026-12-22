@@ -26,6 +26,11 @@ MEMORY <id>>>>
 hybrid. Body: the CLI's text format for `search`. The budget covers hit text; citations and the
 envelope come on top, and the tool description says so. Annotated read-only.
 
+The description also tells the calling model that passages are closest matches, not confirmed
+answers, and to say the vault does not record a fact no passage states. The server cannot judge
+answerability itself (ADR-0012, ADR-0013); the caller is already a language model reading the
+passages, so it is the cheapest judge.
+
 ## get_linked_notes(note: string, direction: "out" | "in" | "both" = "both", depth: int = 1)
 
 `note` is a note id; a trailing `.md` or a unique bare name is accepted (`links.resolve_path` from
