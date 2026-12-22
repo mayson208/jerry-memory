@@ -107,6 +107,25 @@ def test_hybrid_down_weights_the_hashing_vector_ranking(searcher: Searcher) -> N
         assert h.score == pytest.approx(want)
 
 
+@pytest.mark.parametrize("mode", ["fts", "hybrid"])
+def test_relevance_floor_returns_nothing_below_it(vault_copy: Path, mode: SearchMode) -> None:
+    """ADR-0012: a best BM25 score under the floor means no hits, not the least-bad ones."""
+    query = "which fuse protects the lamp motor"
+    with Searcher(Config.for_vault(vault_copy)) as open_floor:
+        open_floor.sync()
+        best = open_floor.store.fts_search(fts_query(query), 1)[0][1]
+        assert open_floor.search(query, mode=mode).hits
+    with Searcher(Config.for_vault(vault_copy), min_fts_score=best + 0.01) as above:
+        assert above.search(query, mode=mode).hits == ()
+    with Searcher(Config.for_vault(vault_copy), min_fts_score=best - 0.01) as below:
+        assert below.search(query, mode=mode).hits
+
+
+def test_relevance_floor_leaves_vector_mode_alone(vault_copy: Path) -> None:
+    with Searcher(Config.for_vault(vault_copy), min_fts_score=1e9) as searcher:
+        assert searcher.search("which fuse protects the lamp motor", mode="vector").hits
+
+
 @pytest.mark.parametrize("mode", MODES)
 def test_search_finds_and_cites(searcher: Searcher, mode: SearchMode) -> None:
     result = searcher.search("which fuse protects the lamp motor", mode=mode)

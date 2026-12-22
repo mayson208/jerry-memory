@@ -188,7 +188,7 @@ def build_results(
     commit: str,
     dirty: bool,
     created: str,
-    params: dict[str, int] | None = None,
+    params: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Assemble the results object with keys in SCHEMA.md order."""
     return {
@@ -218,6 +218,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--golden", type=Path, default=GOLDEN_PATH)
     parser.add_argument("--embedder", choices=("hashing", "fastembed"), default="hashing")
     parser.add_argument(
+        "--min-score", type=float, default=None, help="relevance floor to evaluate (default off)"
+    )
+    parser.add_argument(
         "--reference", action="store_true", help="write evals/results/<date>-<id>.json"
     )
     args = parser.parse_args(argv)
@@ -233,7 +236,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     rows = load_golden(args.golden)
     counter = ApproxTokenCounter()
     embedder = get_embedder(args.embedder)
-    with Searcher(Config.for_vault(vault), embedder=embedder, counter=counter) as searcher:
+    with Searcher(
+        Config.for_vault(vault),
+        embedder=embedder,
+        counter=counter,
+        min_fts_score=args.min_score,
+    ) as searcher:
         searcher.sync()
         chunks = searcher.store.chunks()
         notes = [
@@ -254,11 +262,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             "full_vault_tokens": sum(counter.count(n.text) for n in notes),
             "memory_loader_tokens": memory_loader_tokens(vault, counter),
         },
+        params=(
+            None
+            if args.min_score is None
+            else {
+                "token_budget": DEFAULT_TOKEN_BUDGET,
+                "max_per_note": DEFAULT_MAX_PER_NOTE,
+                "rrf_k": RRF_K,
+                "min_fts_score": args.min_score,
+            }
+        ),
         commit=commit,
         dirty=dirty,
         created=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     )
-    name = f"{now:%Y-%m-%d}-{embedder_id}.json"
+    suffix = "" if args.min_score is None else f"-floor{args.min_score:g}"
+    name = f"{now:%Y-%m-%d}-{embedder_id}{suffix}.json"
     out_dir = Path(__file__).with_name("results") if args.reference else vault / ".memory" / "evals"
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / name

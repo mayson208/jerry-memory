@@ -362,6 +362,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--vault", type=Path, default=Path(), help="default: current directory")
     parser.add_argument("--embedder", choices=("hashing", "fastembed"), default="hashing")
     parser.add_argument(
+        "--min-score",
+        type=float,
+        default=None,
+        help="relevance floor: return nothing if the best keyword (BM25) score is below this",
+    )
+    parser.add_argument(
         "--enable-log-session",
         action="store_true",
         help="register log_session (writes 06-Sessions/<date>.md, which is pushed to GitHub)",
@@ -376,7 +382,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.vault.is_dir():
             raise JerryMemoryError(f"no such vault directory: {args.vault}")
         config = Config.for_vault(args.vault)
-        with Searcher(config, embedder=get_embedder(args.embedder)) as searcher:
+        with Searcher(
+            config, embedder=get_embedder(args.embedder), min_fts_score=args.min_score
+        ) as searcher:
             tools = MemoryTools(searcher, config.vault_root)
             server: Any = build_server(
                 tools, config.vault_root, enable_log_session=args.enable_log_session

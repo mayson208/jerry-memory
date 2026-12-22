@@ -136,10 +136,12 @@ class Searcher:
         *,
         embedder: Embedder | None = None,
         counter: TokenCounter | None = None,
+        min_fts_score: float | None = None,
     ) -> None:
         """Defaults: ``HashingEmbedder()`` and ``ApproxTokenCounter()``. Opens the store; does
-        not sync."""
+        not sync. ``min_fts_score`` is an opt-in relevance floor (default off)."""
         self._config = config
+        self._min_fts_score = min_fts_score
         self._embedder: Embedder = HashingEmbedder() if embedder is None else embedder
         self._counter: TokenCounter = ApproxTokenCounter() if counter is None else counter
         self.store = Store(config.db_path, self._embedder.embedder_id, self._embedder.dim)
@@ -212,6 +214,9 @@ class Searcher:
         if not match:
             return []
         fts = self.store.fts_search(match, limit) if mode != "vector" else []
+        floor = self._min_fts_score
+        if mode != "vector" and floor is not None and (not fts or fts[0][1] < floor):
+            return []  # nothing in the vault matches well enough: say so rather than guess
         vector = self._vector_search(query, limit) if mode != "fts" else []
         fts_ids, vector_ids = [i for i, _ in fts], [i for i, _ in vector]
         if mode == "hybrid":

@@ -43,6 +43,12 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="jerry-memory", description="Search the memory vault.")
     parser.add_argument("--vault", type=Path, default=Path(), help="default: current directory")
     parser.add_argument("--embedder", choices=("hashing", "fastembed"), default="hashing")
+    parser.add_argument(
+        "--min-score",
+        type=float,
+        default=None,
+        help="relevance floor: return nothing if the best keyword (BM25) score is below this",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     index = commands.add_parser("index", help="bring the index up to date")
@@ -119,7 +125,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.vault.is_dir():
             raise JerryMemoryError(f"no such vault directory: {args.vault}")
         embedder = get_embedder(args.embedder)
-        with Searcher(Config.for_vault(args.vault), embedder=embedder) as searcher:
+        with Searcher(
+            Config.for_vault(args.vault), embedder=embedder, min_fts_score=args.min_score
+        ) as searcher:
             _COMMANDS[args.command](searcher, args)
     except (JerryMemoryError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)

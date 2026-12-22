@@ -21,6 +21,10 @@ VECTOR_WEIGHTS: dict[str, float] = {"hashing-v1-512": 0.25}
 """Weight of the vector ranking in hybrid fusion, by embedder id; keyword ranking is always 1.0.
 Embedders not listed get ``DEFAULT_VECTOR_WEIGHT``. See ADR-0011."""
 DEFAULT_VECTOR_WEIGHT = 1.0
+JERRY_MEMORY_MIN_FTS_SCORE = 8.0
+"""Relevance floor tuned for this vault on the dev split: ``fts`` and ``hybrid`` return nothing when
+the best keyword (BM25) score is below it. Opt-in (``Searcher(min_fts_score=)``, ``--min-score``):
+BM25 depends on index size and query length, so the value does not transfer. See ADR-0012."""
 CANDIDATES_PER_RETRIEVER = 50
 DEFAULT_K = 5
 DEFAULT_TOKEN_BUDGET = 1500
