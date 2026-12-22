@@ -11,3 +11,7 @@
 - [[MCP-Tool-Design-and-Query-Formulation]] — tool schema cost, how LLMs write search queries
 - [[Claude-Prompt-Caching-and-Context-Layering]] — prefix caching order, cost math, cache-busting bugs
 - [[High-Specificity-Prompting-Keywords]] — precise engineering terms that sharpen prompts
+
+## Blender 3D design & procedural effects (2026-12-22)
+- [[Blender-Model-Design-Fundamentals]] — quad topology, top-to-bottom modifier stack order, Object vs UV coords, EEVEE Next vs Cycles
+- [[Blender-Effects-and-Prompting-Workflows]] — 4-layer effects map (Geo Nodes, Shaders, Volumetrics, Compositor), `bpy`/MCP prompting signifiers, Blender 4.0–5.0 API traps
