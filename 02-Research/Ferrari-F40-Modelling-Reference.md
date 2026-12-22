@@ -43,3 +43,9 @@ The red Brembo calipers on the model are a styling choice.
 - Wheel brushes need far less power than body scrims (3 W against polished alloy), or rims turn white.
 - Khronos PBR Neutral keeps Rosso Corsa (#C80808) red.
 - The EXACT boolean can return an empty mesh on a grazing face; retrying with a 0.1 mm shift helps.
+
+## Procedural factory finishes in Blender 5.3 (2026-12-22)
+- Bump strength and distance work together: at strengths 0.01–0.03, distance 0.0015–0.03 m gives a visible but not over-bumped surface at 1:1 scale.
+- Paint: weave into Principled `Normal`, orange peel into `Coat Normal`, so the lacquer stays glassy.
+- Round parts need a per-wheel "offset from hub" vertex attribute once the car is joined into one object; it drives lathe anisotropy tangents and concentric rings.
+- The engine bay floor of the lofted body rises from 0.65 m at the centre to 0.76 m at 0.35 m out; anything lower there is hidden.
