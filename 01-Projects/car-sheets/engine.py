@@ -6,7 +6,7 @@ Cars are symmetric, so decals are written for one side and tested against |w|.
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-BG, LINE = (11, 14, 23), (14, 150, 245)
+BG, OUTER, INNER = (12, 14, 27), (16, 156, 255), (9, 122, 214)
 # name: (lit, mid, shade); flat materials repeat one colour
 MATS = {
     "paint": ((180, 2, 20), (160, 1, 18), (128, 0, 16)),
@@ -15,6 +15,12 @@ MATS = {
     "trim": ((12, 18, 48), (9, 14, 38), (6, 10, 28)),
     "silver": ((168, 180, 222), (140, 152, 198), (108, 120, 168)),
     "lens": ((172, 200, 232),) * 3,
+    "drl": ((240, 246, 255),) * 3,
+    "blue": ((45, 120, 255),) * 3,
+    "green": ((24, 120, 86),) * 3,
+    "housing": ((24, 36, 76),) * 3,
+    "taildark": ((110, 6, 26),) * 3,
+    "glow": ((255, 112, 96),) * 3,
     "lamp": ((250, 228, 145),) * 3,
     "amber": ((247, 164, 58),) * 3,
     "red": ((243, 58, 66),) * 3,
@@ -50,10 +56,13 @@ class Mesh:
     def __init__(self):
         self.tris, self.normals, self.u, self.part = [], [], [], []
         self.parts = []  # (material, kind)
+        self.warp = None  # optional reshaping applied to every part as it is added
 
     def add(self, verts, faces, mat, kind="solid", u=None, crease=38):
         """faces are polygons of vertex indices; normals are smoothed below the crease angle."""
         verts = np.asarray(verts, float)
+        if self.warp is not None:
+            verts = self.warp(verts)
         tris = [(f[0], f[i], f[i + 1]) for f in faces for i in range(1, len(f) - 1)]
         tris = np.array(tris)
         p = verts[tris]
@@ -163,12 +172,12 @@ def views():
         return basis((end * np.cos(e), 0, np.sin(e)), (0, end, 0))
 
     return [  # label, basis, camera distance (0 = parallel), max width, max height in cell pixels
-        ("Front three-quarter", quarter(-1), 14, 660, 420),
-        ("Front", head(-1), 30, 560, 430),
-        ("Side", basis((0, 1, 0), (-1, 0, 0)), 0, 715, 420),
-        ("Rear three-quarter", quarter(1), 14, 660, 420),
-        ("Rear", head(1), 30, 560, 430),
-        ("Top", basis((0, 0, 1), (-1, 0, 0)), 0, 715, 420),
+        ("Front three-quarter", quarter(-1), 14, 825, 525),
+        ("Front", head(-1), 30, 700, 538),
+        ("Side", basis((0, 1, 0), (-1, 0, 0)), 0, 894, 525),
+        ("Rear three-quarter", quarter(1), 14, 825, 525),
+        ("Rear", head(1), 30, 700, 538),
+        ("Top", basis((0, 0, 1), (-1, 0, 0)), 0, 894, 525),
     ]
 
 
@@ -256,6 +265,7 @@ def shade(data, car, view, cell, ss):
     kind = np.array([k for _, k in car.mesh.parts])[pid]
     region = pid + 1
     s, w, h = pos[:, 0], np.abs(pos[:, 1]), pos[:, 2]
+    s = car.unwarp(s, w)  # decals are written for the car before its nose and tail are rounded
     outward = np.where((facing < 0)[:, None], -nor, nor)
     next_id = len(car.mesh.parts) + 1
     for plane, colour, poly, opt in car.decals:
@@ -323,8 +333,8 @@ def shade(data, car, view, cell, ss):
         edge = both & ((rid[a] != rid[c]) | ((nmap[a] * nmap[c]).sum(-1) < 0.86))
         outer[a] |= sil | jump
         inner[a] |= edge
-    for mask, radius in ((inner, ss * 0.55), (outer, ss * 1.25)):
-        img[dilate(mask, radius)] = LINE
+    img[dilate(inner, ss * 0.75)] = INNER
+    img[dilate(outer, ss * 1.6)] = OUTER
     return Image.fromarray(img).resize(cell, Image.LANCZOS)
 
 
@@ -339,14 +349,14 @@ def dilate(mask, radius):
 
 
 def sheet(car, path, ss=3, only=None):
-    cell = (800, 560)
+    cell = (1000, 700)
     out = Image.new("RGB", (cell[0] * 3, cell[1] * 2), BG)
-    font = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 23)
+    font = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 28)
     data = car.mesh.done()
     for i, view in enumerate(views()):
         if only is not None and i not in only:
             continue
         x, y = i % 3 * cell[0], i // 3 * cell[1]
         out.paste(shade(data, car, view, cell, ss), (x, y))
-        ImageDraw.Draw(out).text((x + 20, y + 16), view[0], font=font, fill=(205, 212, 240))
+        ImageDraw.Draw(out).text((x + 26, y + 14), view[0], font=font, fill=(214, 218, 245))
     out.save(path)

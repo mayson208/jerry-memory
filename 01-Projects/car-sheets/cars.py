@@ -1,4 +1,5 @@
-"""The four cars. Sizes and shapes are from memory of each car, drawn by eye: not traced from blueprints.
+"""The four cars. Drawn by eye, not traced from blueprints. DB12 and M4 proportions and faces follow published
+dimensions and Wikimedia Commons photos; lamps on all four were redrawn from photos.
 
     uv run --no-project --with pillow --with numpy python cars.py              all four sheets
     uv run --no-project --with pillow --with numpy python cars.py gt500 db12   just those
@@ -10,14 +11,14 @@ import sys
 
 import numpy as np
 
-from engine import Mesh, curve, ellipsoid, loft, prism, sheet, side_prism, top_prism, tube
+from engine import Mesh, curve, ellipsoid, inside, loft, prism, sheet, side_prism, top_prism, tube
 
 
 class Car:
     """spec: dimensions and the profile curves; add_* put details on it."""
 
     def __init__(self, length, front_axle, wheelbase, tyre_f, tyre_r, top, fender, under, half,
-                 roof, roof_half, base_half, cabin, screen_end, rear_glass):
+                 roof, roof_half, base_half, cabin, screen_end, rear_glass, nose=0.0, tail=0.0):
         self.length = length
         self.axles = (front_axle, front_axle + wheelbase)
         self.tyres = (tyre_f, tyre_r)  # (radius, width)
@@ -25,11 +26,37 @@ class Car:
         self.roof, self.roof_half, self.base_half = map(curve, (roof, roof_half, base_half))
         self.cabin, self.screen_end, self.rear_glass = cabin, screen_end, rear_glass
         self.mesh, self.decals = Mesh(), []
+        # plan-view rounding: how far the corners sweep back from the tip of the nose and in from the tail
+        self.nose, self.tail = nose, tail
+        self.nose_run = front_axle - tyre_f[0] - 0.045  # both stop short of the wheel arches
+        self.tail_run = length - self.axles[1] - tyre_r[0] - 0.045
+        if nose or tail:
+            self.mesh.warp = self.warp
         self.make_body()
         self.make_cabin()
         self.make_arches()
 
     # ----- shell -----
+    def sweep(self, s, w):
+        """How far the point at (s, w) slides along the car. The centre line never moves."""
+        a = np.minimum(np.abs(w) / self.half(self.nose_run), 1.1) ** 2.5
+        front = np.clip(1 - s / self.nose_run, 0, 1) ** 1.5
+        rear = np.clip(1 - (self.length - s) / self.tail_run, 0, 1) ** 1.5
+        return a * (self.nose * front - self.tail * rear)
+
+    def warp(self, verts):
+        out = verts.copy()
+        out[:, 0] += self.sweep(verts[:, 0], verts[:, 1])
+        return out
+
+    def unwarp(self, s, w):
+        if not (self.nose or self.tail):
+            return s
+        flat = s
+        for _ in range(30):
+            flat = s - self.sweep(flat, w)
+        return flat
+
     def section(self, s):
         W, hc, hf, hu = self.half(s), self.top(s), self.fender(s), self.under(s)
         mid = hu + (hf - hu) * 0.52
@@ -49,8 +76,15 @@ class Car:
         loft(self.mesh, rings, "paint", "body", crease=33, caps=False)
         for ring in (rings[0], rings[-1][::-1]):  # fan each end from its middle: a fan from the rim leaves slivers
             n = len(ring)
-            middle = tuple(np.mean(ring, axis=0))
-            self.mesh.add(ring + [middle], [[i, (i + 1) % n, n] for i in range(n)], "paint", "body", crease=33)
+            middle = np.mean(ring, axis=0)
+            if not (self.nose or self.tail):
+                self.mesh.add(ring + [tuple(middle)], [[i, (i + 1) % n, n] for i in range(n)], "paint", "body",
+                              crease=33)
+                continue
+            # a rounded end needs rings inside the cap, or it would come to a point
+            caps = [[tuple(middle + (np.array(p) - middle) * t) for p in ring] for t in np.linspace(1, 0.04, 16)]
+            loft(self.mesh, caps, "paint", "body", crease=33, caps=False)
+            self.mesh.add(caps[-1], [list(range(n))], "paint", "body", crease=33)
 
     def cabin_section(self, s):
         base = self.top(s) - 0.025
@@ -113,6 +147,33 @@ class Car:
     def decal(self, plane, mat, poly, **opt):
         self.decals.append((plane, mat, poly, opt))
 
+    def stroke(self, plane, mat, pts, width, **opt):
+        """A thin band along a path: light guides, grille slats, laser threads. No ink round it by default."""
+        opt.setdefault("noline", True)
+        pts = [np.array(p, float) for p in pts]
+        for a, b in zip(pts, pts[1:]):
+            d = (b - a) / np.linalg.norm(b - a)
+            n = np.array((-d[1], d[0])) * width / 2
+            a2, b2 = a - d * width * 0.35, b + d * width * 0.35  # overlap the joints
+            self.decals.append((plane, mat, [tuple(a2 + n), tuple(b2 + n), tuple(b2 - n), tuple(a2 - n)], opt))
+
+    def lamp_unit(self, plane, outline, rim=0.012, fill="black", edge="lens", **opt):
+        """A headlamp or tail lamp housing with a bright surround."""
+        self.decals.append((plane, fill, outline, opt))
+        self.stroke(plane, edge, outline + [outline[0]], rim, **opt)
+
+    def honeycomb(self, plane, outline, pitch=0.045, mat="housing", **opt):
+        opt.setdefault("noline", True)
+        a0, a1 = min(p[0] for p in outline), max(p[0] for p in outline)
+        b0, b1 = min(p[1] for p in outline), max(p[1] for p in outline)
+        for j, b in enumerate(np.arange(b0 + pitch / 2, b1, pitch * 0.87)):
+            for a in np.arange(a0 + (j % 2) * pitch / 2, a1, pitch):
+                cell = [(a + pitch * 0.4 * np.cos(t), b + pitch * 0.4 * np.sin(t))
+                        for t in np.linspace(0, 2 * np.pi, 6, endpoint=False)]
+                pts = np.array(cell)
+                if inside(pts[:, 0], pts[:, 1], outline).all():
+                    self.decals.append((plane, mat, cell, opt))
+
     def wheels(self, spokes, twin=0.0, width=0.036, rim=0.74):
         for axle, (r, tw), y in zip(self.axles, self.tyres, self.track):
             for sign in (1, -1):
@@ -163,18 +224,25 @@ class Car:
         L = self.length
         for w in ws:
             for sign in (1, -1):
-                tube(self.mesh, (L - 0.18, sign * w, h), (L + 0.035, sign * w, h), radius, "silver")
-                tube(self.mesh, (L + 0.01, sign * w, h), (L + 0.038, sign * w, h), radius * 0.72, "black")
+                tube(self.mesh, (L - 0.21, sign * w, h), (L + 0.006, sign * w, h), radius, "silver")
+                tube(self.mesh, (L - 0.02, sign * w, h), (L + 0.009, sign * w, h), radius * 0.72, "black")
 
-    def splitter(self, depth, h, thick=0.035, mat="black", reach=0.55):
-        half = [(s, self.half(s + 0.05) * 0.985) for s in (0.0, 0.05, 0.14, 0.3, reach)]
-        out = [(s - depth, w) for s, w in half]
-        top_prism(self.mesh, [(s, -w) for s, w in out[::-1]] + out, h, h + thick, mat)
+    def splitter(self, h, thick=0.035, mat="black", reach=0.55):
+        """A front lip. Its leading edge is the nose itself, so the car keeps its published length."""
+        out = [(s, self.half(s + 0.05) * 0.985) for s in (0.0, 0.05, 0.14, 0.3, reach)]
+        edge = [(0.0, w) for w in np.linspace(-out[0][1], out[0][1], 17)[1:-1]]
+        top_prism(self.mesh, [(s, -w) for s, w in out[::-1]] + edge + out, h, h + thick, mat)
 
     def skirt(self, h0, h1, mat="black"):
         a = self.axles[0] + self.tyres[0][0] + 0.09
         b = self.axles[1] - self.tyres[1][0] - 0.09
         self.decal("side", mat, [(a, 0), (b, 0), (b, h1), (a, h0)], n=0.2)
+
+
+def oval(mesh, s0, s1, w, h, rw, rh, mat, n=32):
+    """An elliptical pipe from s0 to s1."""
+    ring = [(rw * np.cos(t), rh * np.sin(t)) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+    loft(mesh, [[(s, w + a, h + b) for a, b in ring] for s in (s0, s1)], mat)
 
 
 def rect(a0, a1, b0, b1):
@@ -218,89 +286,135 @@ def gt500():
                                 (s + 0.065, -0.1)])
     for w in (0.47,):
         c.decal("top", "trim", disc(0.52, w, 0.032))
-    # face
-    c.decal("front", "black", [(-0.1, 0.475), (0.40, 0.48), (0.50, 0.57), (0.45, 0.685), (-0.1, 0.70)])
-    c.decal("front", "trim", [(-0.1, 0.53), (0.04, 0.55), (0.025, 0.59), (0.085, 0.625), (0.045, 0.66), (-0.1, 0.645)])
-    c.decal("front", "black", [(-0.1, 0.235), (0.56, 0.24), (0.52, 0.43), (-0.1, 0.44)])
+    # face: mesh grilles, cross bar, cobra
+    upper = [(-0.1, 0.475), (0.40, 0.48), (0.48, 0.575), (0.44, 0.69), (-0.1, 0.705)]
+    lower = [(-0.1, 0.235), (0.56, 0.24), (0.52, 0.43), (-0.1, 0.44)]
+    for shape in (upper, lower):
+        c.decal("front", "black", shape)
+        c.honeycomb("front", shape, 0.036)
+    c.decal("front", "silver", [(-0.1, 0.54), (0.022, 0.555), (0.016, 0.595), (0.055, 0.625), (0.03, 0.665),
+                                (-0.1, 0.66)])
     c.decal("front", None, rect(-0.1, 0.53, 0.33, 0.352))
-    c.decal("front", "black", [(0.62, 0.25), (0.84, 0.26), (0.90, 0.50), (0.76, 0.50), (0.64, 0.42)])
-    c.decal("front", "amber", [(0.66, 0.455), (0.85, 0.47), (0.86, 0.515), (0.68, 0.50)])
-    c.decal("front", "black", [(0.50, 0.625), (0.82, 0.62), (0.90, 0.74), (0.55, 0.73)])
-    c.decal("front", "lamp", disc(0.79, 0.68, 0.055, 0.045))
+    # side scoops with the blade-shaped turn and fog lamp
+    scoop = [(0.62, 0.25), (0.84, 0.26), (0.90, 0.52), (0.76, 0.53), (0.64, 0.42)]
+    c.decal("front", "black", scoop)
+    c.honeycomb("front", [(0.66, 0.27), (0.82, 0.28), (0.84, 0.40), (0.68, 0.39)], 0.036)
+    c.lamp_unit("front", [(0.62, 0.425), (0.88, 0.45), (0.885, 0.525), (0.66, 0.495)], rim=0.009, edge="trim")
+    c.decal("front", "lens", [(0.665, 0.450), (0.79, 0.462), (0.79, 0.494), (0.665, 0.480)], noline=True)
+    c.decal("front", "amber", [(0.795, 0.463), (0.865, 0.470), (0.865, 0.503), (0.795, 0.495)], noline=True)
+    # headlamps: three slanted light guides inboard, projector outboard, amber marker on top
+    c.lamp_unit("front", [(0.465, 0.640), (0.53, 0.610), (0.72, 0.618), (0.86, 0.655), (0.91, 0.758),
+                          (0.82, 0.770), (0.66, 0.730), (0.54, 0.698)], rim=0.010)
     for k in range(3):
-        w = 0.55 + k * 0.062
-        c.decal("front", "lens", [(w, 0.64), (w + 0.028, 0.64), (w + 0.062, 0.715), (w + 0.034, 0.715)])
-    c.splitter(0.07, 0.175)
-    # tail: black panel, three slanted bars each side, diffuser, four pipes
+        w = 0.535 + k * 0.058
+        c.stroke("front", "drl", [(w, 0.634), (w + 0.050, 0.704 + k * 0.006)], 0.020)
+    c.decal("front", "silver", disc(0.775, 0.688, 0.050, 0.046), noline=False)
+    c.decal("front", "black", disc(0.775, 0.688, 0.036, 0.033), noline=True)
+    c.decal("front", "lamp", disc(0.775, 0.688, 0.024, 0.022), noline=True)
+    c.stroke("front", "amber", [(0.805, 0.748), (0.875, 0.740)], 0.016)
+    c.splitter(0.175)
+    # tail: gloss panel, three bent red bars each side, diffuser, side reflectors, four pipes
     c.decal("rear", "black", [(-0.1, 0.725), (0.80, 0.735), (0.83, 0.945), (-0.1, 0.95)])
+    c.lamp_unit("rear", [(0.43, 0.742), (0.82, 0.740), (0.875, 0.80), (0.855, 0.938), (0.46, 0.945),
+                         (0.425, 0.85)], rim=0.011, edge="housing")
     for k in range(3):
-        w = 0.50 + k * 0.095
-        c.decal("rear", "amber", [(w, 0.755), (w + 0.05, 0.755), (w + 0.075, 0.92), (w + 0.025, 0.92)])
-    c.decal("rear", "trim", [(-0.1, 0.79), (0.075, 0.83), (0.05, 0.90), (-0.1, 0.88)])
+        w = 0.475 + k * 0.115
+        bar = [(w + 0.028, 0.922), (w + 0.064, 0.884), (w + 0.056, 0.836), (w + 0.016, 0.762)]
+        c.stroke("rear", "red", bar, 0.050)
+        c.stroke("rear", "glow", [(w + 0.034, 0.908), (w + 0.060, 0.878), (w + 0.052, 0.838), (w + 0.024, 0.784)], 0.015)
+    c.decal("rear", "silver", [(-0.1, 0.80), (0.025, 0.805), (0.015, 0.84), (0.06, 0.87), (0.03, 0.905),
+                               (-0.1, 0.90)])
     c.decal("rear", "black", [(-0.1, 0.38), (0.68, 0.39), (0.76, 0.56), (-0.1, 0.56)])
-    c.decal("rear", None, [(-0.1, 0.60), (0.36, 0.61), (0.44, 0.70), (-0.1, 0.70)])
-    c.decal("rear", "lens", rect(-0.1, 0.15, 0.44, 0.49))
+    c.decal("rear", None, [(-0.1, 0.60), (0.30, 0.61), (0.36, 0.71), (-0.1, 0.71)])
+    c.decal("rear", "red", [(0.70, 0.58), (0.83, 0.595), (0.83, 0.625), (0.70, 0.61)])
+    for w in (0.12, 0.27):
+        c.stroke("rear", "trim", [(w, 0.39), (w, 0.50)], 0.028, noline=False)
     c.pipes((0.42, 0.555), 0.455, 0.062)
     # wing on two uprights with end plates
     for sign in (1, -1):
         side_prism(c.mesh, [(4.38, 1.03), (4.56, 1.03), (4.70, 1.235), (4.60, 1.235)], sign * 0.50, sign * 0.535, "trim")
-        side_prism(c.mesh, [(4.52, 1.20), (4.86, 1.17), (4.88, 1.30), (4.66, 1.30)], sign * 0.845, sign * 0.87, "black")
-    side_prism(c.mesh, [(4.54, 1.232), (4.66, 1.225), (4.85, 1.262), (4.85, 1.285), (4.62, 1.262)], -0.85, 0.85, "trim")
+        side_prism(c.mesh, [(4.46, 1.20), (4.80, 1.17), (4.82, 1.30), (4.60, 1.30)], sign * 0.845, sign * 0.87, "black")
+    side_prism(c.mesh, [(4.50, 1.232), (4.62, 1.225), (4.81, 1.262), (4.81, 1.285), (4.58, 1.262)], -0.85, 0.85, "trim")
     c.mirrors(2.07, 0.985, 1.035, size=(0.085, 0.115, 0.06))
     c.wheels(spokes=5, twin=0.22, width=0.042)
     return c
 
 
 def db12():
+    """Sizes: 4725 x 1980 x 1295, wheelbase 2805, overhangs 925/995, tracks 1665/1645, 21in wheels."""
     c = Car(
-        length=4.725, front_axle=0.94, wheelbase=2.805, tyre_f=(0.352, 0.28), tyre_r=(0.36, 0.32),
-        top=[(0, 0.60), (0.08, 0.675), (0.45, 0.775), (1.2, 0.875), (2.1, 0.91), (3.0, 0.885), (3.9, 0.975),
-             (4.35, 0.985), (4.62, 1.015), (4.68, 1.01), (4.725, 0.92)],
-        fender=[(0, 0.575), (0.35, 0.755), (0.94, 0.885), (1.8, 0.84), (2.7, 0.835), (3.75, 0.995), (4.3, 0.975),
-                (4.725, 0.91)],
-        under=[(0, 0.215), (0.4, 0.14), (3.9, 0.155), (4.4, 0.27), (4.725, 0.37)],
-        half=[(0, 0.74), (0.12, 0.85), (0.45, 0.945), (0.94, 0.985), (2.0, 0.915), (2.8, 0.92), (3.75, 0.99),
-              (4.4, 0.93), (4.725, 0.815)],
-        roof=[(2.02, 0.945), (2.4, 1.135), (2.8, 1.268), (3.12, 1.295), (3.4, 1.268), (3.8, 1.14), (4.28, 0.985)],
-        roof_half=[(2.02, 0.57), (2.6, 0.53), (3.2, 0.52), (3.8, 0.49), (4.28, 0.52)],
-        base_half=[(2.02, 0.63), (2.45, 0.77), (3.2, 0.79), (3.8, 0.71), (4.28, 0.57)],
-        cabin=(2.02, 4.26), screen_end=2.76, rear_glass=3.42)
-    c.windows([(2.34, 0.925), (2.60, 1.12), (2.92, 1.228), (3.25, 1.238), (3.55, 1.17), (3.82, 1.055),
-               (3.62, 0.99), (3.0, 0.925)])
-    c.decal("side", None, [(2.18, 0.30), (2.30, 0.60), (2.22, 0.87), (3.45, 0.90), (3.48, 0.60), (3.35, 0.30)])
-    c.decal("side", "trim", rect(3.14, 3.34, 0.805, 0.828))
-    c.decal("side", "black", [(1.50, 0.56), (1.74, 0.60), (1.66, 0.76), (1.56, 0.75)])
-    c.decal("side", "silver", [(1.56, 0.66), (1.95, 0.695), (1.95, 0.71), (1.56, 0.685)])
-    c.decal("side", None, [(1.45, 0.34), (2.2, 0.40), (3.3, 0.52), (3.55, 0.66), (3.2, 0.57), (1.7, 0.42)])
-    c.skirt(0.21, 0.235)
-    # long clamshell hood with two vents
-    c.decal("top", None, [(0.22, -0.1), (0.24, 0.50), (0.9, 0.70), (2.0, 0.68), (2.0, -0.1)])
-    c.decal("top", None, [(0.3, -0.1), (0.3, 0.20), (1.98, 0.34), (1.98, -0.1)])
-    c.decal("top", "black", [(1.30, 0.34), (1.70, 0.45), (1.72, 0.52), (1.30, 0.44)])
-    c.decal("top", "silver", disc(0.2, 0.0, 0.05, 0.05))
-    # face: the wide Aston grille with vanes, swept lamps
-    grille = [(-0.1, 0.215), (0.40, 0.225), (0.62, 0.40), (0.56, 0.535), (0.34, 0.605), (-0.1, 0.62)]
+        length=4.725, front_axle=0.925, wheelbase=2.805, tyre_f=(0.362, 0.275), tyre_r=(0.362, 0.315),
+        top=[(0, 0.655), (0.1, 0.718), (0.5, 0.795), (1.2, 0.88), (1.95, 0.935), (2.9, 0.89), (3.9, 0.975),
+             (4.3, 0.99), (4.6, 1.02), (4.68, 1.012), (4.725, 0.93)],
+        fender=[(0, 0.60), (0.35, 0.79), (0.925, 0.90), (1.8, 0.855), (2.6, 0.84), (3.73, 1.005), (4.3, 0.985),
+                (4.725, 0.92)],
+        under=[(0, 0.215), (0.4, 0.135), (3.9, 0.145), (4.4, 0.24), (4.725, 0.30)],
+        half=[(0, 0.75), (0.12, 0.865), (0.45, 0.95), (0.925, 0.985), (1.8, 0.925), (2.6, 0.905), (3.73, 0.99),
+              (4.35, 0.945), (4.725, 0.82)],
+        roof=[(1.95, 0.93), (2.35, 1.14), (2.72, 1.268), (3.02, 1.295), (3.32, 1.27), (3.75, 1.16), (4.22, 1.0)],
+        roof_half=[(1.95, 0.57), (2.5, 0.53), (3.1, 0.52), (3.7, 0.48), (4.22, 0.50)],
+        base_half=[(1.95, 0.63), (2.4, 0.77), (3.1, 0.79), (3.7, 0.70), (4.22, 0.56)],
+        cabin=(1.95, 4.2), screen_end=2.68, rear_glass=3.32, nose=0.28, tail=0.14)
+    c.windows([(2.27, 0.935), (2.52, 1.12), (2.85, 1.228), (3.2, 1.235), (3.5, 1.175), (3.80, 1.04),
+               (3.58, 1.0), (2.95, 0.93)])
+    # frameless door, flush handle, the fender strake with its bright blade, lower body crease
+    c.decal("side", None, [(2.12, 0.30), (2.24, 0.60), (2.16, 0.885), (3.38, 0.915), (3.42, 0.60), (3.28, 0.30)])
+    c.decal("side", "trim", rect(3.08, 3.27, 0.82, 0.842))
+    c.decal("side", "black", [(1.40, 0.55), (1.60, 0.56), (1.86, 0.80), (1.50, 0.77)])
+    c.stroke("side", "lens", [(1.42, 0.66), (1.72, 0.69), (2.05, 0.705)], 0.022)
+    c.decal("side", None, [(1.45, 0.36), (2.2, 0.42), (3.2, 0.55), (3.45, 0.70), (3.1, 0.58), (1.7, 0.43)])
+    c.skirt(0.20, 0.24)
+    # clamshell hood, its two dark slots
+    c.decal("top", None, [(0.2, -0.1), (0.24, 0.45), (0.95, 0.70), (1.95, 0.68), (1.95, -0.1)])
+    c.decal("top", None, [(0.3, -0.1), (0.3, 0.17), (1.93, 0.34), (1.93, -0.1)])
+    c.decal("top", "black", [(1.22, 0.235), (1.62, 0.285), (1.62, 0.35), (1.22, 0.275)])
+    # headlamps: teardrops running back along the wings, blade light, three LED blocks, projector
+    lamp = [(0.10, 0.57), (0.11, 0.76), (0.24, 0.85), (0.52, 0.875), (0.95, 0.835), (0.70, 0.73), (0.38, 0.62)]
+    on_top = dict(n=0.12, hmin=0.5)
+    c.lamp_unit("top", lamp, rim=0.022, **on_top)
+    c.stroke("top", "drl", [(0.45, 0.665), (0.50, 0.76), (0.54, 0.868)], 0.034, **on_top)
+    c.stroke("top", "drl", [(0.14, 0.61), (0.135, 0.73), (0.23, 0.822), (0.40, 0.852)], 0.020, **on_top)
+    for s, w in ((0.60, 0.772), (0.69, 0.792), (0.78, 0.810)):
+        c.decal("top", "lamp", rect(s, s + 0.055, w - 0.026, w + 0.024), noline=True, **on_top)
+    c.decal("top", "lens", disc(0.29, 0.715, 0.055, 0.048), noline=True, **on_top)
+    c.decal("top", "black", disc(0.29, 0.715, 0.036, 0.031), noline=True, **on_top)
+    c.decal("top", "lamp", disc(0.29, 0.715, 0.022, 0.019), noline=True, **on_top)
+    # face: the big grille, its vanes, outer slots, wings badge, two-level lip
+    grille = [(-0.1, 0.630), (0.45, 0.630), (0.60, 0.605), (0.71, 0.535), (0.738, 0.460), (0.705, 0.375),
+              (0.60, 0.285), (0.45, 0.240), (-0.1, 0.230)]
     c.decal("front", "black", grille)
-    for h in (0.29, 0.37, 0.45, 0.53):
-        c.decal("front", "disc", rect(-0.1, 0.40 if h < 0.3 else 0.52, h, h + 0.022))
-    c.decal("front", "black", [(0.68, 0.23), (0.86, 0.26), (0.86, 0.44), (0.76, 0.40)])
-    c.decal("front", "lens", [(0.55, 0.595), (0.70, 0.575), (0.91, 0.66), (0.86, 0.755), (0.70, 0.735)], n=0.12)
-    c.decal("front", "lamp", disc(0.70, 0.66, 0.050, 0.038), n=0.12)
-    c.decal("front", "lamp", disc(0.81, 0.69, 0.040, 0.032), n=0.12)
-    c.decal("front", "amber", [(0.60, 0.605), (0.69, 0.59), (0.87, 0.66), (0.86, 0.675)], n=0.12)
-    c.splitter(0.05, 0.165)
-    # tail: slim wrap-round lamps, ducktail, two big pipes
-    c.decal("rear", "black", [(0.30, 0.80), (0.88, 0.785), (0.92, 0.895), (0.36, 0.875)])
-    c.decal("rear", "red", [(0.36, 0.835), (0.86, 0.825), (0.88, 0.870), (0.42, 0.860)])
-    c.decal("rear", "amber", [(0.40, 0.808), (0.84, 0.797), (0.84, 0.815), (0.40, 0.822)])
-    c.decal("rear", "silver", rect(-0.1, 0.16, 0.845, 0.862))
-    c.decal("rear", None, [(-0.1, 0.58), (0.52, 0.60), (0.62, 0.75), (-0.1, 0.74)])
-    c.decal("rear", "black", [(-0.1, 0.37), (0.70, 0.385), (0.78, 0.56), (-0.1, 0.55)])
-    for w in (0.10, 0.28):
-        c.decal("rear", "trim", rect(w, w + 0.03, 0.37, 0.47))
-    c.pipes((0.53,), 0.465, 0.085)
-    c.mirrors(2.45, 0.975, 0.975, size=(0.09, 0.115, 0.052))
-    c.wheels(spokes=10, width=0.034, rim=0.77)
+    c.stroke("front", "silver", [(0.0, 0.630)] + grille[1:-1] + [(0.0, 0.230)], 0.018)
+    for h, w in ((0.29, 0.585), (0.355, 0.67), (0.42, 0.71), (0.485, 0.715), (0.55, 0.675)):
+        c.stroke("front", "disc", [(-0.05, h), (w, h)], 0.016)
+    for w in (0.14, 0.30, 0.46, 0.60):
+        c.stroke("front", "trim", [(w, 0.26), (w, 0.59)], 0.012)
+    c.decal("front", "trim", rect(-0.1, 0.09, 0.222, 0.292))  # radar block on the lower lip of the grille
+    side = [(0.60, 0.225), (0.86, 0.255), (0.90, 0.47), (0.82, 0.50), (0.76, 0.34)]
+    c.decal("front", "black", side)  # side intakes hooking under the grille corners
+    c.honeycomb("front", side, 0.032, mat="trim")
+    c.decal("front", "silver", [(-0.1, 0.685), (0.045, 0.685), (0.135, 0.712), (0.04, 0.718), (-0.1, 0.718)])
+    c.decal("front", "green", rect(-0.1, 0.03, 0.69, 0.714), noline=True)
+    c.decal("front", None, [(-0.1, 0.19), (0.62, 0.20), (0.80, 0.24), (0.62, 0.17), (-0.1, 0.165)])
+    c.splitter(0.13, thick=0.04)
+    # tail: slim C-shaped lamps, ducktail lip, badge, black diffuser with two oval pipes
+    path = [(0.46, 0.955), (0.72, 0.965), (0.87, 0.945), (0.89, 0.895), (0.78, 0.866), (0.22, 0.868)]
+    c.stroke("rear", "black", path, 0.062, noline=False)
+    c.stroke("rear", "red", path, 0.022)
+    c.stroke("rear", "glow", [(0.56, 0.958), (0.80, 0.955), (0.86, 0.925)], 0.010)
+    c.decal("rear", "silver", [(-0.1, 0.90), (0.05, 0.90), (0.15, 0.93), (-0.1, 0.928)])
+    c.decal("rear", "green", rect(-0.1, 0.028, 0.904, 0.924), noline=True)
+    c.decal("rear", None, [(-0.1, 0.64), (0.55, 0.66), (0.70, 0.79), (-0.1, 0.775)])
+    c.decal("rear", "black", [(-0.1, 0.30), (0.70, 0.32), (0.82, 0.60), (0.55, 0.645), (-0.1, 0.645)])
+    c.decal("rear", None, rect(-0.1, 0.25, 0.525, 0.625))
+    c.decal("rear", "red", [(0.56, 0.60), (0.70, 0.605), (0.69, 0.63), (0.56, 0.625)])
+    for w in (0.12, 0.30):
+        c.stroke("rear", "trim", [(w, 0.33), (w, 0.45)], 0.028)
+    side_prism(c.mesh, [(4.49, 1.0), (4.68, 1.005), (4.725, 1.045), (4.65, 1.045)], -0.66, 0.66, "paint")
+    for sign in (1, -1):  # one big oval pipe a side
+        oval(c.mesh, 4.52, 4.731, sign * 0.53, 0.41, 0.112, 0.068, "silver")
+        oval(c.mesh, 4.71, 4.734, sign * 0.53, 0.41, 0.088, 0.048, "black")
+    c.mirrors(2.38, 0.99, 0.985, size=(0.09, 0.115, 0.052), mat="trim")
+    c.wheels(spokes=7, twin=0.17, width=0.028, rim=0.79)
     return c
 
 
@@ -334,95 +448,144 @@ def mr2():
     for sign in (1, -1):
         w0, w1 = sign * 0.34, sign * 0.66
         side_prism(c.mesh, [(0.40, 0.55), (0.66, 0.64), (0.68, 0.76), (0.43, 0.745)], w0, w1, "paint")
-        side_prism(c.mesh, [(0.385, 0.60), (0.41, 0.60), (0.438, 0.715), (0.413, 0.715)],
-                   sign * 0.37, sign * 0.63, "lens")
-        for w in (0.44, 0.56):
-            tube(c.mesh, (0.385, sign * w, 0.657), (0.43, sign * w, 0.657), 0.045, "lamp")
+        side_prism(c.mesh, [(0.385, 0.595), (0.41, 0.595), (0.440, 0.722), (0.415, 0.722)],
+                   sign * 0.355, sign * 0.645, "black")
+        side_prism(c.mesh, [(0.378, 0.612), (0.392, 0.612), (0.413, 0.700), (0.399, 0.700)],
+                   sign * 0.385, sign * 0.615, "lamp")
+        side_prism(c.mesh, [(0.374, 0.650), (0.384, 0.650), (0.394, 0.690), (0.384, 0.690)],
+                   sign * 0.41, sign * 0.49, "drl")
     c.decal("top", None, rect(3.32, 3.98, -0.1, 0.56))
     for s in (3.42, 3.52, 3.62, 3.72):
         c.decal("top", "black", rect(s, s + 0.05, 0.04, 0.40))
-    # face
-    c.decal("front", "black", [(-0.1, 0.235), (0.38, 0.24), (0.34, 0.335), (-0.1, 0.34)])
-    c.decal("front", "black", [(0.47, 0.24), (0.68, 0.25), (0.70, 0.33), (0.48, 0.32)])
-    c.decal("front", "amber", [(0.42, 0.385), (0.70, 0.395), (0.71, 0.46), (0.43, 0.445)])
-    c.decal("front", "lens", [(0.56, 0.39), (0.70, 0.395), (0.71, 0.46), (0.57, 0.45)])
-    c.splitter(0.03, 0.185, thick=0.03)
-    # tail: the full-width garnish, spoiler on two feet, twin pipes
-    c.decal("rear", "black", [(-0.1, 0.63), (0.73, 0.635), (0.75, 0.825), (-0.1, 0.825)])
-    c.decal("rear", "red", rect(0.40, 0.56, 0.655, 0.80))
-    c.decal("rear", "amber", rect(0.575, 0.71, 0.655, 0.80))
-    c.decal("rear", "red", rect(-0.1, 0.36, 0.70, 0.755))
+    # face: slatted centre grille with its body-colour bar, square fog lamps, long indicators, emblem
+    centre = [(-0.1, 0.232), (0.40, 0.238), (0.42, 0.338), (-0.1, 0.342)]
+    c.decal("front", "black", centre)
+    for w in (0.07, 0.20, 0.33):
+        c.stroke("front", "housing", [(w, 0.242), (w, 0.335)], 0.016)
+    c.stroke("front", "paint", [(-0.05, 0.287), (0.40, 0.287)], 0.024, noline=False)
+    c.lamp_unit("front", [(0.455, 0.232), (0.685, 0.244), (0.705, 0.342), (0.462, 0.334)], rim=0.010, edge="trim")
+    c.decal("front", "lens", [(0.485, 0.256), (0.660, 0.264), (0.670, 0.318), (0.490, 0.312)], noline=True)
+    c.decal("front", "lamp", disc(0.565, 0.287, 0.030, 0.022), noline=True)
+    c.decal("front", "amber", [(0.415, 0.392), (0.665, 0.402), (0.668, 0.458), (0.425, 0.447)])
+    c.stroke("front", "lamp", [(0.45, 0.424), (0.64, 0.431)], 0.010)
+    c.decal("front", "lens", [(0.675, 0.402), (0.735, 0.406), (0.735, 0.458), (0.678, 0.458)])
+    ring = [(0.048 * np.cos(t), 0.515 + 0.030 * np.sin(t)) for t in np.linspace(-np.pi / 2, np.pi / 2, 12)]
+    c.stroke("front", "lens", ring, 0.011)
+    c.stroke("front", "lens", [(0.0, 0.545), (0.0, 0.49)], 0.010)
+    c.splitter(0.185, thick=0.03)
+    # tail: segmented clusters (amber, red, white reversing), mesh centre garnish with the model badge
+    c.decal("rear", "black", [(-0.1, 0.632), (0.76, 0.638), (0.77, 0.825), (-0.1, 0.825)])
+    c.lamp_unit("rear", [(0.355, 0.652), (0.745, 0.660), (0.755, 0.805), (0.355, 0.808)], rim=0.010,
+                fill="taildark", edge="trim")
+    c.decal("rear", "amber", [(0.655, 0.668), (0.738, 0.670), (0.745, 0.794), (0.655, 0.795)])
+    c.decal("rear", "red", rect(0.375, 0.455, 0.672, 0.790))
+    c.decal("rear", "lens", rect(0.470, 0.535, 0.672, 0.790))
+    c.decal("rear", "red", rect(0.550, 0.635, 0.672, 0.790))
+    for h in (0.705, 0.755):
+        c.stroke("rear", "glow", [(0.385, h), (0.445, h)], 0.009)
+        c.stroke("rear", "glow", [(0.56, h), (0.625, h)], 0.009)
+    c.honeycomb("rear", rect(0.0, 0.34, 0.655, 0.805), 0.028)
+    for h in (0.700, 0.762):
+        c.stroke("rear", "trim", [(-0.02, h), (0.335, h)], 0.018)
+    c.decal("rear", "red", rect(-0.1, 0.095, 0.712, 0.750))
+    for w in (0.022, 0.055):
+        c.stroke("rear", "drl", [(w, 0.720), (w, 0.742)], 0.012)
+    ring = [(0.045 * np.cos(t), 0.853 + 0.020 * np.sin(t)) for t in np.linspace(-np.pi / 2, np.pi / 2, 12)]
+    c.stroke("rear", "lens", ring, 0.010)
     c.decal("rear", None, rect(-0.1, 0.19, 0.46, 0.58))
     c.decal("rear", "black", [(-0.1, 0.31), (0.66, 0.32), (0.70, 0.43), (-0.1, 0.43)])
     c.pipes((0.45,), 0.335, 0.05)
     for sign in (1, -1):
         side_prism(c.mesh, [(3.86, 0.91), (4.12, 0.92), (4.15, 1.06), (4.00, 1.06)], sign * 0.66, sign * 0.76, "paint")
-    side_prism(c.mesh, [(3.90, 1.035), (4.02, 1.03), (4.19, 1.06), (4.19, 1.085), (3.98, 1.085)], -0.77, 0.77, "paint")
+    side_prism(c.mesh, [(3.88, 1.035), (4.00, 1.03), (4.17, 1.06), (4.17, 1.085), (3.96, 1.085)], -0.77, 0.77, "paint")
     c.mirrors(1.80, 0.87, 0.915, size=(0.08, 0.11, 0.055), stalk_w=0.66)
     c.wheels(spokes=5, width=0.062, rim=0.70)
     return c
 
 
 def m4():
+    """G82 coupe, 2021-23. 4794 x 1887 x 1393, wheelbase 2857, front overhang 866, tracks 1617/1605, 19/20in."""
     c = Car(
-        length=4.794, front_axle=0.89, wheelbase=2.857, tyre_f=(0.34, 0.285), tyre_r=(0.35, 0.295),
-        top=[(0, 0.77), (0.07, 0.815), (0.45, 0.885), (1.1, 0.955), (1.85, 0.975), (2.6, 0.945), (3.9, 1.055),
-             (4.2, 1.10), (4.65, 1.11), (4.75, 1.095), (4.794, 1.0)],
-        fender=[(0, 0.735), (0.3, 0.845), (0.89, 0.915), (1.85, 0.935), (2.8, 0.935), (3.75, 1.055), (4.35, 1.085),
+        length=4.794, front_axle=0.866, wheelbase=2.857, tyre_f=(0.337, 0.275), tyre_r=(0.341, 0.285),
+        top=[(0, 0.74), (0.07, 0.792), (0.45, 0.868), (1.0, 0.945), (1.6, 0.99), (2.5, 0.955), (3.8, 1.075),
+             (4.1, 1.115), (4.62, 1.135), (4.74, 1.12), (4.794, 1.01)],
+        fender=[(0, 0.71), (0.3, 0.825), (0.87, 0.905), (1.7, 0.945), (2.8, 0.95), (3.72, 1.055), (4.35, 1.095),
                 (4.794, 1.02)],
-        under=[(0, 0.22), (0.3, 0.155), (3.95, 0.17), (4.4, 0.27), (4.794, 0.37)],
-        half=[(0, 0.775), (0.12, 0.865), (0.4, 0.925), (0.89, 0.944), (1.9, 0.915), (2.9, 0.918), (3.75, 0.944),
-              (4.4, 0.92), (4.794, 0.825)],
-        roof=[(1.78, 1.00), (2.15, 1.20), (2.55, 1.352), (2.90, 1.393), (3.20, 1.38), (3.55, 1.30),
-              (3.90, 1.18), (4.22, 1.095)],
-        roof_half=[(1.78, 0.62), (2.4, 0.59), (3.1, 0.58), (3.6, 0.54), (4.22, 0.58)],
-        base_half=[(1.78, 0.68), (2.2, 0.80), (3.1, 0.81), (3.75, 0.75), (4.22, 0.64)],
-        cabin=(1.78, 4.2), screen_end=2.52, rear_glass=3.36)
-    # side glass with the Hofmeister kink
-    c.windows([(2.06, 0.98), (2.36, 1.21), (2.66, 1.32), (3.05, 1.335), (3.40, 1.275), (3.72, 1.155),
-               (3.62, 1.125), (3.60, 1.035), (3.0, 0.98)], pillars=[rect(2.98, 3.06, 0.9, 1.45)])
-    c.decal("top", "trim", [(2.53, -0.1), (2.53, 0.54), (3.35, 0.52), (3.35, -0.1)], on=("cabin",), umax=0.95)
-    c.decal("top", "black", rect(2.60, 3.28, 0.15, 0.19), on=("cabin",), umax=0.95)
-    c.decal("side", None, [(1.93, 0.31), (2.04, 0.62), (1.96, 0.95), (3.36, 0.975), (3.40, 0.62), (3.26, 0.31)])
-    c.decal("side", "trim", [(3.02, 0.885), (3.25, 0.895), (3.24, 0.925), (3.03, 0.918)])
-    c.decal("side", "black", [(1.44, 0.62), (1.60, 0.66), (1.55, 0.83), (1.45, 0.80)])
-    c.decal("side", None, [(1.55, 0.36), (3.35, 0.38), (3.5, 0.50), (3.2, 0.46), (1.75, 0.45)])
-    c.skirt(0.24, 0.27)
-    # hood with its two creases
-    c.decal("top", None, [(0.14, -0.1), (0.14, 0.60), (0.7, 0.68), (1.76, 0.72), (1.76, -0.1)])
-    c.decal("top", None, [(0.14, -0.1), (0.14, 0.26), (1.72, 0.42), (1.72, -0.1)])
-    c.decal("top", "black", [(0.78, 0.22), (1.18, 0.30), (1.18, 0.33), (0.78, 0.27)])
-    # face: tall kidneys, slim lamps, side scoops
-    kidney = [(0.022, 0.40), (0.12, 0.29), (0.25, 0.325), (0.315, 0.50), (0.29, 0.73), (0.22, 0.795),
-              (0.07, 0.80), (0.022, 0.73)]
-    c.decal("front", "silver", [(0.008, 0.40), (0.11, 0.272), (0.263, 0.31), (0.334, 0.50), (0.308, 0.74),
-                                (0.232, 0.815), (0.058, 0.82), (0.008, 0.74)])
-    c.decal("front", "black", kidney)
-    for h in (0.39, 0.47, 0.55, 0.63, 0.71):
-        c.decal("front", "trim", rect(0.04, 0.29, h, h + 0.03))
-    c.decal("front", "silver", disc(0.0, 0.845, 0.045))
-    c.decal("front", "black", [(0.40, 0.665), (0.86, 0.70), (0.90, 0.80), (0.50, 0.785), (0.42, 0.735)])
-    c.decal("front", "lamp", [(0.52, 0.705), (0.66, 0.715), (0.69, 0.765), (0.55, 0.755)])
-    c.decal("front", "lamp", [(0.70, 0.72), (0.82, 0.73), (0.85, 0.775), (0.73, 0.768)])
-    c.decal("front", "black", [(0.47, 0.235), (0.83, 0.26), (0.86, 0.56), (0.70, 0.54), (0.56, 0.40)])
-    c.decal("front", "trim", [(0.60, 0.33), (0.83, 0.345), (0.835, 0.375), (0.63, 0.36)])
-    c.decal("front", "black", [(-0.1, 0.20), (0.40, 0.21), (0.35, 0.265), (-0.1, 0.27)])
-    c.splitter(0.06, 0.17)
-    # tail: L-shaped lamps, lip spoiler, diffuser, four pipes
-    c.decal("rear", "black", [(0.38, 0.86), (0.84, 0.855), (0.89, 0.94), (0.86, 1.015), (0.44, 0.995)])
-    c.decal("rear", "red", [(0.44, 0.885), (0.80, 0.88), (0.85, 0.95), (0.83, 0.995), (0.79, 0.995),
-                            (0.79, 0.945), (0.76, 0.915), (0.46, 0.92)])
-    c.decal("rear", "amber", [(0.50, 0.945), (0.73, 0.94), (0.75, 0.97), (0.52, 0.973)])
-    c.decal("rear", "silver", disc(0.0, 0.96, 0.05))
-    c.decal("rear", None, [(-0.1, 0.66), (0.34, 0.66), (0.40, 0.82), (-0.1, 0.82)])
-    c.decal("rear", "black", [(-0.1, 0.36), (0.74, 0.375), (0.82, 0.64), (0.64, 0.62), (0.60, 0.58), (-0.1, 0.58)])
-    for w in (0.10, 0.22):
-        c.decal("rear", "trim", rect(w, w + 0.035, 0.36, 0.46))
-    c.pipes((0.37, 0.52), 0.46, 0.062)
-    side_prism(c.mesh, [(4.54, 1.095), (4.77, 1.085), (4.82, 1.14), (4.76, 1.14)], -0.70, 0.70, "black")
-    side_prism(c.mesh, [(3.62, 1.245), (3.74, 1.20), (3.82, 1.27), (3.76, 1.275)], -0.018, 0.018, "black")  # fin
-    c.mirrors(2.15, 0.975, 1.05, size=(0.085, 0.125, 0.055), mat="trim")
-    c.wheels(spokes=5, twin=0.27, width=0.038, rim=0.76)
+        under=[(0, 0.21), (0.3, 0.145), (3.95, 0.155), (4.4, 0.23), (4.794, 0.29)],
+        half=[(0, 0.775), (0.12, 0.865), (0.4, 0.925), (0.87, 0.944), (1.9, 0.912), (2.9, 0.918), (3.72, 0.944),
+              (4.4, 0.92), (4.794, 0.83)],
+        roof=[(1.58, 0.985), (1.95, 1.19), (2.35, 1.34), (2.70, 1.393), (3.05, 1.375), (3.45, 1.305),
+              (3.75, 1.225), (4.10, 1.11)],
+        roof_half=[(1.58, 0.62), (2.3, 0.59), (2.9, 0.58), (3.5, 0.53), (4.1, 0.58)],
+        base_half=[(1.58, 0.68), (2.0, 0.80), (3.0, 0.81), (3.6, 0.75), (4.1, 0.65)],
+        cabin=(1.58, 4.09), screen_end=2.36, rear_glass=3.22, nose=0.24, tail=0.12)
+    # side glass: long, rising, with the Hofmeister kink
+    c.windows([(1.86, 0.99), (2.18, 1.19), (2.50, 1.31), (2.90, 1.33), (3.30, 1.275), (3.68, 1.165),
+               (3.56, 1.135), (3.52, 1.05), (2.9, 0.995)], pillars=[rect(2.90, 2.98, 0.9, 1.45)])
+    c.decal("top", "trim", [(2.37, -0.1), (2.37, 0.55), (3.20, 0.52), (3.20, -0.1)], on=("cabin",), umax=0.95)
+    for w in (0.16,):  # the two channels in the carbon roof
+        c.decal("top", "black", rect(2.45, 3.12, w, w + 0.045), on=("cabin",), umax=0.95)
+    c.decal("side", None, [(1.76, 0.31), (1.88, 0.62), (1.80, 0.945), (3.22, 0.975), (3.28, 0.62), (3.10, 0.31)])
+    c.stroke("side", "trim", [(2.90, 0.885), (3.12, 0.892)], 0.035, noline=False)
+    # M gill behind the front wheel
+    c.decal("side", "black", [(1.30, 0.50), (1.44, 0.56), (1.58, 0.74), (1.44, 0.84), (1.34, 0.82), (1.46, 0.72)])
+    c.stroke("side", "lens", [(1.38, 0.55), (1.50, 0.73), (1.39, 0.81)], 0.016)
+    c.decal("side", None, [(1.45, 0.34), (3.20, 0.36), (3.42, 0.52), (3.05, 0.45), (1.65, 0.44)])
+    c.skirt(0.23, 0.27)
+    # hood: shut line, power dome, creases
+    c.decal("top", None, [(0.12, -0.1), (0.13, 0.62), (0.65, 0.70), (1.55, 0.73), (1.55, -0.1)])
+    c.decal("top", None, [(0.12, -0.1), (0.12, 0.30), (1.54, 0.50), (1.54, -0.1)])
+    c.decal("top", None, [(0.20, -0.1), (0.20, 0.10), (1.53, 0.24), (1.53, -0.1)])
+    # the tall kidneys: nearly half a metre high, inner edges straight, outer edges folding in low down
+    kidney = [(0.024, 0.700), (0.065, 0.718), (0.265, 0.708), (0.335, 0.655), (0.350, 0.515), (0.300, 0.325),
+              (0.215, 0.200), (0.080, 0.182), (0.024, 0.235)]
+    surround = [(0.006, 0.712), (0.060, 0.738), (0.275, 0.727), (0.358, 0.664), (0.374, 0.515), (0.320, 0.315),
+                (0.228, 0.180), (0.072, 0.162), (0.006, 0.228)]
+    c.decal("front", "silver", surround, smax=0.6)
+    c.decal("front", "black", kidney, smax=0.6)
+    for h in (0.255, 0.325, 0.395, 0.465, 0.535, 0.605, 0.665):
+        hi = 0.24 if h < 0.27 else 0.29 if h < 0.34 else 0.325
+        c.stroke("front", "disc", [(0.045, h), (hi, h)], 0.022, smax=0.6)
+    c.decal("front", "silver", disc(0.0, 0.762, 0.046), smax=0.6, n=0.05)
+    c.decal("front", "blue", [(0.0, 0.762), (0.036, 0.762), (0.027, 0.785), (0.0, 0.798)], smax=0.6, n=0.05,
+            noline=True)
+    # slim headlamps with the two hooked light guides and blue laser accents
+    lamp = [(0.425, 0.628), (0.50, 0.688), (0.68, 0.735), (0.875, 0.772), (0.895, 0.728), (0.80, 0.652),
+            (0.65, 0.612), (0.50, 0.605)]
+    c.lamp_unit("front", lamp, rim=0.014)
+    for x in (0.0, 0.175):
+        c.stroke("front", "drl", [(0.475 + x, 0.655 + x * 0.22), (0.515 + x, 0.632 + x * 0.20),
+                                  (0.600 + x, 0.636 + x * 0.22), (0.640 + x, 0.688 + x * 0.28)], 0.019)
+        c.stroke("front", "blue", [(0.565 + x, 0.660 + x * 0.22), (0.598 + x, 0.690 + x * 0.26)], 0.014)
+        c.decal("front", "lamp", disc(0.535 + x, 0.662 + x * 0.22, 0.020, 0.017), noline=True)
+    # lower intakes with honeycomb, outer blades
+    intake = [(0.375, 0.445), (0.66, 0.445), (0.745, 0.405), (0.64, 0.195), (0.265, 0.182), (0.335, 0.300)]
+    c.decal("front", "black", intake)
+    c.honeycomb("front", intake, 0.033, mat="trim")
+    c.decal("front", "black", [(0.815, 0.215), (0.895, 0.245), (0.895, 0.47), (0.845, 0.52)])
+    c.decal("front", None, [(0.70, 0.47), (0.86, 0.56), (0.80, 0.30), (0.70, 0.19)])
+    c.splitter(0.115, thick=0.04)
+    # tail (2021-23): hooked lamps, dark red with bright L-shaped guides
+    lamp = [(0.355, 0.915), (0.60, 0.900), (0.72, 0.862), (0.865, 0.868), (0.905, 0.935), (0.885, 1.005),
+            (0.78, 1.015), (0.645, 0.962), (0.375, 0.958)]
+    c.lamp_unit("rear", lamp, rim=0.012, fill="taildark", edge="black")
+    c.stroke("rear", "red", [(0.385, 0.932), (0.62, 0.925), (0.735, 0.888), (0.85, 0.892), (0.878, 0.94)], 0.030)
+    c.stroke("rear", "glow", [(0.40, 0.933), (0.62, 0.926), (0.735, 0.889), (0.845, 0.893)], 0.010)
+    c.stroke("rear", "drl", [(0.70, 0.962), (0.79, 0.988), (0.865, 0.980)], 0.014)
+    c.decal("rear", "silver", disc(0.0, 1.0, 0.048))
+    c.decal("rear", "blue", [(0.0, 1.0), (0.037, 1.0), (0.028, 1.024), (0.0, 1.037)], noline=True)
+    c.decal("rear", None, [(-0.1, 0.72), (0.29, 0.72), (0.33, 0.885), (-0.1, 0.885)])
+    c.decal("rear", None, rect(-0.1, 0.245, 0.745, 0.855))
+    c.decal("rear", None, [(-0.1, 0.62), (0.72, 0.64), (0.86, 0.80), (0.80, 0.56), (-0.1, 0.55)])
+    c.decal("rear", "red", [(0.775, 0.43), (0.815, 0.45), (0.825, 0.62), (0.785, 0.60)])
+    c.decal("rear", "black", [(-0.1, 0.24), (0.70, 0.255), (0.775, 0.50), (0.62, 0.52), (-0.1, 0.52)])
+    for w in (0.13, 0.29):
+        c.stroke("rear", "disc", [(w, 0.27), (w, 0.44)], 0.028, noline=False)
+    c.pipes((0.425, 0.565), 0.375, 0.058)
+    side_prism(c.mesh, [(4.53, 1.12), (4.745, 1.105), (4.794, 1.165), (4.74, 1.165)], -0.69, 0.69, "black")
+    side_prism(c.mesh, [(3.42, 1.27), (3.55, 1.23), (3.63, 1.32), (3.56, 1.325)], -0.018, 0.018, "black")  # fin
+    c.mirrors(1.95, 0.985, 1.055, size=(0.085, 0.12, 0.055), mat="trim")
+    c.wheels(spokes=7, twin=0.20, width=0.026, rim=0.76)
     return c
 
 
@@ -430,7 +593,7 @@ CARS = {
     "gt500": (gt500, "shelby-gt500-turnaround.png"),
     "db12": (db12, "aston-martin-db12-turnaround.png"),
     "mr2": (mr2, "toyota-mr2-sw20-turnaround.png"),
-    "m4": (m4, "bmw-g80-m4-turnaround.png"),
+    "m4": (m4, "bmw-g82-m4-turnaround.png"),
 }
 
 if __name__ == "__main__":
