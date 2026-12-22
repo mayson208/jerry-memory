@@ -17,6 +17,10 @@ MIN_CHUNK_TOKENS = 40  # [index]
 HASHING_DIM = 512  # part of the embedder id, so changing it needs no version bump
 
 RRF_K = 60
+VECTOR_WEIGHTS: dict[str, float] = {"hashing-v1-512": 0.25}
+"""Weight of the vector ranking in hybrid fusion, by embedder id; keyword ranking is always 1.0.
+Embedders not listed get ``DEFAULT_VECTOR_WEIGHT``. See ADR-0011."""
+DEFAULT_VECTOR_WEIGHT = 1.0
 CANDIDATES_PER_RETRIEVER = 50
 DEFAULT_K = 5
 DEFAULT_TOKEN_BUDGET = 1500

@@ -48,6 +48,15 @@ def test_rrf_fuse() -> None:
     assert rrf_fuse([[], []]) == []
 
 
+def test_rrf_fuse_weights() -> None:
+    # Equal weights: "b" (rank 2 + rank 1) beats "a". A near-zero second weight flips it.
+    assert [i for i, _ in rrf_fuse([["a", "b"], ["b"]])] == ["b", "a"]
+    assert [i for i, _ in rrf_fuse([["a", "b"], ["b"]], weights=[1.0, 0.01])] == ["a", "b"]
+    assert rrf_fuse([["a"]], weights=[0.5]) == [("a", pytest.approx(0.5 / 61))]
+    with pytest.raises(ValueError):
+        rrf_fuse([["a"], ["b"]], weights=[1.0])
+
+
 @pytest.mark.parametrize(
     ("text", "budget", "want"),
     [
@@ -85,6 +94,17 @@ def test_packer_truncates_only_an_oversized_first_hit() -> None:
     assert only.token_count == counter.count(only.text) == 10
     assert hits[0].text.startswith(only.text)
     assert pack_hits([], counter, k=1, token_budget=1, max_per_note=1) == ()
+
+
+def test_hybrid_down_weights_the_hashing_vector_ranking(searcher: Searcher) -> None:
+    """ADR-0011: with the hashing embedder the vector ranking counts for 0.25 of a keyword one."""
+    hits = searcher.search("which fuse protects the lamp motor", mode="hybrid", k=10).hits
+    assert any(h.fts_rank and h.vector_rank for h in hits)
+    for h in hits:
+        want = (1 / (60 + h.fts_rank) if h.fts_rank else 0) + (
+            0.25 / (60 + h.vector_rank) if h.vector_rank else 0
+        )
+        assert h.score == pytest.approx(want)
 
 
 @pytest.mark.parametrize("mode", MODES)

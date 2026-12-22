@@ -16,7 +16,9 @@ from .config import (
     DEFAULT_K,
     DEFAULT_MAX_PER_NOTE,
     DEFAULT_TOKEN_BUDGET,
+    DEFAULT_VECTOR_WEIGHT,
     RRF_K,
+    VECTOR_WEIGHTS,
     Config,
 )
 from .embed import HashingEmbedder
@@ -40,13 +42,22 @@ def fts_query(text: str) -> str:
     return " OR ".join(f'"{word}"' for word in words)
 
 
-def rrf_fuse(rankings: Sequence[Sequence[str]], k: int = RRF_K) -> list[tuple[str, float]]:
-    """Reciprocal rank fusion: each id scores the sum over rankings of ``1 / (k + rank)``, rank
-    starting at 1. Best first, ties by id ascending."""
+def rrf_fuse(
+    rankings: Sequence[Sequence[str]],
+    k: int = RRF_K,
+    weights: Sequence[float] | None = None,
+) -> list[tuple[str, float]]:
+    """Reciprocal rank fusion: each id scores the sum over rankings of ``weight / (k + rank)``,
+    rank starting at 1. ``weights`` has one entry per ranking, default all 1.0. Best first,
+    ties by id ascending."""
+    if weights is None:
+        weights = [1.0] * len(rankings)
+    if len(weights) != len(rankings):
+        raise ValueError("weights needs one entry per ranking")
     scores: defaultdict[str, float] = defaultdict(float)
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights, strict=True):
         for rank, item in enumerate(ranking, start=1):
-            scores[item] += 1 / (k + rank)
+            scores[item] += weight / (k + rank)
     return sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))
 
 
@@ -203,7 +214,11 @@ class Searcher:
         fts = self.store.fts_search(match, limit) if mode != "vector" else []
         vector = self._vector_search(query, limit) if mode != "fts" else []
         fts_ids, vector_ids = [i for i, _ in fts], [i for i, _ in vector]
-        ranked = rrf_fuse([fts_ids, vector_ids]) if mode == "hybrid" else fts or vector
+        if mode == "hybrid":
+            weight = VECTOR_WEIGHTS.get(self._embedder.embedder_id, DEFAULT_VECTOR_WEIGHT)
+            ranked = rrf_fuse([fts_ids, vector_ids], weights=[1.0, weight])
+        else:
+            ranked = fts or vector
         fts_ranks = {chunk_id: rank for rank, chunk_id in enumerate(fts_ids, start=1)}
         vector_ranks = {chunk_id: rank for rank, chunk_id in enumerate(vector_ids, start=1)}
         chunks = self.store.get_chunks([chunk_id for chunk_id, _ in ranked])
