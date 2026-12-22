@@ -34,7 +34,7 @@ class JerryMemoryError(Exception):
 
 
 class EmbedderUnavailableError(JerryMemoryError):
-    """An optional embedder was requested but its extra is not installed."""
+    """An optional embedder (or reranker) was requested but its extra is not installed."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -239,3 +239,16 @@ class Embedder(Protocol):
     def embed_query(self, text: str) -> FloatMatrix:
         """Shape ``(dim,)``."""
         ...
+
+
+class Reranker(Protocol):
+    """Scores how well each passage answers a query (higher is better). See ADR-0013.
+
+    Must return one finite float per text, in input order, and be deterministic for the same
+    input. ``reranker_id`` names the model, so results can record which one ran.
+    """
+
+    @property
+    def reranker_id(self) -> str: ...
+
+    def score(self, query: str, texts: Sequence[str]) -> list[float]: ...

@@ -478,3 +478,12 @@ def test_main_with_a_missing_vault_exits_1(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err.startswith("error: no such vault directory")
+
+
+def test_search_description_tells_the_caller_to_verify_answers(
+    vault: Path, tools: MemoryTools
+) -> None:
+    description = _tool_names(_server(tools, vault, enable=False))["search_memory"].description
+    assert "not confirmed answers" in description
+    assert "does not record it" in description
+    assert "empty result" in description

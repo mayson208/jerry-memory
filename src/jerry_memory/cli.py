@@ -35,6 +35,7 @@ from typing import get_args
 
 from .config import DEFAULT_K, DEFAULT_TOKEN_BUDGET, Config
 from .embed import get_embedder
+from .rerank import get_reranker
 from .search import Searcher
 from .types import JerryMemoryError, SearchMode
 
@@ -48,6 +49,11 @@ def _parser() -> argparse.ArgumentParser:
         type=float,
         default=None,
         help="relevance floor: return nothing if the best keyword (BM25) score is below this",
+    )
+    parser.add_argument(
+        "--rerank",
+        action="store_true",
+        help="re-order the top candidates with a local cross-encoder (needs the [semantic] extra)",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -125,8 +131,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.vault.is_dir():
             raise JerryMemoryError(f"no such vault directory: {args.vault}")
         embedder = get_embedder(args.embedder)
+        reranker = get_reranker("cross-encoder") if args.rerank else None
         with Searcher(
-            Config.for_vault(args.vault), embedder=embedder, min_fts_score=args.min_score
+            Config.for_vault(args.vault),
+            embedder=embedder,
+            min_fts_score=args.min_score,
+            reranker=reranker,
         ) as searcher:
             _COMMANDS[args.command](searcher, args)
     except (JerryMemoryError, ValueError) as error:

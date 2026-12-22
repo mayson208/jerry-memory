@@ -22,7 +22,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-from jerry_memory.config import DEFAULT_MAX_PER_NOTE, DEFAULT_TOKEN_BUDGET, RRF_K
+from jerry_memory.config import (
+    DEFAULT_MAX_PER_NOTE,
+    DEFAULT_TOKEN_BUDGET,
+    RERANK_CANDIDATES,
+    RRF_K,
+)
 from jerry_memory.types import GoldenRow, SearchMode, SearchResult, TokenCounter
 
 from .golden import ANSWERABLE, GOLDEN_PATH, SPLITS, golden_sha256, load_golden
@@ -176,6 +181,23 @@ def git_state(repo: Path) -> tuple[str, bool]:
     return run("rev-parse", "HEAD").strip(), bool(run("status", "--porcelain").strip())
 
 
+def extra_params(min_score: float | None, reranker_id: str | None) -> dict[str, float | str] | None:
+    """Results ``params`` when a floor or reranker was used, else ``None`` (the defaults)."""
+    if min_score is None and reranker_id is None:
+        return None
+    params: dict[str, float | str] = {
+        "token_budget": DEFAULT_TOKEN_BUDGET,
+        "max_per_note": DEFAULT_MAX_PER_NOTE,
+        "rrf_k": RRF_K,
+    }
+    if min_score is not None:
+        params["min_fts_score"] = min_score
+    if reranker_id is not None:
+        params["reranker"] = reranker_id
+        params["rerank_candidates"] = RERANK_CANDIDATES
+    return params
+
+
 def build_results(
     *,
     runs: list[dict[str, Any]],
@@ -188,7 +210,7 @@ def build_results(
     commit: str,
     dirty: bool,
     created: str,
-    params: dict[str, float] | None = None,
+    params: dict[str, float | str] | None = None,
 ) -> dict[str, Any]:
     """Assemble the results object with keys in SCHEMA.md order."""
     return {
@@ -221,6 +243,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--min-score", type=float, default=None, help="relevance floor to evaluate (default off)"
     )
     parser.add_argument(
+        "--rerank", action="store_true", help="evaluate with the cross-encoder reranker"
+    )
+    parser.add_argument(
         "--reference", action="store_true", help="write evals/results/<date>-<id>.json"
     )
     args = parser.parse_args(argv)
@@ -229,6 +254,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     from jerry_memory.config import Config
     from jerry_memory.embed import get_embedder
     from jerry_memory.indexer import discover_notes
+    from jerry_memory.rerank import get_reranker
     from jerry_memory.search import Searcher
     from jerry_memory.tokens import ApproxTokenCounter
 
@@ -236,11 +262,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     rows = load_golden(args.golden)
     counter = ApproxTokenCounter()
     embedder = get_embedder(args.embedder)
+    reranker = get_reranker("cross-encoder") if args.rerank else None
     with Searcher(
         Config.for_vault(vault),
         embedder=embedder,
         counter=counter,
         min_fts_score=args.min_score,
+        reranker=reranker,
     ) as searcher:
         searcher.sync()
         chunks = searcher.store.chunks()
@@ -262,21 +290,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             "full_vault_tokens": sum(counter.count(n.text) for n in notes),
             "memory_loader_tokens": memory_loader_tokens(vault, counter),
         },
-        params=(
-            None
-            if args.min_score is None
-            else {
-                "token_budget": DEFAULT_TOKEN_BUDGET,
-                "max_per_note": DEFAULT_MAX_PER_NOTE,
-                "rrf_k": RRF_K,
-                "min_fts_score": args.min_score,
-            }
-        ),
+        params=extra_params(args.min_score, reranker.reranker_id if reranker else None),
         commit=commit,
         dirty=dirty,
         created=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     )
-    suffix = "" if args.min_score is None else f"-floor{args.min_score:g}"
+    suffix = ("" if args.min_score is None else f"-floor{args.min_score:g}") + (
+        "-rerank" if reranker else ""
+    )
     name = f"{now:%Y-%m-%d}-{embedder_id}{suffix}.json"
     out_dir = Path(__file__).with_name("results") if args.reference else vault / ".memory" / "evals"
     out_dir.mkdir(parents=True, exist_ok=True)
