@@ -25,7 +25,7 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
 - Golden set v2: 64 rows (32 dev / 32 test, 6 unanswerable each, incl. topic-present traps);
   reviewed by Rachel 2026-12-21.
 - Rerank (ADR-0013): opt-in `--rerank`, local cross-encoder over the top 20. Test hybrid R@1
-  0.48 -> 0.67, MRR 0.65 -> 0.78, ~250 ms per search. Does not judge answerability.
+  0.48 -> 0.67 before demotion (0.56 -> 0.67 after), ~250 ms per search. Does not judge answerability.
 - Answerability: the calling model judges it (tool description, commit 2d6cb13). Live check
   2026-12-21: 5/5 trick questions "not recorded", 3/3 answerable correct (one model, one run).
 - Session demotion (ADR-0014): `06-Sessions` hits move down 3 places by default. Session note at #1
