@@ -1,0 +1,2 @@
+# Notes the memory engine must never read or index (format: docs/decisions/ADR-0001).
+07-Reference/API-Key-Locations.md
