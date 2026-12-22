@@ -68,3 +68,7 @@ class Config:
         """Default layout: the index at ``<vault>/.memory/index.db``."""
         root = vault_root.resolve()
         return cls(vault_root=root, db_path=root / ".memory" / "index.db")
+
+RERANK_CANDIDATES = 20
+"""How many fused candidates an opt-in reranker re-scores (the rest keep their order after them).
+See ADR-0013."""

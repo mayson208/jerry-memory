@@ -2,7 +2,8 @@
 
 `src/jerry_memory/mcp_server.py`, official `mcp` SDK, stdio only, extra `[mcp]`. Decision: ADR-0008.
 
-Start: `python -m jerry_memory.mcp_server [--vault PATH] [--embedder NAME] [--enable-log-session]`.
+Start: `python -m jerry_memory.mcp_server [--vault PATH] [--embedder NAME] [--min-score F]
+[--rerank] [--enable-log-session]`. `--min-score`: ADR-0012; `--rerank`: ADR-0013.
 Stdout carries the protocol, so diagnostics go to stderr. One `Searcher` per process. Expected
 errors (`JerryMemoryError`, `ValueError`) become MCP tool errors with a one-line message and no
 traceback or absolute path.

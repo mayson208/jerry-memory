@@ -28,7 +28,7 @@ python -m venv .venv
 The index lives in `.memory/index.db` (gitignored). `search` brings it up to date first.
 
 ## Measured results
-`python -m evals.run_eval --vault . [--embedder fastembed] --reference`
+`python -m evals.run_eval --vault . [--embedder fastembed] [--min-score 8] [--rerank] --reference`
 Golden set: 64 questions (32 dev, 32 test), 26 per split have an answer, 6 per split are deliberately
 unanswerable (3 of them "topic present, fact missing"). Hand-labelled against the vault's own notes.
 Full data: `evals/results/`. The table below is the committed reference run on the earlier 40-row set;
@@ -49,6 +49,9 @@ Cost: one search returns about 1,480 approx tokens, against 17,772 for loading t
 hybrid) at p50, measured on one Windows machine, reported but never used as a pass/fail gate.
 
 ## Known limits
+- **Reranking (ADR-0013).** `--rerank` re-orders the top 20 candidates with a local
+  cross-encoder: test hybrid R@1 0.48 -> 0.67, MRR 0.65 -> 0.78 (64-row set, ad hoc run), at ~250 ms
+  per search. It does not tell "answers it" from "on topic".
 - **Small eval.** 26 answerable questions per split, so one question moves a score by about 4 points.
   Differences of a few points are noise.
 - **Keyword search beats hybrid** on this vault. The cause (fusion weighting, embedder noise, or the small set) has not been investigated.

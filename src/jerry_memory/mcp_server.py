@@ -41,6 +41,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from .config import DEFAULT_K, DEFAULT_TOKEN_BUDGET, Config
 from .embed import get_embedder
 from .links import resolve_path
+from .rerank import get_reranker
 from .search import Searcher
 from .types import JerryMemoryError
 
@@ -368,6 +369,11 @@ def _parser() -> argparse.ArgumentParser:
         help="relevance floor: return nothing if the best keyword (BM25) score is below this",
     )
     parser.add_argument(
+        "--rerank",
+        action="store_true",
+        help="re-order the top candidates with a local cross-encoder (needs the [semantic] extra)",
+    )
+    parser.add_argument(
         "--enable-log-session",
         action="store_true",
         help="register log_session (writes 06-Sessions/<date>.md, which is pushed to GitHub)",
@@ -382,8 +388,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.vault.is_dir():
             raise JerryMemoryError(f"no such vault directory: {args.vault}")
         config = Config.for_vault(args.vault)
+        reranker = get_reranker("cross-encoder") if args.rerank else None
         with Searcher(
-            config, embedder=get_embedder(args.embedder), min_fts_score=args.min_score
+            config,
+            embedder=get_embedder(args.embedder),
+            min_fts_score=args.min_score,
+            reranker=reranker,
         ) as searcher:
             tools = MemoryTools(searcher, config.vault_root)
             server: Any = build_server(

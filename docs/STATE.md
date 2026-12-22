@@ -25,7 +25,7 @@ CI, and registration (see "Next").
 - P3 MCP server `src/jerry_memory/mcp_server.py` (tools: search_memory, get_linked_notes,
   log_session off by default) · live stdio smoke test lists the tools and returns wrapped results.
 - P4 docs: `docs/ENGINE.md`, README "Memory Engine" section.
-- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 249 passed, 3 skipped (2
+- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 257 passed, 4 skipped (2
   symlink tests need Windows symlink privilege, one skips when fastembed is installed).
 
 ## Unverified / gaps
@@ -40,9 +40,9 @@ CI, and registration (see "Next").
 - none
 
 ## Next task (exact)
-1. Answerability check: try a local cross-encoder reranker (fastembed `TextCrossEncoder`) as a
-   second-stage relevance gate, tuned on dev only. Why: on the 64-row set no BM25 floor separates
-   dev answerable (min top score 7.70) from off-topic unanswerable (max 7.86), and the
-   "topic present, fact missing" rows score 14-17, far above any floor.
-   Ad hoc results (hashing, floor 8): dev false-hit 0.50, test 0.83.
-2. Rachel: try one live `search_memory` call in a new session. (PR #1 merged to master 2026-12-21; MCP registered with `--min-score 8`.)
+1. Answerability check (LLM judge): neither the BM25 floor (ADR-0012) nor the cross-encoder
+   (ADR-0013) separates "answers it" from "on topic, fact missing" (dev `unans-chosen-voice-id`
+   reranks at 5.68, above most answerable rows). Design an opt-in judge step, tuned on dev only;
+   needs Rachel's OK for any API cost.
+2. Rachel: review the 24 new golden rows; decide whether the MCP registration gets `--rerank`
+   (test R@1 0.48 -> 0.67, ~250 ms per search). Then regenerate reference results.
