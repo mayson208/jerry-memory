@@ -26,7 +26,7 @@ CI, and registration (see "Next").
   log_session off by default) · live stdio smoke test lists the tools and returns wrapped results.
 - P4 docs: `docs/ENGINE.md`, README "Memory Engine" section.
 - `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 257 passed, 4 skipped (2
-  symlink tests need Windows symlink privilege, one skips when fastembed is installed).
+  symlink tests need Windows symlink privilege, two "extra missing" tests skip when fastembed is installed).
 
 ## Unverified / gaps
 - CI has never run and Linux is untested — whoever opens the PR
