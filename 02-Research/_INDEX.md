@@ -15,3 +15,6 @@
 ## Blender 3D design & procedural effects (2026-12-22)
 - [[Blender-Model-Design-Fundamentals]] — quad topology, top-to-bottom modifier stack order, Object vs UV coords, EEVEE Next vs Cycles
 - [[Blender-Effects-and-Prompting-Workflows]] — 4-layer effects map (Geo Nodes, Shaders, Volumetrics, Compositor), `bpy`/MCP prompting signifiers, Blender 4.0–5.0 API traps
+
+## Vehicles (2026-12-22)
+- [[Ferrari-F40-Modelling-Reference]] — published sizes, shape checklist, brakes and sources for the F40 build
