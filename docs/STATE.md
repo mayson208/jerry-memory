@@ -19,10 +19,13 @@ CI, and registration (see "Next").
   hybrid-fastembed 0.82. Unanswerable false-hit rate 1.0 in every mode.
 - Hybrid fix (ADR-0011): weighted RRF, hashing vector weight 0.25. Test hybrid-hashing R@1 0.47->0.44,
   R@3 0.68->0.76, R@5 0.68->0.91, MRR 0.60->0.65 (still below fts R@1/MRR; 17 questions, noise-level).
+- Relevance floor (ADR-0012): opt-in `--min-score` (8.0 for this vault). Test: answerable recall
+  unchanged, unanswerable false-hit 1.0 -> 0.67; catches off-vault questions only, not "topic present,
+  fact missing". Results in `evals/results/*-floor8.json`.
 - P3 MCP server `src/jerry_memory/mcp_server.py` (tools: search_memory, get_linked_notes,
   log_session off by default) · live stdio smoke test lists the tools and returns wrapped results.
 - P4 docs: `docs/ENGINE.md`, README "Memory Engine" section.
-- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 246 passed, 3 skipped (2
+- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 249 passed, 3 skipped (2
   symlink tests need Windows symlink privilege, one skips when fastembed is installed).
 
 ## Unverified / gaps
@@ -31,12 +34,11 @@ CI, and registration (see "Next").
 - Server registered (local scope); no live `search_memory` call from a real session yet — Rachel
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
 - Hybrid-hashing still below fts at R@1/MRR on test; golden set is small (17 per split) — BACKLOG
-- No "nothing relevant" answer (false-hit rate 1.0) — BACKLOG
+- Floor misses in-vault-topic unanswerable questions (test false-hit 0.67); floor is off unless `--min-score` is passed, so the registered MCP server has no floor yet — Rachel/BACKLOG
 
 ## Open errors (exact messages)
 - none
 
 ## Next task (exact)
-1. Add a relevance floor so unanswerable questions return nothing. Tune on dev only; report test once.
-2. Grow the golden set (Rachel reviews new rows) so small differences mean something.
-3. Rachel: merge PR #1 (CI passed on 2 checks); try one live `search_memory` call.
+1. Grow the golden set (Rachel reviews new rows) so small differences mean something.
+2. Rachel: decide whether the MCP registration gets `--min-score 8`; merge PR #1 (CI passed on 2 checks); try one live `search_memory` call.
