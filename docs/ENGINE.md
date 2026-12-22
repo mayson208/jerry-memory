@@ -52,6 +52,9 @@ hybrid) at p50, measured on one Windows machine, reported but never used as a pa
 - **Reranking (ADR-0013).** `--rerank` re-orders the top 20 candidates with a local
   cross-encoder: test hybrid R@1 0.48 -> 0.67, MRR 0.65 -> 0.78 (64-row set, ad hoc run), at ~250 ms
   per search. It does not tell "answers it" from "on topic".
+- **Session logs rank lower (ADR-0014).** Hits from `06-Sessions/` move down 3 places by default,
+  so dated logs no longer outrank the topic notes they summarise. A log that is the only match still
+  appears, at rank 4 or later.
 - **Small eval.** 26 answerable questions per split, so one question moves a score by about 4 points.
   Differences of a few points are noise.
 - **Keyword search beats hybrid** on this vault. The cause (fusion weighting, embedder noise, or the small set) has not been investigated.

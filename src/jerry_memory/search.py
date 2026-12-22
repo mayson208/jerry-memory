@@ -17,6 +17,8 @@ from .config import (
     DEFAULT_MAX_PER_NOTE,
     DEFAULT_TOKEN_BUDGET,
     DEFAULT_VECTOR_WEIGHT,
+    DEMOTE_RANKS,
+    DEMOTED_DIRS,
     RERANK_CANDIDATES,
     RRF_K,
     VECTOR_WEIGHTS,
@@ -100,6 +102,21 @@ def truncate_text(text: str, budget: int, counter: TokenCounter) -> str:
     return text[:cut].rstrip()
 
 
+def demote(candidates: Sequence[Hit], dirs: frozenset[str], ranks: int) -> list[Hit]:
+    """Move hits whose note sits in a top-level folder in ``dirs`` down ``ranks`` places.
+
+    Each hit sorts by its position, plus ``ranks`` if demoted; a demoted hit loses ties. So order
+    within the demoted and the other hits is kept, and nothing is dropped.
+    """
+
+    def key(item: tuple[int, Hit]) -> tuple[int, bool]:
+        position, hit = item
+        demoted = hit.note_id.split("/", 1)[0] in dirs
+        return (position + ranks if demoted else position, demoted)
+
+    return [hit for _, hit in sorted(enumerate(candidates), key=key)]
+
+
 def pack_hits(
     candidates: Sequence[Hit],
     counter: TokenCounter,
@@ -148,11 +165,14 @@ class Searcher:
         counter: TokenCounter | None = None,
         min_fts_score: float | None = None,
         reranker: Reranker | None = None,
+        demote_dirs: tuple[str, ...] = DEMOTED_DIRS,
     ) -> None:
         """Defaults: ``HashingEmbedder()`` and ``ApproxTokenCounter()``. Opens the store; does
         not sync. ``min_fts_score`` is an opt-in relevance floor (default off); ``reranker`` an
-        opt-in second stage (default off, ADR-0013)."""
+        opt-in second stage (default off, ADR-0013). Hits from ``demote_dirs`` move down
+        ``config.DEMOTE_RANKS`` places (ADR-0014); pass ``()`` to turn that off."""
         self._config = config
+        self._demote_dirs = frozenset(demote_dirs)
         self._min_fts_score = min_fts_score
         self._reranker = reranker
         self._embedder: Embedder = HashingEmbedder() if embedder is None else embedder
@@ -197,6 +217,7 @@ class Searcher:
         ``vector`` use one list and leave the other rank ``None``. With a reranker, the first
         ``max(config.RERANK_CANDIDATES, k)`` candidates are re-scored and re-ordered by its score
         (ties keep their fused order) before packing; their ``score`` becomes the reranker's.
+        Then hits from demoted folders move down (:func:`demote`); scores are unchanged.
 
         A query without words gives no hits, not an error. ``k``, ``token_budget`` or
         ``max_per_note`` below 1, or an unknown mode, raises ``ValueError``.
@@ -212,6 +233,8 @@ class Searcher:
         candidates = self._candidates(query, mode, max(CANDIDATES_PER_RETRIEVER, k))
         if self._reranker is not None and candidates:
             candidates = self._rerank(query, candidates, max(RERANK_CANDIDATES, k))
+        if self._demote_dirs:
+            candidates = demote(candidates, self._demote_dirs, DEMOTE_RANKS)
         hits = pack_hits(
             candidates, self._counter, k=k, token_budget=token_budget, max_per_note=max_per_note
         )

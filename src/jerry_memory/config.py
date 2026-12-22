@@ -29,6 +29,11 @@ CANDIDATES_PER_RETRIEVER = 50
 DEFAULT_K = 5
 DEFAULT_TOKEN_BUDGET = 1500
 DEFAULT_MAX_PER_NOTE = 2
+DEMOTED_DIRS: tuple[str, ...] = ("06-Sessions",)
+"""Top-level folders whose hits rank lower by default: dated session logs repeat facts that the
+topic notes hold, and outranked them in live tests. See ADR-0014."""
+DEMOTE_RANKS = 3
+"""How many places a demoted hit moves down (it loses ties). See ADR-0014."""
 
 NOTE_DIR_PATTERN = r"0[0-8]-.*"
 """A top-level directory is indexed (recursively) iff ``re.fullmatch`` of this on its name."""

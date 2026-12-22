@@ -1,8 +1,8 @@
 # STATE (operational, ~100 lines max — history goes in ADRs)
 
 ## Current task
-ID: P1-P4 on branch `feat/memory-engine` · Status: code, evals and docs done; waiting on review,
-CI, and registration (see "Next").
+ID: Phase 2 (golden v2, rerank, demotion) on branch `feat/golden-set-v2` · Status: done, PR to
+master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
 
 ## Where things are
 - Behaviour: docstrings in `src/jerry_memory/` (they are the contract) · reasons: `docs/decisions/`
@@ -22,28 +22,34 @@ CI, and registration (see "Next").
 - Relevance floor (ADR-0012): opt-in `--min-score` (8.0 for this vault). Test: answerable recall
   unchanged, unanswerable false-hit 1.0 -> 0.67; catches off-vault questions only, not "topic present,
   fact missing". Results in `evals/results/*-floor8.json`.
+- Golden set v2: 64 rows (32 dev / 32 test, 6 unanswerable each, incl. topic-present traps);
+  reviewed by Rachel 2026-12-21.
+- Rerank (ADR-0013): opt-in `--rerank`, local cross-encoder over the top 20. Test hybrid R@1
+  0.48 -> 0.67, MRR 0.65 -> 0.78, ~250 ms per search. Does not judge answerability.
+- Answerability: the calling model judges it (tool description, commit 2d6cb13). Live check
+  2026-12-21: 5/5 trick questions "not recorded", 3/3 answerable correct (one model, one run).
+- Session demotion (ADR-0014): `06-Sessions` hits move down 3 places by default. Session note at #1
+  on answerable golden questions 4/52 -> 0/52; golden recall unchanged.
+- MCP registration (local scope): `--min-score 8 --rerank` (Rachel OK'd both 2026-12-21).
+- Research: six Gemini side-chat notes committed in `02-Research/` (retrieval, prompting, tokens).
 - P3 MCP server `src/jerry_memory/mcp_server.py` (tools: search_memory, get_linked_notes,
   log_session off by default) · live stdio smoke test lists the tools and returns wrapped results.
 - P4 docs: `docs/ENGINE.md`, README "Memory Engine" section.
-- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 257 passed, 4 skipped (2
+- `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 261 passed, 4 skipped (2
   symlink tests need Windows symlink privilege, two "extra missing" tests skip when fastembed is installed).
 
 ## Unverified / gaps
-- CI has never run and Linux is untested — whoever opens the PR
-- Golden set not yet reviewed by Rachel (64 rows; 24 added 2026-12-21, `evals/golden.jsonl`) — Rachel
-- Server registered (local scope); no live `search_memory` call from a real session yet — Rachel
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
-- Hybrid-hashing still below fts at R@1/MRR on test; golden set is small (26 per split) — BACKLOG
-- Floor misses in-vault-topic unanswerable questions (test false-hit 0.67); floor is off by default; the local MCP registration passes `--min-score 8` (2026-12-21) — BACKLOG
+- Hybrid-hashing without rerank is below fts at R@1; eval is small (26 per split) — BACKLOG
+- Floor misses "topic present, fact missing" questions; the caller judges those — by design
+- Demotion cost on log-only questions is not measured (golden excludes `06-Sessions`) — BACKLOG
 
 ## Open errors (exact messages)
 - none
 
 ## Next task (exact)
-1. Answerability is handled by the calling model (commit 2d6cb13, tool description). Live check
-   2026-12-21 (Opus 5.5 via MCP, 8 questions): 5/5 "topic present, fact missing" questions answered
-   "not recorded", 3/3 answerable answered correctly. Caveat: one model, one run, and the prompt told
-   it to follow the description. Next engine task: show "N more results left out" when the budget
-   drops whole hits (BACKLOG), or an offline LLM-judge eval if Rachel OKs API cost.
-2. Rachel: review the 24 new golden rows; decide whether the MCP registration gets `--rerank`
-   (test R@1 0.48 -> 0.67, ~250 ms per search). Then regenerate reference results.
+1. Open and merge the Phase 2 PR (`feat/golden-set-v2` -> master) once CI is green.
+2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
+   hits; paraphrase misses ("wake word engine", "really finished"). Offline LLM-judge eval only if
+   Rachel OKs API cost (she deferred it 2026-12-21).
+3. Project priority after Phase 2: soc-log-classifier (global CLAUDE.md "next up").

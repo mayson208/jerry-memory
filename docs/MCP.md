@@ -3,7 +3,8 @@
 `src/jerry_memory/mcp_server.py`, official `mcp` SDK, stdio only, extra `[mcp]`. Decision: ADR-0008.
 
 Start: `python -m jerry_memory.mcp_server [--vault PATH] [--embedder NAME] [--min-score F]
-[--rerank] [--enable-log-session]`. `--min-score`: ADR-0012; `--rerank`: ADR-0013.
+[--rerank] [--enable-log-session]`. `--min-score`: ADR-0012; `--rerank`: ADR-0013. Session logs
+always rank 3 places lower (ADR-0014).
 Stdout carries the protocol, so diagnostics go to stderr. One `Searcher` per process. Expected
 errors (`JerryMemoryError`, `ValueError`) become MCP tool errors with a one-line message and no
 traceback or absolute path.
@@ -88,8 +89,11 @@ the tool is absent without the flag; no subprocess is started.
 Not registered by default. To add it (read-only tools only), from the vault root:
 
 ```text
-claude mcp add jerry-memory -- C:\Users\Rachel\Desktop\JERRY-MEMORY\.venv\Scripts\python.exe -m jerry_memory.mcp_server --vault C:\Users\Rachel\Desktop\JERRY-MEMORY
+claude mcp add jerry-memory -- C:\Users\Rachel\Desktop\JERRY-MEMORY\.venv\Scripts\python.exe -m jerry_memory.mcp_server --vault C:\Users\Rachel\Desktop\JERRY-MEMORY --min-score 8 --rerank
 ```
+
+This is the registration in use (local scope, 2026-12-21): floor 8 (ADR-0012) and reranking
+(ADR-0013). The reranker loads a ~80 MB local model on first search.
 
 Append `--enable-log-session` only if session logging is wanted; whatever it writes is pushed to
 GitHub by the Stop hook.
