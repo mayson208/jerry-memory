@@ -1,0 +1,14 @@
+# How many Blenders can run at once on Rachel's PC (measured 2026-12-23)
+
+**Answer: two is safe, one is the rule.** Going to two at once needs Rachel's OK (global rule 6).
+Measured with JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run each, so read them as rough.
+
+| Blenders | Extra RAM | Extra graphics memory | Time |
+|---|---|---|---|
+| 1 | +3.5 GB | +2.0 GB | 39 s |
+| 2 | +6.2 GB | +3.6 GB | 70 s for both |
+
+- Two at once saved about 8 seconds out of 78: they share one graphics card, so it is hardly faster.
+- Three or more was not measured. Heavier scenes need more than this one.
+- One at a time is enforced by a startup script (JERRYBOT `tools/blender/one_at_a_time.py`): a second Blender waits its turn.
+- It is loaded through `BLENDER_SYSTEM_SCRIPTS`. The user startup folder does not work, because `--factory-startup` skips it.
