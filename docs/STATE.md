@@ -38,6 +38,9 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
 - `python scripts/verify.py` (ruff, mypy, pytest) -> all checks passed; 261 passed, 4 skipped (2
   symlink tests need Windows symlink privilege, two "extra missing" tests skip when fastembed is installed).
 
+- Brain skill (2026-12-23): suggestions match a note's topic, not its text; all notes are in `02-Research/_INDEX.md`
+  (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` waits for Rachel's OK.
+
 ## Unverified / gaps
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
 - Hybrid-hashing without rerank is below fts at R@1; eval is small (26 per split) — BACKLOG

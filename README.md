@@ -56,7 +56,7 @@ flowchart LR
 
 ### 🤖 [JERRY AI Assistant](01-Projects/JERRY.md) — [`mayson208/JERRYBOT`](https://github.com/mayson208/JERRYBOT)
 
-> **Status:** 🟡 Built — awaiting API keys & voice clone
+> **Status:** 🟢 Active: a 3D cat living in his desktop room. The original voice assistant is paused
 
 A voice-controlled, always-on PyQt5 HUD desktop companion powered by **Porcupine** wake-word detection, local **Whisper** STT, **Claude** reasoning, and **ElevenLabs** voice synthesis.
 

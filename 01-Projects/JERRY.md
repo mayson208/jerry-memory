@@ -1,12 +1,32 @@
-# JERRY — AI Desktop Assistant
+# JERRY
 
-**Status:** 🟡 Built — waiting on API keys
+**Status:** 🟢 Active. A cat who lives in his room on Rachel's desktop
 **Repo:** https://github.com/mayson208/JERRYBOT
 **Local:** `C:\Users\Rachel\Desktop\Coding\jerry`
 
 ---
 
-## What It Is
+## What JERRY Is Now (since 2026-12-23)
+
+JERRY is a toon-shaded 3D cat in a penthouse room. He is **not a talking assistant**: no replies, no microphone, no
+voice. He shows what is going on by moving and acting, for example when Claude Code is researching.
+
+- **Room:** React, three.js and TypeScript in `companion/`, shown in a small desktop window (`desktop/room.py`, pywebview)
+- **Decorating:** furniture moves on a grid; a wardrobe, a wallet and a shop. The goal is that everything in the room
+  can be moved or removed, down to the bare floor
+- **Models:** built in Blender, one job at a time
+- **His brain:** this vault. Research is saved once in `02-Research/`, and the `jerry-brain` skill points any project to
+  it, so it isn't looked up and paid for again
+- **Current task and next step:** `docs/STATE.md` in the repo · plan: `docs/companion/PLAN.md`
+
+---
+
+# Paused: the original voice assistant
+
+Everything below describes the first version. The code is still in the repo, but it is not being developed. The plan to
+clone a friend's voice was dropped on 2026-12-21.
+
+## What It Was
 JERRY is Rachel's personal AI desktop assistant. Named after her real friend Jerry — an offhand naming choice early on, not a deep tie to the person; a rename is on the table eventually. Voice-controlled, always-on HUD companion.
 
 ---
