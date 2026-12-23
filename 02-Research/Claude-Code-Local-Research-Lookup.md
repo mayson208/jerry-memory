@@ -1,0 +1,19 @@
+# Claude Code and JERRY research reuse
+
+Checked 2026-12-22 on Rachel's Windows machine.
+
+## Automatic suggestions
+
+[Claude Code skills](https://code.claude.com/docs/en/skills) in the personal skills folder are available across projects. A description gives Claude a choice about when to use a skill. For an automatic check, pair it with the [UserPromptSubmit hook](https://code.claude.com/docs/en/hooks#userpromptsubmit). The hook passes additional context back to Claude when it finds a relevant note.
+
+The installed skill is `~/.claude/skills/jerry-brain`. Its source is `skills/jerry-brain` in this vault. The hook in `~/.claude/settings.json` runs the following command with a five-second timeout. Keep the other hooks in that file when reinstalling or removing this one.
+
+```text
+C:/Users/Rachel/Desktop/JERRY-MEMORY/.venv/Scripts/python.exe -I -X utf8 C:/Users/Rachel/.claude/skills/jerry-brain/scripts/suggest.py
+```
+
+## Token budget
+
+The local SQLite search uses the existing vault index and updates changed notes. Prompt input arrives on standard input. The helper does not log prompts or call the network. A match adds up to two research filenames and line ranges to Claude's context. Direct use of `/jerry-brain` can request excerpts limited to about 450 tokens. Suggestions and excerpts still count toward the consuming model's context.
+
+The short query “Blender dramatic lighting” scored 6.8 locally. A minimum score of 8 missed it, so the suggestion helper also accepts 3 or higher when two keywords match the research title. Results are candidates to review, especially for version-sensitive topics.
