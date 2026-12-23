@@ -39,7 +39,7 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
   symlink tests need Windows symlink privilege, two "extra missing" tests skip when fastembed is installed).
 
 - Brain skill (2026-12-23): suggestions match a note's topic, not its text; all notes are in `02-Research/_INDEX.md`
-  (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` waits for Rachel's OK.
+  (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Rachel, 2026-12-23).
 
 ## Unverified / gaps
 - Two real-symlink tests need an elevated or Developer Mode shell — Rachel
