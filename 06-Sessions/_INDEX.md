@@ -13,3 +13,4 @@
 | [[2026-03-22\|2026-03-22]] | Initial setup · JERRY scaffold built · tools installed · vault created |
 - [2026-12-21](2026-12-21.md)
 - [2026-12-22](2026-12-22.md)
+- [2026-12-23](2026-12-23.md)

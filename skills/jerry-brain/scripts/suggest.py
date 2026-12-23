@@ -73,35 +73,56 @@ STOP = set(
 )
 
 
+def queries(prompt: str) -> list[list[str]]:
+    """Search terms for each sentence, so a long message cannot bury the real question."""
+    text = re.sub(
+        r"```.*?(```|$)|`[^`\n]*`|<[^<>\n]*>|https?://\S+", " ", prompt[:16384], flags=re.S
+    )
+    text = re.sub(r"\b[A-Za-z]:[\\/]\S*|\S*[\\/]\S*[\\/]\S*", " ", text).lower()
+
+    def terms(part: str) -> list[str]:
+        words = dict.fromkeys(re.findall(r"[^\W_]{4,32}\b", part))
+        return [w for w in words if w not in STOP and not w.isdecimal()][:40]
+
+    everything = terms(text)
+    # A short message is one topic, even when it is spread over two sentences.
+    parts = [everything] if len(everything) <= 12 else map(terms, re.split(r"[.!?;]\s|\n", text))
+    return [part for part in parts if len(part) >= 2][:40]
+
+
 def suggest(prompt: str, root: Path) -> str:
     if not root.is_dir() or prompt.lstrip().startswith("/"):
         return ""
-    words = dict.fromkeys(re.findall(r"[^\W_]{4,32}\b", prompt[:4096].lower()))
-    terms = [w for w in words if w not in STOP and not w.isdecimal()][:40]
-    if len(terms) < 2:
+    searches = queries(prompt)
+    if not searches:
         return ""
+    best = {}
     with Searcher(Config.for_vault(root), min_fts_score=3) as engine:
-        result = engine.search(" ".join(terms), mode="fts", k=10, token_budget=3000, max_per_note=1)
-    refs = []
-    for hit in result.hits:
-        if not hit.note_id.startswith("02-Research/") or hit.note_id.endswith("/_INDEX"):
-            continue
-        title = set(re.findall(r"[^\W_]+", hit.note_id.split("/")[-1].lower()))
-        if hit.score < JERRY_MEMORY_MIN_FTS_SCORE and len(title.intersection(terms)) < 2:
-            continue
-        found = set(re.findall(r"[^\W_]+", (hit.note_id + " " + hit.text).lower()))
-        if len(found.intersection(terms)) < 2:
-            continue
-        c = hit.citation
-        refs.append(f"{c.note_path} L{c.start_line}-{c.end_line}")
-        if len(refs) == 2:
-            break
-    if not refs:
+        for terms in searches:
+            result = engine.search(
+                " ".join(terms), mode="fts", k=10, token_budget=3000, max_per_note=1
+            )
+            for hit in result.hits:
+                if not hit.note_id.startswith("02-Research/") or hit.note_id.endswith("/_INDEX"):
+                    continue
+                title = set(re.findall(r"[^\W_]+", hit.note_id.split("/")[-1].lower()))
+                if hit.score < JERRY_MEMORY_MIN_FTS_SCORE and len(title.intersection(terms)) < 2:
+                    continue
+                found = set(re.findall(r"[^\W_]+", (hit.note_id + " " + hit.text).lower()))
+                if len(found.intersection(terms)) < 2:
+                    continue
+                if hit.note_id not in best or hit.score > best[hit.note_id].score:
+                    best[hit.note_id] = hit
+    if not best:
         return ""
+    top = sorted(best.values(), key=lambda hit: -hit.score)[:2]
+    refs = [f"{h.citation.note_path} L{h.citation.start_line}-{h.citation.end_line}" for h in top]
     return "Local /jerry-brain research candidates. Use only if relevant.\n" + "\n".join(refs)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) > 1:  # direct lookup from the skill
+    print(suggest(" ".join(sys.argv[1:]), VAULT) or "No saved research found.")
+elif __name__ == "__main__":
     try:
         text = suggest(json.load(sys.stdin)["prompt"], VAULT)
         if text:

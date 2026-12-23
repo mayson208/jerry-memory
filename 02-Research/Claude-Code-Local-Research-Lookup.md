@@ -14,6 +14,6 @@ C:/Users/Rachel/Desktop/JERRY-MEMORY/.venv/Scripts/python.exe -I -X utf8 C:/User
 
 ## Token budget
 
-The local SQLite search uses the existing vault index and updates changed notes. Prompt input arrives on standard input. The helper does not log prompts or call the network. A match adds up to two research filenames and line ranges to Claude's context. Direct use of `/jerry-brain` can request excerpts limited to about 450 tokens. Suggestions and excerpts still count toward the consuming model's context.
+The local SQLite search uses the existing vault index and updates changed notes. Prompt input arrives on standard input. The helper does not log prompts or call the network. A match adds up to two research filenames and line ranges to Claude's context. Since 2026-12-23 a direct `/jerry-brain` lookup runs the same script with the keywords as its argument, so it follows the same rules and returns locations only. Long messages are searched sentence by sentence, ignoring code, tags and file paths. Suggestions and the lines read from them still count toward the consuming model's context.
 
 The short query “Blender dramatic lighting” scored 6.8 locally. A minimum score of 8 missed it, so the suggestion helper also accepts 3 or higher when two keywords match the research title. Results are candidates to review, especially for version-sensitive topics.
