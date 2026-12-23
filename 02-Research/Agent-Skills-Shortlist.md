@@ -1,6 +1,6 @@
 # Agent skills worth adding (2026-12-23)
 
-Which public agent skills would help with 3D, prompting and coding. Nothing here is installed yet.
+Which public agent skills would help with 3D, prompting and coding. The shortlist was installed the same day; see Installed.
 
 ## How this was ranked
 
@@ -27,16 +27,26 @@ Installs count downloads, not quality. Packs install together, so one download c
 
 | Skill | Installs | Audits (Gen / Socket / Snyk) | Why |
 |---|---:|---|---|
-| mattpocock `grill-me` + `grilling` | 1.76M / 1.33M | Pass / Pass / Pass (`grill-me`) | Asks about a plan before work starts |
+| mattpocock `grill-me` + `grilling` | 1.76M / 1.33M | Pass / Pass / Pass (`grill-me`), Warn on Snyk for `grilling` | Asks about a plan before work starts |
 | EL4CTEO `blender-asset-qa` | 3.7K | Pass / Pass / Pass | Finds z-fighting, floating parts, flipped normals and holes |
 | EL4CTEO `blender-hardsurface-modeling` | 3.3K | Pass / Pass / Pass | Bevel, boolean and shading rules for cars |
 | EL4CTEO `blender-core` | 4.4K | Pass / Pass / Warn | Runner the two above depend on |
 | cloudai-x `threejs-animation` | 52.2K | Pass / Pass / Pass | Cat movement and expressions |
-| cloudai-x `threejs-react-three-fiber` | not checked | not checked | Targets three 0.188 and fiber 9.8, the versions in JERRYBOT |
+| cloudai-x `threejs-react-three-fiber` | 28.9K | Pass / Pass / Pass | Targets three 0.188 and fiber 9.8, the versions in JERRYBOT |
 | mattpocock `writing-for-agents` | 696K | Pass / Pass / Pass | Better CLAUDE.md, skills and agent briefs |
 | mattpocock `diagnosing-bugs` | 1.07M | Pass / Pass / **Fail** | Reproduce a bug before fixing it. Snyk's concern: logs can show credentials |
 
 Later: `teach` (fits the AI engineering plan, writes many lesson files), majidmanzarpour `blender-image-to-3d` (gated reference-to-model workflow, overlaps `car-model-creation`, Snyk Warn).
+
+## Installed (2026-12-23)
+
+Nine folders in `~/.claude/skills`, for Claude Code only: `blender-core`, `blender-asset-qa`, `blender-hardsurface-modeling`, `threejs-animation`, `threejs-react-three-fiber`, `grill-me`, `grilling`, `writing-for-agents`, `diagnosing-bugs`.
+
+- Local edits: full path to the Blender runner, plus a note that `car-model-creation` leads on cars.
+- The one-Blender lock covers the runner because it loads through `BLENDER_SYSTEM_SCRIPTS`.
+- Tested in Blender 5.3 on simple cubes: a clean one passed; one with a floating part, a hole and a flipped face was rejected for all three. The bevel tool and review images worked.
+- Not tested: a real car or the cat, and whether results improve.
+- Remove: delete the folder.
 
 ## Skipped
 
