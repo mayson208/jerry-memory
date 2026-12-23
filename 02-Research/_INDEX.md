@@ -11,6 +11,7 @@
 - [[MCP-Tool-Design-and-Query-Formulation]] — tool schema cost, how LLMs write search queries
 - [[Claude-Prompt-Caching-and-Context-Layering]] — prefix caching order, cost math, cache-busting bugs
 - [[High-Specificity-Prompting-Keywords]] — precise engineering terms that sharpen prompts
+- [[Agent-Skills-Shortlist]] — popular and past-week agent skills, audits, and which ones fit JERRYBOT and Blender
 
 ## Blender 3D design & procedural effects (2026-12-22)
 - [[Blender-Model-Design-Fundamentals]] — quad topology, top-to-bottom modifier stack order, Object vs UV coords, EEVEE Next vs Cycles
