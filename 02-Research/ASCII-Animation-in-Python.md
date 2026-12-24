@@ -36,3 +36,9 @@ The source code itself is not available here; only what is readable on screen wa
 ## Lessons learned building it
 - Too few points leave holes, and holes look like stray outlines. Raise the point count first.
 - Drawing letters is slow: render each letter and colour once and reuse it. Rounding colours helps reuse.
+
+## Glowing letter art: what makes it work (2026-12-23)
+- One bright object on pure black, 135 to 180 letters across, so each letter can be read.
+- Find edges from depth, not from brightness, and draw them with `/ \ | _ -`. Pick all other letters by brightness.
+- Strong flat colour per part. Take faint bloom away, or black turns to haze.
+- Sources: https://alexharri.com/blog/ascii-rendering , https://github.com/humanbydefinition/p5js-edge-detection-ascii-renderer , https://docs.rs/crate/ascii-typographer/latest
