@@ -14,3 +14,4 @@ What the test showed:
 - Asciimuse now runs continuously until stopped. Verified all 11 scenes and kept video export optional.
 - Asciimuse step one done: numpy-style Python is traced into one compute program per part. Sea 67 to 5 ms and eye 80 to 11 ms a frame at full detail. Lessons: prepare the programs while opening, and look random values up in a table so they match numpy.
 - Asciimuse step two, first part: hand sculpted from bones, face redrawn in profile. Notes in [[02-Research/Drawing-People-in-Code-Hands-and-Faces|Drawing-People-in-Code]].
+- Asciimuse: pieces now switch inside the window through a gallery. The sea scene was dropped. Lesson: draw thumbnails in a low-priority second process and cache them by content hash.
