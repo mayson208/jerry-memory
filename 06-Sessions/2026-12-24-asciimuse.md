@@ -7,3 +7,5 @@ What the test showed:
 - The main axis of the edge dots in a cell worked for picking line direction, without extra Sobel reads.
 - Five weights of light worked better here than two or three.
 - 3D reprojection was not worth it: 0 to 2 percent of letters flipped straight back per frame.
+
+- Eye rewritten as one 500-line script that places every letter, nothing behind it. Rachel set six clips as the new minimum; only the eye passes so far. Faster letters dial joined.
