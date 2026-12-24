@@ -57,7 +57,7 @@ $$f_{4} = \frac{\text{RPM} \times 8}{120} = \frac{\text{RPM}}{15}\text{ Hz}$$
 - [Engine Order & Firing Frequency Analysis (`f = RPM × N / 120`, Vibration Research)](https://vibrationresearch.com/resources/article/engine-order-analysis/)
 - [Flat-Plane vs. Cross-Plane V8 Crankshaft Acoustics (Wikipedia)](https://en.wikipedia.org/wiki/Flat-plane_crank)
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Procedural Audio / Python Sound Engine Architecture:** Model an F40 cleanly as **4 independent mixer buses** driven by `(rpm, throttle, boost_bar)`:
   1. `Outer_Exhaust_Synth`: Saw/pulse harmonic stack locked to `$f_4 = \text{RPM}/15$` (`+ 2×, 3×, 4×` harmonics) with band-pass resonance shifts.
   2. `Turbo_Spool_Layer`: Narrowband pitched sine + filtered air noise sweeping `2.5 kHz → 11.5 kHz` as lagged `boost_bar` rises (`0 → 1.1 bar`).

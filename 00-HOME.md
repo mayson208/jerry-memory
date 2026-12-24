@@ -1,11 +1,11 @@
-# JERRY-MEMORY — Rachel's Second Brain
+# JERRY-MEMORY — Mason's Second Brain
 
 > JERRY & Claude's persistent memory vault. Everything researched, built, and decided lives here.
 > Auto-saved and pushed to GitHub after every Claude Code session.
 
 **Vault:** `C:\Users\Rachel\Desktop\JERRY-MEMORY`
 **GitHub:** https://github.com/mayson208/jerry-memory
-**Last updated:** 2026-12-22 14:49
+**Last updated:** 2026-12-24 01:26
 
 ---
 

@@ -2,12 +2,12 @@
 
 **Category:** Tools & Libraries
 **Researched:** 2026-12-22
-**Why:** Permanent master design bible in JERRY's memory backing up everything from Rachel's retro-JDM / Ferrari F40-style 3D car modeling project: exact visual style specs, the `/car-model-creation` skill & headless Blender 5.3 QA test suite, best-selling vs. viral social media specs for all 9 cars, acoustics, drop-lighting, and semi-hyper-realistic PBR texturing references.
+**Why:** Permanent master design bible in JERRY's memory backing up everything from Mason's retro-JDM / Ferrari F40-style 3D car modeling project: exact visual style specs, the `/car-model-creation` skill & headless Blender 5.3 QA test suite, best-selling vs. viral social media specs for all 9 cars, acoustics, drop-lighting, and semi-hyper-realistic PBR texturing references.
 
 ---
 
 ## Summary
-This hub consolidates the complete visual, geometric, acoustic, and QA architecture for Rachel's 9-car lineup (**Ferrari F40** baseline + **8 cars** from `01-Projects/Car-Aero-Project-List.md`). Every car follows the **exact Ferrari F40 retro-JDM cel-shaded + electric-cyan-outline aesthetic** (`carkit.py` + `make_sheet.py`) by default, backed by a **zero-token headless Blender 5.3 pre-render QA suite (`verify_car_pre_render.py`)** that mathematically validates chassis proportions, side-silhouette IoU, wheel rotation, stationary brake calipers, and rotation-locked textures *before* any image is rendered.
+This hub consolidates the complete visual, geometric, acoustic, and QA architecture for Mason's 9-car lineup (**Ferrari F40** baseline + **8 cars** from `01-Projects/Car-Aero-Project-List.md`). Every car follows the **exact Ferrari F40 retro-JDM cel-shaded + electric-cyan-outline aesthetic** (`carkit.py` + `make_sheet.py`) by default, backed by a **zero-token headless Blender 5.3 pre-render QA suite (`verify_car_pre_render.py`)** that mathematically validates chassis proportions, side-silhouette IoU, wheel rotation, stationary brake calipers, and rotation-locked textures *before* any image is rendered.
 
 ---
 
@@ -75,5 +75,5 @@ This hub consolidates the complete visual, geometric, acoustic, and QA architect
 
 ---
 
-## How This Applies to Rachel's Projects
-- Serves as the permanent single-entry index in JERRY's memory for Rachel's retro-JDM car-modeling, turnaround-sheet, companion `.glb`, and future aerodynamics visualization projects.
+## How This Applies to Mason's Projects
+- Serves as the permanent single-entry index in JERRY's memory for Mason's retro-JDM car-modeling, turnaround-sheet, companion `.glb`, and future aerodynamics visualization projects.

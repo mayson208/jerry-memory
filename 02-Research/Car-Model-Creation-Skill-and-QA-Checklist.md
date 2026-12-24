@@ -52,5 +52,5 @@ Tested live on Windows with `C:\Program Files\Blender Foundation\Blender 5.3\ble
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Eliminates costly trial-and-error render loops across all 8 cars in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md) and future `.glb` companion vehicles (`rarri.glb` and friends) by catching chassis proportion drift, wheel wobble, spinning calipers, and swimming wheel textures in `~1 second` of headless plain-text tests.

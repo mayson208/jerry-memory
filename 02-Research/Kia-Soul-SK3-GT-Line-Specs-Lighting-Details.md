@@ -2,7 +2,7 @@
 
 **Category:** Other
 **Researched:** 2026-12-22
-**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Rachel's automotive project lineup—giving the boxy Kia Soul the exact same serious supercar-grade CGI & engineering treatment as the Ferrari F40!
+**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup—giving the boxy Kia Soul the exact same serious supercar-grade CGI & engineering treatment as the Ferrari F40!
 
 ---
 
@@ -56,5 +56,5 @@ The 3rd-generation **Kia Soul (`SK3`, 2020+, specifically the `GT-Line Turbo` tr
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Complete `1.6T` hot-hatch acoustic, boxy-volume drop-lighting, and cyberpunk-LED micro-detailing reference for **Car #8** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md)—ensuring the Kia Soul sits cohesively right alongside the F40, GT500, DB12, and GT-R!

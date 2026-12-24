@@ -1,10 +1,10 @@
 # Next project options (2026-12-23)
 
-What to build after JERRY's room: bigger, with more 3D. **Status: ideas only, Rachel has not chosen.**
+What to build after JERRY's room: bigger, with more 3D. **Status: ideas only, Mason has not chosen.**
 
 Sources were read as search summaries and GitHub pages, not in full. Effort levels are judgement, not measured.
 
-## What Rachel already has
+## What Mason already has
 
 - Ten finished cars as GLB files in JERRYBOT `companion/public/` (`cars/*.glb` and `rarri.glb`): 7,800 to 15,000 triangles each, with four separate wheels. Checked 2026-12-23.
 - RTX 4070 (12 GB), Ryzen 7 7800X3D, 32 GB RAM, about 600 GB free.
@@ -13,7 +13,7 @@ Sources were read as search summaries and GitHub pages, not in full. Effort leve
 
 ## Recommended: a racing game whose drivers learn
 
-Godot game with Rachel's own cars and a hand-modelled neon city. Rivals are trained by reinforcement learning in Python.
+Godot game with Mason's own cars and a hand-modelled neon city. Rivals are trained by reinforcement learning in Python.
 
 - **Engine:** Godot 4.8 (released 2026-12-10), free, MIT. GDScript reads much like Python.
 - **Training:** [Godot RL Agents](https://github.com/edbeeching/godot_rl_agents), MIT, works on Windows with Stable-Baselines3, and has a [hovercraft racing example](https://huggingface.co/datasets/edbeeching/godot_rl_HovercraftRacing/blob/main/readme.md). Last release Feb 2025, code pushed July 2026. Running trained models in the game (ONNX) is experimental and needs the .NET editor. **Not tested with Godot 4.8.**

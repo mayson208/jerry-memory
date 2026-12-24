@@ -68,5 +68,5 @@ Asking an LLM simply to *"smooth the model"* often makes it call destructive ver
   - Blender 4.x / 5.0 Python API Docs — `bmesh.ops` (`remove_doubles`, `recalc_face_normals`), `mathutils.bvhtree.BVHTree`, `Object.closest_point_on_mesh`, `Object.evaluated_get(depsgraph)`, `bpy.ops.object.shade_auto_smooth`.
 - Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/Blender-Neon-and-Selective-Emission-Terms|Blender-Neon-and-Selective-Emission-Terms]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **JERRY Cat / Companion Final Polish:** Directly catches the exact defects that hide on dark stylized characters—dotted sub-pixel whiskers, profile-view floating nose/mouth/eyes, stacked shadow-puddle `Z-fighting`, and `Solidify` outline notches at ear/neck/limb joints—by forcing Claude out of single-angle dark-render guesswork.

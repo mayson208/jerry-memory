@@ -1,6 +1,6 @@
-# How many Blenders can run at once on Rachel's PC (measured 2026-12-23)
+# How many Blenders can run at once on Mason's PC (measured 2026-12-23)
 
-**Answer: two is safe, one is the rule.** Going to two at once needs Rachel's OK (global rule 6).
+**Answer: two is safe, one is the rule.** Going to two at once needs Mason's OK (global rule 6).
 Measured with JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run each, so read them as rough.
 
 | Blenders | Extra RAM | Extra graphics memory | Time |

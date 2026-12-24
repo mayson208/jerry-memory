@@ -39,7 +39,7 @@ def ensure_session_file():
 ## Research Done
 *(link to any new files in 02-Research/)*
 
-## Next Steps for Rachel
+## Next Steps for Mason
 1.
 """
         with open(session_file, "w", encoding="utf-8") as f:

@@ -16,9 +16,9 @@ In Model Context Protocol (MCP) integrations, tool names, parameter schemas, and
 - **Context rot from tool bloat:** Loading many verbose tools simultaneously degrades tool-selection accuracy and eats attention budget before user input even begins. A 3-tool MCP server (`search_memory`, `get_linked_notes`, opt-in `log_session`) is near-ideal for low upfront overhead.
 
 ### 2. How LLMs Write Search Queries Against Keyword + Hybrid Engines
-- **Natural-language habit:** Left unguided (`query: string`), an LLM frequently mirrors the user's phrasing (*"What did Rachel decide about token counting in JERRY?"*).
+- **Natural-language habit:** Left unguided (`query: string`), an LLM frequently mirrors the user's phrasing (*"What did Mason decide about token counting in JERRY?"*).
 - **Interaction with SQLite FTS5:**
-  - If an FTS5 engine uses default implicit `AND` (SQLite FTS5 documentation), a single extra word (*"decide"*, *"Rachel"*) absent from the target ADR causes **0 hits**.
+  - If an FTS5 engine uses default implicit `AND` (SQLite FTS5 documentation), a single extra word (*"decide"*, *"Mason"*) absent from the target ADR causes **0 hits**.
   - Because JERRY sanitizes queries into quoted words joined by `OR` (`ADR-0007`), extra conversational words don't cause zero-hit failures, **but** domain synonyms missed by the user (e.g., searching `"abstention"` when the note says `"relevance floor"`) still hurt BM25 unless the LLM includes high-IDF domain terms.
 - **Schema-level steering *(Opinion / Unverified on this vault)*:** Adding a brief hint to the `query` parameter description — e.g., *"3–8 specific technical terms, identifiers, or concepts; omit filler words"* — nudges Claude to emit high-IDF terms (`"token counting approximate tiktoken ADR"`) that boost both FTS5 BM25 and cross-encoder reranking.
 
@@ -34,6 +34,6 @@ In Model Context Protocol (MCP) integrations, tool names, parameter schemas, and
 - Primary references: Anthropic Engineering, *"Writing Effective Tools for Agents"*; Model Context Protocol specification (`modelcontextprotocol.io`); SQLite FTS5 Extension documentation (`sqlite.org/fts5.html`).
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/Claude-Prompt-Caching-and-Context-Layering|Claude-Prompt-Caching-and-Context-Layering]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Low-risk experiment for `mcp_server.py` (after `feat/memory-engine` lands):** Test A/B phrasing on `search_memory`'s `query` schema description using real Claude tool-call traces to see whether keyword-oriented query hints raise first-call `R@1` compared to raw conversational queries.
 - **Keep tool count tiny:** Resist adding convenience MCP tools (`list_all_notes`, `read_full_vault`) when `search_memory` + `get_linked_notes` already cover retrieval and graph navigation with minimal schema tokens.

@@ -33,6 +33,6 @@ Reciprocal Rank Fusion (RRF) merges keyword (BM25) and semantic (vector) ranking
 - Primary literature: Cormack, Clarke & Büttcher (2009), *"Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods"* (SIGIR); Robertson & Zaragoza (2009), *"The Probabilistic Relevance Framework: BM25 and Beyond"*; Thakur et al. (2021), *"BEIR"* (NeurIPS Datasets & Benchmarks).
 - Related vault research: [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Already validated in JERRY-MEMORY:** `ADR-0011` implemented weighted RRF (`0.25` vector weight for `hashing`, `1.0` for `fastembed`), fixing catastrophic hashing dilution, and `ADR-0013` added `Xenova/ms-marco-MiniLM-L-6-v2` reranking over the top 20 candidates — lifting hybrid test `R@1` to `0.67` vs. keyword-only `0.58` (at ~250 ms CPU latency).
 - **Next portfolio takeaway:** When presenting JERRY-MEMORY in interviews or college applications, frame hybrid search not as *"vectors beat keywords"*, but as **recall-precision division of labor**: RRF widens candidate recall at `<10 ms`, while the cross-encoder restores exact-term precision at the top rank.

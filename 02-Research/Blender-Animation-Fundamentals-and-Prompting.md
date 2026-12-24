@@ -54,5 +54,5 @@ When animating a character that uses an **inverted-hull `Solidify` neon outline*
   - Johnston & Thomas, *The Illusion of Life* — *Overlapping Action & Follow-Through*.
 - Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/Blender-Model-QA-and-Polish-Prompting|Blender-Model-QA-and-Polish-Prompting]].
 
-## How This Applies to Rachel's Projects
-- **JERRY Cat / Companion States:** Lets Rachel animate rich state loops (`Idle`, `Listening` ear perk, `Thinking` tail swish, `Speaking` neon pulse + blink) using lightweight pivot parenting + a 4-bone tail chain + eye shape keys, and either render lightweight looping video/sprites for PyQt5 or export `.glb` rigs without hitting Blender 5.0's `action.fcurves` crash.
+## How This Applies to Mason's Projects
+- **JERRY Cat / Companion States:** Lets Mason animate rich state loops (`Idle`, `Listening` ear perk, `Thinking` tail swish, `Speaking` neon pulse + blink) using lightweight pivot parenting + a 4-bone tail chain + eye shape keys, and either render lightweight looping video/sprites for PyQt5 or export `.glb` rigs without hitting Blender 5.0's `action.fcurves` crash.

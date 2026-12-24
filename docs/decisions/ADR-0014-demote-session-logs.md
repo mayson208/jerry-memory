@@ -10,7 +10,7 @@ unchanged.
 
 **Why.** Session logs are dated summaries that repeat facts their topic notes hold (project notes,
 preferences, standards). In the 2026-12-21 live test they outranked `01-Projects/JERRY.md` for
-JERRY questions. Rachel chose "rank them lower" over removing them: some facts live only in a log.
+JERRY questions. Mason chose "rank them lower" over removing them: some facts live only in a log.
 
 **Why a rank shift, not a score weight.** Scores differ by mode (RRF, negated BM25, cosine,
 cross-encoder logit) and logits can be negative, so a multiplier means different things per mode. A

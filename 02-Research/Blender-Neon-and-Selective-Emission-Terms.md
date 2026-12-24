@@ -60,5 +60,5 @@ When a model already uses a single texture atlas, vertex colors, or baked paint 
   - PBR Texturing Standards (Substance / glTF 2.0 `KHR_materials_emissive_strength`) — *Emissive Map / Emission Mask* & high-dynamic-range emissive multiplier conventions.
 - Related vault notes: [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **JERRY Companion / Night-Theme Styling:** When adding neon accents to specific parts of a character, outfit, or HUD prop in Blender, swapping *"make the trim neon blue"* for **"face-assigned emissive sub-material (or emission mask), white-hot Facing core, Emission Strength 6, AgX Punchy, Compositor Fog Glow"** tells Claude/Blender MCP the exact geometry, shader, and post-FX stack to wire up.

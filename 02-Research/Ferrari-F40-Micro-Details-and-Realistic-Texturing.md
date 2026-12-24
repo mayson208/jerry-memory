@@ -50,5 +50,5 @@
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Completes a 3-part Ferrari F40 reference suite in `02-Research/` alongside [Ferrari-F40-Engine-and-Exhaust-Acoustics.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Engine-and-Exhaust-Acoustics.md) and [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md), giving Claude exact, procedural-first (`bpy` node-buildable, zero external image assets required) instructions to upgrade a smooth 3D F40 mesh into a concours-accurate, semi-hyper-realistic machine.

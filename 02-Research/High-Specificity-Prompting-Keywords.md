@@ -48,6 +48,6 @@ Precise software-engineering keywords outperform multi-sentence conversational i
 - Primary references: Reynolds & McDonell (2021), *"Prompt Programming for Large Language Models"* (CHI Extended Abstracts, `arXiv:2102.07350`); Michael Feathers (2004), *Working Effectively with Legacy Code*; Gary Klein (2007), *"Performing a Project Premortem"* (Harvard Business Review); Anthropic Docs, *"Be clear and direct"*.
 - Related vault references: [[07-Reference/Prompting-Cheat-Sheet|Prompting-Cheat-Sheet]], [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Ready for `07-Reference/Prompting-Cheat-Sheet.md`:** Once your main `feat/memory-engine` branch work wraps up, copy your favorite 6–8 rows from Section 2 above into Section 6 (*Custom Additions*) of your cheat sheet and sync `Prompting-Cheat-Sheet.txt`.
 - **Searchable via JERRY MCP:** Because these notes live in `02-Research/` with clean `H2`/`H3` headings, JERRY's heading chunker (`ADR-0003`) will index each category as its own retrievable chunk when you ask Claude *"what prompting keywords should I use for PyQt or debugging?"*.

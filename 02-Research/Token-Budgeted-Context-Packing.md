@@ -31,6 +31,6 @@ Hard token budgets make RAG outputs predictable and safe to inject into agent co
 - Primary literature: Liu et al. (2023), *"Lost in the Middle: How Language Models Use Long Contexts"* (TACL); Carbonell & Goldstein (1998), *"The Use of MMR, Diversity-Based Reranking"* (SIGIR); Anthropic (2024), *"Introducing Contextual Retrieval"*.
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/Claude-Prompt-Caching-and-Context-Layering|Claude-Prompt-Caching-and-Context-Layering]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Leave 20–30% budget headroom for code-heavy searches:** Because `ADR-0005` rightly prioritizes offline stability over `tiktoken`, keep default MCP `token_budget` around `1200–1500` rather than cranking it near hard prompt limits when querying code/table-heavy notes.
 - **Future optimization idea (post-Phase 3):** When `--rerank` is enabled, test a negative-logit cutoff after rank #1 (always return at least 1 hit unless `--min-score` fires, then drop tail chunks whose cross-encoder logit is strongly negative, e.g., `< -4.0`) to measure token savings vs. `Recall-in-budget`.

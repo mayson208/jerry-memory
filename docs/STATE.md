@@ -23,14 +23,14 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
   unchanged, unanswerable false-hit 1.0 -> 0.67; catches off-vault questions only, not "topic present,
   fact missing". Results in `evals/results/*-floor8.json`.
 - Golden set v2: 64 rows (32 dev / 32 test, 6 unanswerable each, incl. topic-present traps);
-  reviewed by Rachel 2026-12-21.
+  reviewed by Mason 2026-12-21.
 - Rerank (ADR-0013): opt-in `--rerank`, local cross-encoder over the top 20. Test hybrid R@1
   0.48 -> 0.67 before demotion (0.56 -> 0.67 after), ~250 ms per search. Does not judge answerability.
 - Answerability: the calling model judges it (tool description, commit 2d6cb13). Live check
   2026-12-21: 5/5 trick questions "not recorded", 3/3 answerable correct (one model, one run).
 - Session demotion (ADR-0014): `06-Sessions` hits move down 3 places by default. Session note at #1
   on answerable golden questions 4/52 -> 0/52; golden recall unchanged.
-- MCP registration (local scope): `--min-score 8 --rerank` (Rachel OK'd both 2026-12-21).
+- MCP registration (local scope): `--min-score 8 --rerank` (Mason OK'd both 2026-12-21).
 - Research: six Gemini side-chat notes committed in `02-Research/` (retrieval, prompting, tokens).
 - P3 MCP server `src/jerry_memory/mcp_server.py` (tools: search_memory, get_linked_notes,
   log_session off by default) · live stdio smoke test lists the tools and returns wrapped results.
@@ -39,10 +39,10 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
   symlink tests need Windows symlink privilege, two "extra missing" tests skip when fastembed is installed).
 
 - Brain skill (2026-12-23): suggestions match a note's topic, not its text; all notes are in `02-Research/_INDEX.md`
-  (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Rachel, 2026-12-23).
+  (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Mason, 2026-12-23).
 
 ## Unverified / gaps
-- Two real-symlink tests need an elevated or Developer Mode shell — Rachel
+- Two real-symlink tests need an elevated or Developer Mode shell — Mason
 - Hybrid-hashing without rerank is below fts at R@1; eval is small (26 per split) — BACKLOG
 - Floor misses "topic present, fact missing" questions; the caller judges those — by design
 - Demotion cost on log-only questions is not measured (golden excludes `06-Sessions`) — BACKLOG
@@ -54,5 +54,5 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
 1. Open and merge the Phase 2 PR (`feat/golden-set-v2` -> master) once CI is green.
 2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
    hits; paraphrase misses ("wake word engine", "really finished"). Offline LLM-judge eval only if
-   Rachel OKs API cost (she deferred it 2026-12-21).
+   Mason OKs API cost (they deferred it 2026-12-21).
 3. Project priority after Phase 2: soc-log-classifier (global CLAUDE.md "next up").

@@ -2,7 +2,7 @@
 
 **Category:** Other
 **Researched:** 2026-12-22
-**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Rachel's automotive project lineup *(covering the G82 M4 Coupe & shared G80 M3 `S58` architecture colloquially called "G80 M4")*.
+**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup *(covering the G82 M4 Coupe & shared G80 M3 `S58` architecture colloquially called "G80 M4")*.
 
 ---
 
@@ -56,5 +56,5 @@ The **BMW G82 M4 Competition** (coupe sibling to the **G80 M3**) runs BMW M's **
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Complete `S58` acoustic, drop-lighting, and modern M-car micro-detailing reference for **Car #4** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).

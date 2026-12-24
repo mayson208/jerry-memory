@@ -44,6 +44,6 @@ In the Shader Editor, the **Texture Coordinate** node dictates how textures wrap
 - Primary references: Blender 4.x / 5.0 Reference Manual — *Modeling → Meshes → Structure & Normals*, *Modifiers → Introduction*, *Shader Nodes → Input → Texture Coordinate*, and *Render → EEVEE & Cycles* (`docs.blender.org/manual/en/latest/`).
 - Related vault notes: [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **3D UI Assets for JERRY (`JERRYBOT`):** If you ever replace or upgrade JERRY's 2D PyQt5 orb animation (`main.py`) with pre-rendered transparent PNG sequences/WebM loops from Blender (*Film → Transparent* enabled), clean quad sphere/icosphere topology + non-destructive modifiers let you iterate styles without remodeling.
 - **Better AI Prompting Baseline:** Knowing exact pipeline terms (*"apply scale, Angle-limited Bevel above Subdiv, Object-coordinate mapping, Film Transparent RGBA"*) lets you direct Claude or Blender MCP in one shot instead of debugging warped geometry.

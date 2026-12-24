@@ -4,7 +4,7 @@
 **Repo:** https://github.com/mayson208/ct-civic-dashboard
 
 ## Session Summary
-Continued autonomous build of the CT Civic Dashboard for Rachel's CT State IT PM job application. Built 13 new pages this session (Transportation through Early Childhood), bringing the total to **34 data sections + About tab = 35 tabs total**.
+Continued autonomous build of the CT Civic Dashboard for Mason's CT State IT PM job application. Built 13 new pages this session (Transportation through Early Childhood), bringing the total to **34 data sections + About tab = 35 tabs total**.
 
 ## Pages Built This Session
 | Page | Tab ID | Key Content |

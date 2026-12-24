@@ -80,5 +80,5 @@ In commercial automotive photography & CGI, **"drop lighting"** operates above a
 
 ---
 
-## How This Applies to Rachel's Projects
-- Pairs directly with [Ferrari-F40-Engine-and-Exhaust-Acoustics.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Engine-and-Exhaust-Acoustics.md) for Rachel's future Ferrari F40 project—giving both the **visual showroom/night-stage rig** and **syncable audio-reactive lighting hooks** (e.g., driving the **center wastegate pipe's `1600K–2400K` internal ember/afterburner light** and rear-diffuser ground bounce directly from the `≥ 1.1 bar` boost gate or throttle-lift overrun crackle bus!).
+## How This Applies to Mason's Projects
+- Pairs directly with [Ferrari-F40-Engine-and-Exhaust-Acoustics.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Engine-and-Exhaust-Acoustics.md) for Mason's future Ferrari F40 project—giving both the **visual showroom/night-stage rig** and **syncable audio-reactive lighting hooks** (e.g., driving the **center wastegate pipe's `1600K–2400K` internal ember/afterburner light** and rear-diffuser ground bounce directly from the `≥ 1.1 bar` boost gate or throttle-lift overrun crackle bus!).

@@ -2,7 +2,7 @@
 
 **Category:** Other
 **Researched:** 2026-12-22
-**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Rachel's automotive project lineup.
+**Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup.
 
 ---
 
@@ -52,5 +52,5 @@ The 2nd-generation **Toyota MR2 Turbo (`SW20`, 1990–1999)** mounts a transvers
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Complete mid-ship turbo I4 acoustic, drop-lighting, and 90s JDM micro-detailing reference for **Car #3** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).

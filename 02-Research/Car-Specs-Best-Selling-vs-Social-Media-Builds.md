@@ -2,7 +2,7 @@
 
 **Category:** Other
 **Researched:** 2026-12-22
-**Why:** Comparing the highest-volume factory OEM specs against the most recognizable social media / enthusiast builds (colors, body kits, wings, wheels, and stance) across the Ferrari F40 and all 8 cars in `Car-Aero-Project-List.md` so Rachel can pick the sharpest color & aero direction for her F40-style turnaround sheets and 3D models.
+**Why:** Comparing the highest-volume factory OEM specs against the most recognizable social media / enthusiast builds (colors, body kits, wings, wheels, and stance) across the Ferrari F40 and all 8 cars in `Car-Aero-Project-List.md` so Mason can pick the sharpest color & aero direction for their F40-style turnaround sheets and 3D models.
 
 ---
 
@@ -43,5 +43,5 @@ Factory best-sellers across modern sports cars lean heavily toward **monochrome 
 
 ---
 
-## How This Applies to Rachel's Projects
-- Gives Rachel an instant color, body-kit, and wheel selector for all 9 cars so she can decide—per car—whether to keep it **clean OEM+** or go **viral social-media aero/stance** while preserving the unified Ferrari F40 cyan-outline graphic style.
+## How This Applies to Mason's Projects
+- Gives Mason an instant color, body-kit, and wheel selector for all 9 cars so they can decide—per car—whether to keep it **clean OEM+** or go **viral social-media aero/stance** while preserving the unified Ferrari F40 cyan-outline graphic style.

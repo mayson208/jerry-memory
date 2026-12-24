@@ -23,7 +23,7 @@
 - [[Blender-Effects-and-Prompting-Workflows]] — effects map (Geometry Nodes, shaders, volumetrics, compositor), `bpy` and MCP prompting, Blender 4.0–5.0 API traps
 - [[Blender-Dramatic-Character-and-Drop-Lighting]] — dramatic rim, key and spot lighting for characters and product reveals
 - [[Blender-Neon-and-Selective-Emission-Terms]] — neon signs, and glow or bloom on some objects only: emission, light linking
-- [[Blender-Memory-Running-Several-at-Once]] — how much RAM and graphics memory one, two or more Blender renders in parallel take on Rachel's PC
+- [[Blender-Memory-Running-Several-at-Once]] — how much RAM and graphics memory one, two or more Blender renders in parallel take on Mason's PC
 
 ## Desktop & web apps
 - [[Desktop-Window-for-a-Web-App]] — show a web page as a Windows desktop app: pywebview and WebView2 vs PyQt WebEngine vs Edge, measured

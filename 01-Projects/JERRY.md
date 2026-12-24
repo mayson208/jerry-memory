@@ -1,6 +1,6 @@
 # JERRY
 
-**Status:** 🟢 Active. A cat who lives in his room on Rachel's desktop
+**Status:** 🟢 Active. A cat who lives in his room on Mason's desktop
 **Repo:** https://github.com/mayson208/JERRYBOT
 **Local:** `C:\Users\Rachel\Desktop\Coding\jerry`
 
@@ -27,7 +27,7 @@ Everything below describes the first version. The code is still in the repo, but
 clone a friend's voice was dropped on 2026-12-21.
 
 ## What It Was
-JERRY is Rachel's personal AI desktop assistant. Named after her real friend Jerry — an offhand naming choice early on, not a deep tie to the person; a rename is on the table eventually. Voice-controlled, always-on HUD companion.
+JERRY is Mason's personal AI desktop assistant. Named after their friend Jerry — an offhand naming choice early on, not a deep tie to the person; a rename is on the table eventually. Voice-controlled, always-on HUD companion.
 
 ---
 

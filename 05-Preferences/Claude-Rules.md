@@ -1,6 +1,6 @@
 # Claude's Rules — Always Follow These
 
-> These are non-negotiable rules Claude follows in every session with Rachel.
+> These are non-negotiable rules Claude follows in every session with Mason.
 
 ---
 

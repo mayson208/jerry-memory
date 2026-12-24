@@ -1,6 +1,6 @@
 # Glowing 3D ASCII animation in Python (2026-12-23)
 
-How the TikTok ASCII art Rachel saved is made, and how to learn it. Runnable lessons: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (private repo `mayson208/ascii-lab`).
+How the TikTok ASCII art Mason saved is made, and how to learn it. Runnable lessons: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (private repo `mayson208/ascii-lab`).
 
 ## The recipe
 1. **Points:** cover a 3D shape with thousands of points from a formula. Each has a normal, an arrow pointing out of the surface.

@@ -66,6 +66,6 @@ LLMs trained heavily on pre-2024 Blender 3.x code routinely fail on four modern 
   - Blender MCP ecosystem — Siddharth Ahuja's `ahujasid/blender-mcp` (GitHub) & `mcp-for-blender` architecture docs.
 - Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **JERRY HUD / Animated Assistant Visuals:** The *Sci-Fi Hologram / HUD Orb* recipe (`Layer Weight` rim + 4D `Noise` displacement + `FOG_GLOW` glare on a transparent film background) is the standard pipeline for rendering reactive AI-assistant orb loops (idle, listening, speaking states) that drop cleanly into a frameless dark PyQt5 overlay.
 - **Anti-Hallucination Context via JERRY-MEMORY:** Having the `4.0+` / `4.2+` / `5.0+` breaking-change socket names stored in `02-Research/` means whenever you prompt Claude with JERRY's MCP `search_memory` active, Claude can pull the exact modern `bpy` socket names (`"Emission Color"`, `node_tree.interface.new_socket`, `CompositorNodeGlare`) instead of generating broken Blender 3.6 scripts.

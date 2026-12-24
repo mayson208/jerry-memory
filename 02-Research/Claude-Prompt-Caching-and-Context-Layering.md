@@ -2,7 +2,7 @@
 
 **Category:** AI & APIs
 **Researched:** 2026-12-21
-**Why:** Understanding how Claude caches prompt prefixes and how context degrades over long coding/assistant sessions directly lowers API spend in Rachel's Claude API apps and daily AI workflows (`TOKEN_EFFICIENCY.md`).
+**Why:** Understanding how Claude caches prompt prefixes and how context degrades over long coding/assistant sessions directly lowers API spend in Mason's Claude API apps and daily AI workflows (`TOKEN_EFFICIENCY.md`).
 
 ---
 
@@ -41,6 +41,6 @@ Anthropic's prompt caching works via **exact byte-for-byte prefix matching** acr
 - Primary references: Anthropic API Documentation, *"Prompt Caching"*; `07-Reference/Standards/TOKEN_EFFICIENCY.md`.
 - Related vault research: [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **JERRY Python / PyQt5 Claude API client design:** Structure requests with frozen `tools` first, static JERRY persona + pinned core memory block in `system` with `cache_control: {"type": "ephemeral"}`, and dynamic clock/vault-search results in `messages`. Log `cache_read_input_tokens` vs. `cache_creation_input_tokens` from `response.usage` in debug telemetry to catch accidental cache-busting bugs immediately.
 - **Daily coding workflow:** Confirms why `TOKEN_EFFICIENCY.md`'s *"one task per fresh session, or `/compact` after heavy exploration"* saves money even with prompt caching — uncached output generation and attention degradation still scale with noisy context.

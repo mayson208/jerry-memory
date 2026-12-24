@@ -72,7 +72,7 @@ accordingly:
   - Added quick-navigation bar & test badge (`416 passing`) to `soc-assistant`; synced `soc-log-classifier` with `origin/main` (already includes measured evals, model card, and architecture docs).
   - Added mocked `pytest` suite (`6 passing`) + GitHub Actions CI + badge to `JERRYBOT`.
   - Added accurate architecture & quickstart `README.md` (`118` Vitest tests verified) to `command-center`.
-- **2026-12-21 (later):** Recalibrated the whole tracker after Rachel clarified she is **not applying yet** —
+- **2026-12-21 (later):** Recalibrated the whole tracker after Mason clarified they are **not applying yet** —
   portfolio-building phase, community college for AI engineering in **fall 2027**. Shifted priorities from
   recruiter-facing polish to depth and learning value.
   - Audited `ct-civic-dashboard`: fixed a JSX parse error (`58c40fb`) that masked 182 further TS errors,
@@ -86,7 +86,7 @@ accordingly:
 
 | Repo | Date | Reason |
 | :--- | :--- | :--- |
-| [`ct-civic-dashboard`](https://github.com/mayson208/ct-civic-dashboard) | 2026-12-21 | Made **private**, not deleted. Built in one day for a *CT IT Project Manager* application — off-target for AI engineering. `npm run build` fails with 183 TS errors from dependency drift, 4 of 6 Socrata dataset IDs now 404, 23 of 34 pages are hardcoded constants, README is still the stock Vite template. Decision: not worth the repair time; Rachel isn't passionate about it. Full audit: [[CT-Civic-Dashboard]] |
+| [`ct-civic-dashboard`](https://github.com/mayson208/ct-civic-dashboard) | 2026-12-21 | Made **private**, not deleted. Built in one day for a *CT IT Project Manager* application — off-target for AI engineering. `npm run build` fails with 183 TS errors from dependency drift, 4 of 6 Socrata dataset IDs now 404, 23 of 34 pages are hardcoded constants, README is still the stock Vite template. Decision: not worth the repair time; Mason isn't passionate about it. Full audit: [[CT-Civic-Dashboard]] |
 
 ---
 

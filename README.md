@@ -115,5 +115,5 @@ Lightweight, zero-dependency Python scripts keep the vault synced with every ses
 ---
 
 <div align="center">
-<sub>Maintained by Rachel · Auto-synced via Claude Code</sub>
+<sub>Maintained by Mason · Auto-synced via Claude Code</sub>
 </div>

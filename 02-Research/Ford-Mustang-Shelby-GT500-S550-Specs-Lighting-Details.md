@@ -2,7 +2,7 @@
 
 **Category:** Other
 **Researched:** 2026-12-22
-**Why:** Full reference dossier (matching the Ferrari F40 depth across engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Rachel's automotive project lineup.
+**Why:** Full reference dossier (matching the Ferrari F40 depth across engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup.
 
 ---
 
@@ -53,5 +53,5 @@ The **2022 S550 Shelby GT500** pairs a hand-built **`5,163 cc` (`5.2L`) `90°` c
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - Provides complete acoustic synthesis specs, studio drop-lighting alignment, and factory Track Pack micro-detailing for **Car #1** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).

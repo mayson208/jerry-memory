@@ -76,7 +76,7 @@ Lighting only looks "insane" when bright specular glints and underglow roll off 
 
 ---
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **JERRY Companion Model (`uploaded_media_1797919453193.jpg`):** Directly transforms JERRY's current flat-lit matte black body and flat matte puddle into a high-contrast stage centerpiece:
   1. **Whiskers, Cheeks & Ears:** Tiny eye-socket `Point` lights + `Coat/Sheen` on the black body will make JERRY's whiskers glint and carve crisp electric-blue light wraps along the ear curves and rounded cheeks without turning the black head gray.
   2. **Puddle Base → Liquid Ink Portal:** Turning the dark puddle underneath JERRY into a `Roughness 0.06` rippled wet-ink reflector + embedding an upward Light-Linked cyan disc `Area` light inside the puddle makes JERRY look like he is emerging from a glowing liquid-shadow portal, lighting up his front paws, chin, and belly from below.

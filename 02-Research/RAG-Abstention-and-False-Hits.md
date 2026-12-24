@@ -25,12 +25,12 @@ Standard RAG retrievers always return top-$k$ nearest neighbours, burning ~1,480
 
 ## Important Details / Gotchas
 - **BM25 floors are corpus-dependent:** Because Okapi BM25 IDF scales with total document count $\log\frac{N - n + 0.5}{n + 0.5}$, a hard-coded threshold (like `8.0` in `ADR-0012`) works on a mid-sized vault, breaks on tiny unit-test fixtures, and drifts as the vault grows from 50 notes to 5,000 notes.
-- **Token-burn tradeoff *(Opinion / Unverified on this vault)*:** Returning 1,480 tokens of topically adjacent notes on a missing-fact query isn't always pure waste in an interactive assistant — telling Rachel *"Your Discord note covers X and Y, but doesn't list a DB"* is often more helpful than returning `0 hits`. Strict empty-return abstention matters most in automated pipelines where every unanswerable call wastes API budget.
+- **Token-burn tradeoff *(Opinion / Unverified on this vault)*:** Returning 1,480 tokens of topically adjacent notes on a missing-fact query isn't always pure waste in an interactive assistant — telling Mason *"Your Discord note covers X and Y, but doesn't list a DB"* is often more helpful than returning `0 hits`. Strict empty-return abstention matters most in automated pipelines where every unanswerable call wastes API budget.
 
 ## Relevant Links
 - Primary literature: Bajaj et al. (2016), *"MS MARCO: A Human Generated MAchine Reading COmprehension Dataset"*; Williams, Nangia & Bowman (2018), *"A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference"* (MNLI, NAACL).
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 - **Validates `docs/MCP.md` + `ADR-0012`/`ADR-0013`:** JERRY's current split — an opt-in `--min-score` BM25 floor for completely off-topic queries plus explicit epistemic framing in `search_memory`'s MCP description — aligns with production RAG design without bloating local dependencies.
 - **Eval metric separation:** When scoring JERRY-MEMORY's golden set, report **Retrieval Abstention** (did the engine return `[]` on off-topic queries?) separately from **End-to-End Answer Abstention** (did Claude correctly say *"not recorded in vault"* when given topically related chunks?).

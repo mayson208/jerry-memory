@@ -1,6 +1,6 @@
 ---
 name: jerry-brain
-description: Reuse Rachel's existing research in any project. Use when JERRY-MEMORY suggests a relevant source, before repeating technical research, or when asked to recall prior findings.
+description: Reuse Mason's existing research in any project. Use when JERRY-MEMORY suggests a relevant source, before repeating technical research, or when asked to recall prior findings.
 ---
 
 Use the local JERRY-MEMORY index. If the automatic check already supplied relevant references, read just the cited lines under `C:/Users/Rachel/Desktop/JERRY-MEMORY/`. If those lines are only a title, summary or links, list the note's headings and read the matching section. Skip material already in context.

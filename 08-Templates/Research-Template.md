@@ -23,5 +23,5 @@
 ## Relevant Links
 -
 
-## How This Applies to Rachel's Projects
+## How This Applies to Mason's Projects
 ...

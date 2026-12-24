@@ -38,7 +38,7 @@ SESSION = Path("06-Sessions") / "2026-12-21.md"
 # memory_saver.py's template, as Windows text mode writes it.
 TEMPLATE = (
     "# Session — 2026-12-21\n\n## Summary\n*(auto-created by memory_saver.py)*\n\n"
-    "## What Happened\n-\n\n## Decisions Made\n-\n\n## Next Steps for Rachel\n1.\n"
+    "## What Happened\n-\n\n## Decisions Made\n-\n\n## Next Steps for Mason\n1.\n"
 ).replace("\n", "\r\n")
 
 

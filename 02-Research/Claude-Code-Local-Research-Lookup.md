@@ -1,6 +1,6 @@
 # Claude Code and JERRY research reuse
 
-Checked 2026-12-22 on Rachel's Windows machine.
+Checked 2026-12-22 on Mason's Windows machine.
 
 ## Automatic suggestions
 
@@ -18,6 +18,6 @@ The local SQLite search uses the existing vault index and updates changed notes.
 
 Since 2026-12-23 a suggestion needs a match with what a note is about: its name, its title and its line in `_INDEX.md`. At least two topic words must match, making up a quarter of the sentence, and one of them must be shared by four notes or fewer. Words in the text of a note no longer count, because nearly every message shares a few with some long note. Everyday words and messages written by a program are ignored, and a session hears of each note once. On the same 452 recent messages, the old rule gave suggestions for 321 and the new one for 28. A direct lookup accepts weaker matches.
 
-`scripts/remind.py` is an optional `Stop` hook: after three or more web lookups with no note saved, it asks for one, once a session. Rachel switched it on in `~/.claude/settings.json` on 2026-12-23. Before it existed, 4 of 12 sessions with that much web research had saved a note.
+`scripts/remind.py` is an optional `Stop` hook: after three or more web lookups with no note saved, it asks for one, once a session. Mason switched it on in `~/.claude/settings.json` on 2026-12-23. Before it existed, 4 of 12 sessions with that much web research had saved a note.
 
 Before that change, the short query “Blender dramatic lighting” scored 6.8 locally. A minimum score of 8 missed it, so the suggestion helper also accepts 3 or higher when two keywords match the research title. Results are candidates to review, especially for version-sensitive topics.

@@ -8,5 +8,5 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-05] Tune `MIN_CHUNK_TOKENS`, `MAX_CHUNK_TOKENS` and `HASHING_DIM` on the dev split — needs the golden set.
 - [B-06] Repeat the header row when a long table is split — would break verbatim line ranges.
 - [B-07] Exclude `08-Templates/` from search — placeholder text may crowd results; one line in `.memoryignore` if the evals show it.
-- [B-08] Repair the 15 dangling links in the real vault — note content, Rachel's decision.
+- [B-08] Repair the 15 dangling links in the real vault — note content, Mason's decision.
 - [B-09] Make `memory_loader.py` use the engine — it must not change for now.
