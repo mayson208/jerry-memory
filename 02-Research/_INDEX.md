@@ -48,6 +48,14 @@
 - [[Toyota-GR-Supra-A90-Specs-Lighting-Details]] — Toyota Supra A90 sizes, sound, lamps and small details
 - [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] — Toyota MR2 sizes, sound, lamps and small details
 
+## ASCII & textmode rendering
+- [[ASCII-Animation-in-Python]] — how glowing 3D ASCII art is made, reference breakdown, learning order, starter lessons
+- [[ASCII-Art-Mastery-Hub]] — how veteran ASCII, ANSI, demoscene and shader masters build crisp 3D textmode art; 5-pillar architecture and GPU upgrade playbook
+- [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] — why petals merge and dark walls vanish in ASCII shaders: multi-buffer depth Laplacian, normal creases, XDoG, Acerola Sobel voting and Edge Tangent Flow
+- [[ASCII-Shape-Vectors-and-Directional-Crunch]] — sharp sub-cell ASCII character matching: Alex Harri 6D shape vectors, max-normalized internal and external neighbor contrast crunch, O(1) 512x512 GPU LUT
+- [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — classic ANSI and textmode art rules: 1-cell subtractive black moats between overlapping shapes, 3-stop value grouping, semantic per-material character ramps
+- [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — crisp rotated or tiny ASCII letters and neon glow on pure black: NumPy Euclidean SDF/MSDF font atlases, fwidth AA, white-hot core desaturation and black-floor bloom
+- [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — stop ASCII flicker and the shower-door effect: 3D prev_vp motion reprojection, Ghibli wind streamlines, optical-flow anime fight video and Yutapon impact frames
+
 ## Ideas researched
 - [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
-- [[ASCII-Animation-in-Python]] — how glowing 3D ASCII art is made, reference breakdown, learning order, starter lessons

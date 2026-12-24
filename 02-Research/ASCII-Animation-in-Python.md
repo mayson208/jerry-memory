@@ -42,3 +42,11 @@ The source code itself is not available here; only what is readable on screen wa
 - Find edges from depth, not from brightness, and draw them with `/ \ | _ -`. Pick all other letters by brightness.
 - Strong flat colour per part. Take faint bloom away, or black turns to haze.
 - Sources: https://alexharri.com/blog/ascii-rendering , https://github.com/humanbydefinition/p5js-edge-detection-ascii-renderer , https://docs.rs/crate/ascii-typographer/latest
+
+## Deep-Dive Web: Professional ASCII & Textmode Mastery
+- [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]] — 25-year lineage of veteran ASCII/ANSI/demoscene masters and the 5-pillar GPU upgrade playbook
+- [[02-Research/ASCII-Edge-Extraction-DoG-Sobel-and-ETF|ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] — multi-buffer depth/normal/XDoG edges, Sobel 4-bin cell voting (`AcerolaFX_ASCII`), and Edge Tangent Flow
+- [[02-Research/ASCII-Shape-Vectors-and-Directional-Crunch|ASCII-Shape-Vectors-and-Directional-Crunch]] — Alex Harri 6D shape vectors, external neighbor crunch, and `512×512` `O(1)` GPU LUTs
+- [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — Roy/SAC & *Stone Story* "black moats", 3-stop value grouping, and semantic material ramps
+- [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — SDF/MSDF razor-sharp glyphs at any angle/size and white-core neon bloom without gray haze
+- [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — `prev_vp` 3D motion reprojection, Ghibli streamline letters, and anime fight clip impact frames
