@@ -8,7 +8,7 @@
 
 ## The ASCII Mastery Web (Map of Content)
 
-This note is the central hub of a 7-node research web in `02-Research/`:
+This note is the central hub of an 8-node research web in `02-Research/`:
 
 - **Starter Baseline:** [[02-Research/ASCII-Animation-in-Python|ASCII-Animation-in-Python]] — foundational 3D point-projection, z-buffer, ramp, and bloom pipeline.
 - **Pillar 1 — Structural Contours:** [[02-Research/ASCII-Edge-Extraction-DoG-Sobel-and-ETF|ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] — multi-buffer G-buffer edges (depth + normal creases + albedo XDoG), Sobel `atan2`, per-cell directional voting (`AcerolaFX_ASCII`), and Edge Tangent Flow (ETF).
@@ -16,6 +16,7 @@ This note is the central hub of a 7-node research web in `02-Research/`:
 - **Pillar 3 — Traditional ANSI & Textmode Craft:** [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — 20-year BBS/ANSI rules (Roy/SAC, 16colo.rs, *Stone Story RPG*, Kyzrati's *Cogmind*), subtractive "black moats" between overlapping forms, 3-stop value grouping, and semantic per-material character vocabularies.
 - **Pillar 4 — Crisp Typography & Pure-Black Neon:** [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — resolution-independent Multi-channel Signed Distance Field (MSDF) glyph atlases (`fwidth` analytical AA) + dual-zone tight/wide neon bloom that preserves `#000000` black between rows.
 - **Pillar 5 — Motion, Surface Flow & Anime VFX:** [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — killing temporal flicker and the NPR "shower-door effect" via `prev_vp` motion reprojection, streamline-attached `Loose` glyphs, and converting high-speed anime fight clips with automatic Yutapon impact frames.
+- **Pillar 6 — Studio UI Filters & Physical Media Looks:** [[02-Research/ASCII-UI-Filters-and-Professional-Looks|ASCII-UI-Filters-and-Professional-Looks]] — translating dual-ink neon, P31 phosphor CRT, Rutt-Etra oscilloscope scan-traces, structural code-weave typography, and two-tone Risograph ink prints into pure zero-backdrop character shaders with minimal Workbench micro-controls.
 - **Cross-Domain Lighting References:** [[02-Research/Blender-Neon-and-Selective-Emission-Terms|Blender-Neon-and-Selective-Emission-Terms]] · [[02-Research/Blender-Dramatic-Character-and-Drop-Lighting|Blender-Dramatic-Character-and-Drop-Lighting]]
 
 ---

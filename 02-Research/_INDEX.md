@@ -56,6 +56,7 @@
 - [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — classic ANSI and textmode art rules: 1-cell subtractive black moats between overlapping shapes, 3-stop value grouping, semantic per-material character ramps
 - [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — crisp rotated or tiny ASCII letters and neon glow on pure black: NumPy Euclidean SDF/MSDF font atlases, fwidth AA, white-hot core desaturation and black-floor bloom
 - [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — stop ASCII flicker and the shower-door effect: 3D prev_vp motion reprojection, Ghibli wind streamlines, optical-flow anime fight video and Yutapon impact frames
+- [[ASCII-UI-Filters-and-Professional-Looks]] — studio-grade ASCII UI filters, look presets and micro-controls: dual-ink neon, P31 CRT phosphor, Rutt-Etra oscilloscope trace, structural code-weave typography, and two-tone Risograph ink print with zero backdrop pixels
 
 ## Ideas researched
 - [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
