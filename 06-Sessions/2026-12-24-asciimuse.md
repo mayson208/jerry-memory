@@ -16,3 +16,4 @@ What the test showed:
 - Asciimuse step two, first part: hand sculpted from bones, face redrawn in profile. Notes in [[02-Research/Drawing-People-in-Code-Hands-and-Faces|Drawing-People-in-Code]].
 - Asciimuse: pieces now switch inside the window through a gallery. The sea scene was dropped. Lesson: draw thumbnails in a low-priority second process and cache them by content hash.
 - Asciimuse: score sheet and shared toolbox built, with a trial lily made only from the toolbox. Lesson: no measured number ranked the pieces the way the eye does, so measurements only show what differs.
+- Bouquet rewritten as one long script (about 650 lines): buds open one by one, a gust takes petals, they land as "for you". 111 tests, slowest frame 12.6 ms. Next: Mason's verdict, then the recipe page.
