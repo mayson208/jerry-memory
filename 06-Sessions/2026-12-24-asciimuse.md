@@ -10,3 +10,4 @@ What the test showed:
 
 - Eye rewritten as one 500-line script that places every letter, nothing behind it. Rachel set six clips as the new minimum; only the eye passes so far. Faster letters dial joined.
 - New asciimuse test piece: the sea, version 1. Improved again as we learn.
+- Asciimuse sea v2. Reworked the figure, raised the character limit and checked the reach in motion. 73 tests passed.
