@@ -9,3 +9,4 @@ What the test showed:
 - 3D reprojection was not worth it: 0 to 2 percent of letters flipped straight back per frame.
 
 - Eye rewritten as one 500-line script that places every letter, nothing behind it. Rachel set six clips as the new minimum; only the eye passes so far. Faster letters dial joined.
+- New asciimuse test piece: the sea, version 1. Improved again as we learn.
