@@ -50,3 +50,4 @@
 
 ## Ideas researched
 - [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
+- [[ASCII-Animation-in-Python]] — how glowing 3D ASCII art is made, reference breakdown, learning order, starter lessons
