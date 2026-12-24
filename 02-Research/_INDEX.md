@@ -59,5 +59,8 @@
 - [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — stop ASCII flicker and the shower-door effect: 3D prev_vp motion reprojection, Ghibli wind streamlines, optical-flow anime fight video and Yutapon impact frames
 - [[ASCII-UI-Filters-and-Professional-Looks]] — studio-grade ASCII UI filters, look presets and micro-controls: dual-ink neon, P31 CRT phosphor, Rutt-Etra oscilloscope trace, structural code-weave typography, and two-tone Risograph ink print with zero backdrop pixels
 
+## Windows
+- [[Windows-11-Bubble-and-Mac-Style-UI]] — make the Windows 11 taskbar a floating bubble or Mac-style dock: Windhawk, MyDockFinder, Seelen UI, anti-cheat risk, update breakage, 23H2 end of support
+
 ## Ideas researched
 - [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
