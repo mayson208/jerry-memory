@@ -19,3 +19,4 @@ What the test showed:
 - Bouquet rewritten as one long script (about 650 lines): buds open one by one, a gust takes petals, they land as "for you". 111 tests, slowest frame 12.6 ms. Next: Mason's verdict, then the recipe page.
 - Asciimuse: recipe page written, and the blue flower rebuilt by it: seeds become stars that draw the flower as a constellation. 113 tests, slowest frame 6.7 ms. Next: the spider lily.
 - Asciimuse: spider lily rebuilt with a blue lotus as its reflection; the two worlds turn over live. A second agent removed the timeline and added a "follow pointer" box. 117 tests. Lesson: put static background detail on the graphics card too, 14.5 to 9.4 ms a frame.
+- Asciimuse: haunted house rebuilt as the first full scene, about 1,280 lines; its windows become eyes that follow the pointer. 119 tests. Lesson: build every solid thing once as a list of letters with place, facing, colour and lamp, then only move camera and light: a whole scene in 6 ms a frame.
