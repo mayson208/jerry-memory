@@ -20,7 +20,7 @@ STOP = frozenset(
     got had has have help her here high him his hit how image into its jerry just keep key know
     let like line look make many math may measured model more much need new next nine normal not
     now off often okay once one only option order our out over page part pass past please plu
-    project prompt question mason rachel really reference right run running say saying see several she
+    project prompt question mason really reference right run running say saying see several she
     should show showing size small some start state still sure take test than that the their
     them then there these thing think this those too two use used using very want was way week
     well what when where which who why will with word work worth would write yes you your zero
