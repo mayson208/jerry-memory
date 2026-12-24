@@ -17,3 +17,4 @@ What the test showed:
 - Asciimuse: pieces now switch inside the window through a gallery. The sea scene was dropped. Lesson: draw thumbnails in a low-priority second process and cache them by content hash.
 - Asciimuse: score sheet and shared toolbox built, with a trial lily made only from the toolbox. Lesson: no measured number ranked the pieces the way the eye does, so measurements only show what differs.
 - Bouquet rewritten as one long script (about 650 lines): buds open one by one, a gust takes petals, they land as "for you". 111 tests, slowest frame 12.6 ms. Next: Mason's verdict, then the recipe page.
+- Asciimuse: recipe page written, and the blue flower rebuilt by it: seeds become stars that draw the flower as a constellation. 113 tests, slowest frame 6.7 ms. Next: the spider lily.
