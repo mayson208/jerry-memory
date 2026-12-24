@@ -38,6 +38,7 @@
 ## Vehicles: one car each
 - [[Ferrari-F40-Modelling-Reference]] — published sizes, shape checklist, brakes and sources for the F40 build
 - [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] — F40 twin-turbo V8 and triple exhaust sound
+- [[Porsche-911-GT3-RS-992-Specs-Shape-and-Story]] — Porsche 911 GT3 RS 992: dimensions, measured body points, aero parts, wing and DRS, headlights, engine, lap time
 - [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] — F40 materials, carbon weave, vents and PBR textures
 - [[Aston-Martin-DB12-Specs-Lighting-Details]] — DB12 sizes, sound, lamps and small details
 - [[BMW-G82-G80-M4-Specs-Lighting-Details]] — BMW M4 and M3 sizes, sound, lamps and small details
