@@ -56,7 +56,7 @@ flowchart LR
 
 ### 🐈 [JERRY](01-Projects/JERRY.md)
 
-> **Status:** the room is finished for now, apart from polish. The original voice assistant is paused. The code is in a private repo
+> **Status:** the room is finished for now, apart from polish. The original voice assistant is paused. Code: [`mayson208/jerry`](https://github.com/mayson208/jerry)
 
 A 3D cat who lives in a penthouse on the desktop and reacts to real work. He sits at his desk while Claude Code researches, celebrates when it finishes, and earns play money for notes, research and merged pull requests. [See him move](https://github.com/mayson208).
 
