@@ -4,7 +4,7 @@
 
 **Vault:** `C:\Users\Rachel\Desktop\JERRY-MEMORY`
 **GitHub:** https://github.com/mayson208/jerry-memory (public: no keys, no private details)
-**Last updated:** 2026-12-26 10:53
+**Last updated:** 2026-12-26 11:00
 
 ---
 
@@ -26,7 +26,7 @@ Or ask any agent: "check JERRY's brain for ...".
 |---|---|
 | Install four game skills and build our own `yoink` for 3D | [[Game-and-3D-Agent-Skills]] |
 | Bubble-style Windows taskbar: mock up first? | [[Windows-11-Bubble-and-Mac-Style-UI]] |
-| The next big project | [[Next-Project-Options]] |
+| Movement shooter: which game should the movement feel closest to? | [[Game-Engine-for-a-1v1-Movement-Shooter]] |
 
 ---
 

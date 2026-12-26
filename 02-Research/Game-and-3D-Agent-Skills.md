@@ -3,7 +3,7 @@
 **Category:** AI agents
 **Researched:** 2026-12-26
 **Why:** Which ready-made skills and habits help when building games and 3D models with Claude Code or Codex.
-**Related:** [[xQc-Vibe-Coding-Skills]] · [[Agent-Skills-Shortlist]] · [[Game-Design-Prompting]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Related:** [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[xQc-Vibe-Coding-Skills]] · [[Agent-Skills-Shortlist]] · [[Game-Design-Prompting]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
 
 ## Answer first
 Take four: `game-loop`, `game-visuals` and `game-feel` from the gamedev-skills pack, and `game-glossary` from xqcstack. Build our own `yoink` for matching a 3D reference. xQc made no game design or modeling skill that could be found; the methods below are what can be copied.

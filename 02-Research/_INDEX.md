@@ -9,7 +9,7 @@
 | Topic | Notes | What is in it |
 |---|---:|---|
 | [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
-| [[#Game design]] | 9 | Prompts for mechanics, levels, combat, economy, playtests |
+| [[#Game design]] | 10 | Which engine to use, prompts for mechanics, levels, combat, economy, playtests |
 | [[#Roblox]] | 9 | Prompts for Studio, genres, progression, multiplayer |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 5 | Car workflow, styles, paint, engine sounds |
@@ -27,6 +27,7 @@
 - [[Claude-Code-Local-Research-Lookup]] — how the jerry-brain skill and its UserPromptSubmit hook work, install and token budget
 
 ## Game design
+- [[Game-Engine-for-a-1v1-Movement-Shooter]] — which game engine for a competitive 1v1 movement shooter (FPS): Unity with Photon Fusion vs Unreal, Godot and s&box; netcode, lag, anti-cheat, cost, token use, grungy anime look
 - [[Game-Design-Prompting]] — Game design professional AI prompting library, published phrases, designer techniques and playtests
 - [[Game-Prompts-Core]] — Game design prompts for concepts and core loops, Game pitch, Core loop, Systems design, Rapid prototyping
 - [[Game-Prompts-Movement]] — Game design prompts for platforming and game feel, Jump forgiveness, Movement tuning, Moving platforms, Camera feel

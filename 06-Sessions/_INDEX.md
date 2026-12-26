@@ -6,7 +6,7 @@
 
 | Date | Summary |
 |------|---------|
-| [[2026-12-26\|2026-12-26]] | xQc's skills, game and 3D skills, brain reorganized |
+| [[2026-12-26\|2026-12-26]] | xQc's skills, game and 3D skills, brain reorganized, movement shooter started |
 | [[2026-12-25\|2026-12-25]] | Prompt libraries: [[2026-12-25-Professional-AI-Prompting\|professional]] · [[2026-12-25-Game-Design-Prompts\|game design and Roblox]] |
 | [[2026-12-24\|2026-12-24]] | JERRY goes public · [[2026-12-24-asciimuse\|Asciimuse version 1]] · Windows look research |
 | [[2026-12-23\|2026-12-23]] | JERRY's room merged · movable furniture · rtk and DeskDive set up · agent skills installed · next project ideas |
