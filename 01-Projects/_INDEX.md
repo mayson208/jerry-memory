@@ -10,7 +10,7 @@
 |---|---|---|
 | [[01-Projects/JERRY\|JERRY]] | A 3D cat who lives in a room on the desktop | Released as [mayson208/jerry](https://github.com/mayson208/jerry). Work goes on in the private JERRYBOT repo: make his functions work well |
 | [Asciimuse](https://github.com/mayson208/asciimuse) | Glowing 3D letter animation from short Python scripts | Public since 2026-12-26, version 1 ready. Log: [[2026-12-24-asciimuse]] |
-| Movement shooter (working name) | Competitive 1v1 shooter with fast movement and a grungy anime look | Private, started 2026-12-26. The gray room, a practice dummy and an online duel against a bot are playable. Mason approved how the online duel feels with fake delay. Next: one small map piece. Unity with Photon Fusion. Why: [[Game-Engine-for-a-1v1-Movement-Shooter]] |
+| Movement shooter (working name) | Competitive 1v1 shooter with fast movement and a grungy anime look | Private, started 2026-12-26. The gray room, a practice dummy and an online duel against a bot are playable. Mason approved how the online duel feels with fake delay. The first map, a gray Tokyo back street, is built and waits for Mason to play it. Unity with Photon Fusion. Why: [[Game-Engine-for-a-1v1-Movement-Shooter]] |
 | [soc-log-classifier](https://github.com/mayson208/soc-log-classifier) | Machine learning on SSH security logs | Works and is tested. Next: independently labeled attack scenarios |
 | [jerry-memory](https://github.com/mayson208/jerry-memory) | This vault and its search engine | In use. See `docs/STATE.md` |
 
