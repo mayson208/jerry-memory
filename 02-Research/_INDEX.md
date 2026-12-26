@@ -6,6 +6,26 @@
 
 ---
 
+## Game design and Roblox
+- [[Game-Design-Prompting]] — Game design professional AI prompting library, published phrases, designer techniques and playtests
+- [[Game-Prompts-Core]] — Game design prompts for concepts and core loops, Game pitch, Core loop, Systems design, Rapid prototyping
+- [[Game-Prompts-Movement]] — Game design prompts for platforming and game feel, Jump forgiveness, Movement tuning, Moving platforms, Camera feel
+- [[Game-Prompts-Levels]] — Game design prompts for level design and navigation, Blockout, Wayfinding, Multiplayer maps, Exploration
+- [[Game-Prompts-Combat]] — Game design prompts for combat and enemy encounters, Attack readability, Enemy composition, Boss design, Weapon balance
+- [[Game-Prompts-Narrative]] — Game design prompts for puzzles and interactive narrative, Puzzle clues, Hint systems, Branching dialogue, Quest logic
+- [[Game-Prompts-Economy]] — Game design prompts for progression and strategy systems, Resource flow, Upgrade pacing, Strategy balance, Roguelike builds
+- [[Game-Prompts-Feedback]] — Game design prompts for audio accessibility and feedback, Audio cues, Adaptive music, Accessible UI, Input accessibility
+- [[Game-Prompts-Testing]] — Game design prompts for playtesting and iteration, Playtest plan, Debrief, Difficulty diagnosis, Iteration
+- [[Roblox-Design-Prompting]] — Roblox game design professional AI prompting library, published phrases, designer techniques and playtests
+- [[Roblox-Prompts-Studio]] — Roblox game design prompts for studio assistant and luau, Explorer inspection, Luau feature brief, Procedural building, Assistant revision
+- [[Roblox-Prompts-Genres]] — Roblox game design prompts for obby racing and multiplayer genres, Obby, Racing, Round survival, Roleplay
+- [[Roblox-Prompts-Progression]] — Roblox game design prompts for tycoon simulator and economy, Tycoon, Simulator, Currency balance, Economy instrumentation
+- [[Roblox-Prompts-Onboarding]] — Roblox game design prompts for first session analytics and discovery, FTUE, Funnel events, Retention, Discovery
+- [[Roblox-Prompts-Controls]] — Roblox game design prompts for mobile ui and interaction, Cross-platform input, Responsive HUD, Contextual interaction, Controller navigation
+- [[Roblox-Prompts-Multiplayer]] — Roblox game design prompts for social systems and server rules, Cooperative play, Matchmaking, Remote events, Studio playtest
+- [[Roblox-Prompts-World]] — Roblox game design prompts for streaming npcs and performance, Open world streaming, NPC pathfinding, Performance profiling, Device coverage
+- [[Roblox-Prompts-Live]] — Roblox game design prompts for persistence monetization and liveops, Player saves, Pass design, Developer products, Live events
+
 ## Professional AI prompts by niche
 - [[Professional-AI-Prompting]] — professional AI prompting keywords, expert phrases and copyable prompts by niche
 - [[AI-Prompts-Software]] — Software engineering AI prompts for Requirements, Architecture, Regression testing, Code review

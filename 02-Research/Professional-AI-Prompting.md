@@ -12,6 +12,13 @@
 
 ## Key Findings
 
+### Additional game design collections
+
+These are separate from the original 64 tasks above.
+
+- [[Game-Design-Prompting]] — 32 tasks for mechanics, levels, combat, narrative, balance, accessibility and playtesting.
+- [[Roblox-Design-Prompting]] — 32 tasks for Studio, Luau, genre design, mobile controls, progression, multiplayer and live operations.
+
 - [[AI-Prompts-Software|Software engineering]] — Requirements, Architecture, Regression testing, Code review.
 - [[AI-Prompts-Agents|AI agents and retrieval]] — RAG search, Context budget, Model evaluation, Agent testing.
 - [[AI-Prompts-Data|Data engineering and analytics]] — SQL modeling, Spreadsheet cleanup, Business intelligence, Visualization.
