@@ -79,7 +79,7 @@ Measured from the wiki screenshots at 400 px. Brightness runs from 0 (black) to 
 All 12 pictures sit at 0.15 to 0.28 middle brightness. Most keep a blue sky patch against a warmer or stronger ground color.
 
 ## What to use in our 1v1 arena
-All [idea]. Mason decides, and playtests beat this list.
+All [idea] unless marked as Mason's choice. Playtests beat this list.
 
 **Take**
 1. **One place, one light color, one landmark** visible from both spawns.
@@ -91,7 +91,7 @@ All [idea]. Mason decides, and playtests beat this list.
 7. **Clutter at the edges only,** with simple collision shapes.
 
 **Change**
-- **Add what Deadlock lacks:** rough ink outlines and hard two-tone shadows. That is our anime look and keeps us from being a copy.
+- **Our own place:** Mason chose a grungy, slightly dystopian Tokyo back street, painted in a style close to Deadlock's (2026-12-26). No ink outlines on the world. The setting and the anime characters keep us from being a copy.
 - **More grime:** more tags, posters, rust, wires and cracked concrete than Deadlock uses.
 - **Much smaller.** Theirs is for 12 players and minutes-long rotations. Ours should be seconds from spawn to first contact.
 - **Fairer.** A mirrored or rotated layout is the safer start for 1v1. Theirs is uneven on purpose, for a team game.
