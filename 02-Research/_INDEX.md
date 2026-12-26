@@ -54,6 +54,7 @@
 - [[Claude-Prompt-Caching-and-Context-Layering]] — prompt caching with the Claude API: prefix order, cost math, cache-busting bugs
 - [[High-Specificity-Prompting-Keywords]] — precise engineering terms that sharpen prompts
 - [[Agent-Skills-Shortlist]] — popular and past-week agent skills, audits, and which ones fit JERRYBOT and Blender
+- [[xQc-Vibe-Coding-Skills]] — the skills xQc uses on vibe coding streams (yoink, observe, enhance, hypercook, sweatshop, zerg, swarm), hill climb loop with a fresh auditor, which to copy
 - [[Claude-Code-Local-Research-Lookup]] — how the jerry-brain skill and its UserPromptSubmit hook work, install and token budget
 
 ## Blender: models, animation & light
