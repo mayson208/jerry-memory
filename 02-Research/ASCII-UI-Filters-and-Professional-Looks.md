@@ -1,9 +1,9 @@
 # ASCII UI Filters, Physical Media Looks, and Workbench Micro-Controls
 
-**Category:** Computer Graphics, Shaders, Textmode Art & Creative Tool UX
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-24
 **Why:** Designing a studio-grade ASCII filter and look system where every pixel comes strictly from characters (zero painted backdrops), every look translates a real physical or display medium across both grid-rasterized 3D meshes and free-placed procedural glyphs, and minimal Workbench micro-controls give artists real creative agency.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]]
 
 ---
 
@@ -122,3 +122,6 @@ To keep a ruled, monospaced coding aesthetic (`420 px` side panel, live syntax-h
 - Negative-Space Moats & 3-Stop Value Grouping: [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 - SDF Glyphs & Black-Floor Neon Bloom: [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
 - Temporal Stability & Streamline `Loose` Motion: [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

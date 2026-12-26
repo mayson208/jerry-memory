@@ -1,8 +1,9 @@
 # Game design prompts — Concepts and core loops
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Start with one rule a player can exploit creatively. A written concept cannot establish fun.
 
-## Relevant Links
+## Sources
 
 - [MDA: A Formal Approach to Game Design and Game Research](https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf#page=1)
 - [A game designer’s new friend: how to use ChatGPT as a gamedev tool](https://www.gamedeveloper.com/design/a-game-designer-s-new-friend-how-to-use-chatgpt-as-a-gamedev-tool)

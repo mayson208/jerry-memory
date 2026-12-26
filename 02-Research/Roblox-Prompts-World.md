@@ -1,8 +1,9 @@
 # Roblox game design prompts — Streaming NPCs and performance
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Use frame times and actual hardware evidence. Device emulation alone cannot certify performance.
 
-## Relevant Links
+## Sources
 
 - [Instance streaming — Roblox](https://create.roblox.com/docs/workspace/streaming)
 - [Pathfinding — Roblox](https://create.roblox.com/docs/characters/pathfinding)

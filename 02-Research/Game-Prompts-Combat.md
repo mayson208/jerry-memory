@@ -1,8 +1,9 @@
 # Game design prompts — Combat and enemy encounters
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Record why damage occurred. High difficulty and unreadable attacks can look identical in a death count.
 
-## Relevant Links
+## Sources
 
 - [GDC Vault - Embracing Push Forward Combat in 'DOOM'](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
 - [Encounter · The Level Design Book](https://book.leveldesignbook.com/process/combat/encounter)

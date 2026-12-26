@@ -1,8 +1,9 @@
 # Roblox game design — professional AI prompting
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Prompts-Studio]] · [[Roblox-Prompts-Genres]] · [[Roblox-Prompts-Progression]] · [[Roblox-Prompts-Onboarding]]
 
 ---
 
@@ -37,7 +38,7 @@ Combine [[Roblox-Prompts-Progression#Tycoon]], [[Roblox-Prompts-Multiplayer#Remo
 
 No example has been validated in a playable project here. Treat suggested parameters as experiments. Never report simulated outcomes as observed player behavior.
 
-## Relevant Links
+## Sources
 
 - [[Game-Design-Prompting]]
 - [[Professional-AI-Prompting]]

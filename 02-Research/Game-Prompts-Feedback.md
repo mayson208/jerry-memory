@@ -1,8 +1,9 @@
 # Game design prompts — Audio accessibility and feedback
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Keep essential information available even when an effect is disabled.
 
-## Relevant Links
+## Sources
 
 - [Ensure no essential information is conveyed by sounds alone – Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/)
 - [Basic – Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/)

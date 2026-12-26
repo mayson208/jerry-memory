@@ -1,7 +1,7 @@
 # Movement code and testing
 
-**Category:** Game movement
-**Started:** 2026-12-26 · **Checked with:** Unity 6000.7.1f1
+**Topic:** Game movement
+**Researched:** 2026-12-26 · **Checked with:** Unity 6000.7.1f1
 **Why:** How to build a movement system that is easy to tune, test and later put online.
 **Related:** [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Game-Prompts-Testing]]
 
@@ -49,3 +49,6 @@ Then press simulated keys in the running game, and look at one picture. Tests mi
 2. Ask what feels worst, not for numbers.
 3. Change one rule at a time and rerun the chain tests.
 4. Write the verdict in [[Movement-Moves-Library]].
+
+## Sources
+Built and tested in Mason's movement shooter (Unity), 2026-12-26.

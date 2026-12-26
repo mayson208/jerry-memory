@@ -1,6 +1,6 @@
 # Restyling Windows 11 to look bubbly or Mac-like
 
-**Category:** Windows
+**Topic:** Windows & desktop apps
 **Researched:** 2026-12-24
 **Why:** Asked what it would take to turn the taskbar into a floating bubble and restyle the rest of the UI.
 **Related:** [[Desktop-Window-for-a-Web-App]]

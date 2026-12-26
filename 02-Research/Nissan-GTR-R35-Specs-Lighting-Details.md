@@ -1,6 +1,6 @@
 # Nissan GT-R (R35) — Acoustics, Lighting & Micro-Details
 
-**Category:** Other
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] · [[Companion-Traffic-Car-Engine-Sounds]]
@@ -47,11 +47,11 @@ The **Nissan GT-R (`R35`, 2007–2024)** ("Godzilla") pairs a hand-built *Takumi
 
 ---
 
-## Relevant Links
+## Sources
 - Nissan Global Engineering — GT-R (`R35` `VR38DETT` *Takumi* Build & Aero Dossier)
-- [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md)
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ---
 
 ## How This Applies to Mason's Projects
-- Complete `VR38DETT` acoustic, origami-crease drop-lighting, and titanium/Brembo micro-detailing reference for **Car #7** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).
+- Complete `VR38DETT` acoustic, origami-crease drop-lighting, and titanium/Brembo micro-detailing reference for **Car #7** in [[Car-Aero-Project-List]].

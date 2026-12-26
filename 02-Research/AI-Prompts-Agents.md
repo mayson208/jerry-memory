@@ -1,8 +1,9 @@
 # AI agents and retrieval — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for rag search, context budget, model evaluation, agent testing.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Effective context engineering for AI agents \ Anthropic](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Using LLM-as-a-Judge For Evaluation: A Complete Guide – Hamel’s Blog](https://hamel.dev/llm-judge/)

@@ -1,8 +1,9 @@
 # Education coaching and HR — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for tutoring, lesson planning, coaching, employee onboarding.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Student Exercises — More Useful Things: AI Resources](https://www.moreusefulthings.com/student-exercises)
 - [Teaching with AI · OpenAI](https://openai.com/index/teaching-with-ai/)

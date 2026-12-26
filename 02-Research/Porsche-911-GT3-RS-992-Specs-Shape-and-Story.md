@@ -1,8 +1,9 @@
 # Porsche 911 GT3 RS (992): size, shape, light and story
 
-**Category:** Cars
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-24
 **Why:** Modelling the car for the Asciimuse piece `gt3rs.py`. Useful for any later 3D model of it.
+**Related:** [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ## Answer first
 A 911 with a race car's air. To make it read as a GT3 RS and not as a 911, get these right: a wing on swan necks that ends above the roof, two nostrils with fins in the bonnet, slats on the front wings, black blades before and behind the wheels, and a light strip across the whole tail.

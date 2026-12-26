@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a commit whose notes break 05-Preferences/Vault-Rules.md.
+exec python scripts/check_vault.py --staged

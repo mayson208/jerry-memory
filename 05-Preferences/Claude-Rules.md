@@ -35,3 +35,11 @@ After every meaningful session:
 
 ### 6. Save Research Permanently
 When researching anything, save findings to `02-Research/` in the vault.
+
+### 7. Keep the Vault Organized
+Before adding or changing any note, follow [[Vault-Rules]]: search first, one place per fact, the same form every time,
+a line in the index, then `python scripts/check_vault.py`.
+
+### 8. One 3D Model at a Time
+Across all agents, only one Blender job (build or render) runs at once. Two at once needs Mason's OK. Why:
+[[Blender-Memory-Running-Several-at-Once]]

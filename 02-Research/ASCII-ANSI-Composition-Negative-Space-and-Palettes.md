@@ -1,9 +1,9 @@
 # ANSI & Textmode Art Craft: Negative-Space Moats, Value Grouping, and Material Palettes
 
-**Category:** Digital Art Direction, Textmode & Shaders
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Translating 20+ years of hand-crafted ANSI/ASCII art rules (Roy/SAC, 16colo.rs, Polyducks, *Stone Story RPG*, Kyzrati's *Cogmind*, and Andreas Gysin's `play.core`) into deterministic GPU shader rules.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
 
 ---
 
@@ -99,3 +99,6 @@ Why a multi-object scene (like a neon street canyon) looks noisy while a single 
 - How Contour Lines Pair With Black Moats: [[02-Research/ASCII-Edge-Extraction-DoG-Sobel-and-ETF|ASCII-Edge-Extraction-DoG-Sobel-and-ETF]]
 - Matching Sub-Cell Shapes Cleanly: [[02-Research/ASCII-Shape-Vectors-and-Directional-Crunch|ASCII-Shape-Vectors-and-Directional-Crunch]]
 - Keeping Black Pure `#000000` Under Heavy Neon Glow: [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

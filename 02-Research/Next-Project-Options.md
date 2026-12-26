@@ -1,5 +1,7 @@
-# Next project options (2026-12-23)
+# Next project options
 
+**Topic:** Ideas researched
+**Researched:** 2026-12-23
 **Related:** [[Game-and-3D-Agent-Skills]] · [[Game-Design-Prompting]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
 
 What to build after JERRY's room: bigger, with more 3D. **Status: Mason started a different game on 2026-12-26, a 1v1 movement shooter ([[Game-Engine-for-a-1v1-Movement-Shooter]]). These stay as ideas for later.**
@@ -40,3 +42,6 @@ A plain car configurator was left out: many exist, and `apex-garage` already cov
 
 - One [2026 study of 3,449 job posts](https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l) found Python in 71% and LLMs in 66%; 6% were entry-level. Other guides stress evaluation and deployment. RL and games are not the direct match; `soc-log-classifier` covers more of that.
 - Real car names and badges are a licensing question if a game is ever sold. Use invented names and badges for a public release.
+
+## Sources
+Linked in the text above, read as search summaries and GitHub pages.

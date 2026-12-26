@@ -1,6 +1,6 @@
 # Ferrari F40 Engine (`Tipo F120A`) & Triple-Exhaust Acoustics
 
-**Category:** Other
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Building technical and acoustic reference context on the Ferrari F40's twin-turbo flat-plane V8 and signature triple-pipe wastegate exhaust sound for future project work (procedural audio/DSP, 3D visual/exhaust effects, or high-specificity prompting).
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
@@ -53,7 +53,7 @@ $$f_{4} = \frac{\text{RPM} \times 8}{120} = \frac{\text{RPM}}{15}\text{ Hz}$$
 - **No Modern "Swoosh" Electronic Blow-Off Valve Meme:** Period F40s do not make an exaggerated Fast-&-Furious aftermarket atmospheric BOV whistle; rapid lift-off produces tight mechanical recirculation/compressor flutter paired immediately with sharp exhaust pops.
 - **Overboost Cut With Straight Pipes:** On real `F120D` cars, removing cats (`Tubi LM`) drops backpressure enough that the IHI turbos can spike past the factory Amal boost-solenoid threshold, triggering a violent Weber-Marelli ECU spark/fuel overboost cut unless tuned.
 
-## Relevant Links
+## Sources
 - [Ferrari Official Heritage — F40 Technical Specifications (`ferrari.com`)](https://www.ferrari.com/en-EN/auto/f40)
 - [Engine Order & Firing Frequency Analysis (`f = RPM × N / 120`, Vibration Research)](https://vibrationresearch.com/resources/article/engine-order-analysis/)
 - [Flat-Plane vs. Cross-Plane V8 Crankshaft Acoustics (Wikipedia)](https://en.wikipedia.org/wiki/Flat-plane_crank)

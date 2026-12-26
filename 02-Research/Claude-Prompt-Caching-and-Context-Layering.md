@@ -1,8 +1,9 @@
 # Claude Prompt Caching & Context Layering Architecture
 
-**Category:** AI & APIs
+**Topic:** Retrieval, memory & tokens
 **Researched:** 2026-12-21
 **Why:** Understanding how Claude caches prompt prefixes and how context degrades over long coding/assistant sessions directly lowers API spend in Mason's Claude API apps and daily AI workflows (`TOKEN_EFFICIENCY.md`).
+**Related:** [[MCP-Tool-Design-and-Query-Formulation]] · [[Token-Budgeted-Context-Packing]]
 
 ---
 
@@ -37,7 +38,7 @@ Anthropic's prompt caching works via **exact byte-for-byte prefix matching** acr
 - **Deterministic JSON serialization:** In Python Claude API apps, dict key ordering or non-deterministic set iteration (`", ".join(set_of_tags)`) when building tool lists or system blocks randomly breaks byte-for-byte prefix equality; always `sort()` dynamic lists used in prompts.
 - **Compaction invalidates `messages` cache intentionally:** Running `/compact` (`TOKEN_EFFICIENCY.md` §5) replaces bloated `messages` history with a short state summary. That triggers one fresh `messages` cache write (`TOOLS` + `SYSTEM` remain cached) in exchange for shedding tens of thousands of exploratory read/log tokens from every future turn.
 
-## Relevant Links
+## Sources
 - Primary references: Anthropic API Documentation, *"Prompt Caching"*; `07-Reference/Standards/TOKEN_EFFICIENCY.md`.
 - Related vault research: [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]].
 

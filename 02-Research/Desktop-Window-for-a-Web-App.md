@@ -1,5 +1,7 @@
-# Showing a web app in a Windows desktop window (measured 2026-12-23)
+# Showing a web app in a Windows desktop window
 
+**Topic:** Windows & desktop apps
+**Researched:** 2026-12-23
 **Related:** [[Windows-11-Bubble-and-Mac-Style-UI]]
 
 **Answer: pywebview with WebView2.** It uses the up-to-date browser already in Windows 11 and adds 6 MB.
@@ -28,3 +30,6 @@ An Edge app window needs no install, but it is Edge's window, not your own.
 
 ## Versions
 `pywebview` 6.2.1, `pythonnet` 3.2.1. Check for newer ones before reusing this.
+
+## Sources
+Measured on Mason's PC, 2026-12-23. Microsoft's page is linked above.

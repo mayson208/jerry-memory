@@ -1,6 +1,6 @@
 # Car Model Creation Skill & Zero-Token Pre-Render QA Test Suite
 
-**Category:** AI & APIs
+**Topic:** Vehicles: general
 **Researched:** 2026-12-22
 **Why:** Building a token-saving `car-model-creation` skill with an executable headless Blender 5.3 Python test suite (`verify_car_pre_render.py`) that verifies real-world chassis shape (`BVH` dimensions + `15ms` side-silhouette `IoU`), live `37°/90°` wheel rotation & stationary calipers, and anti-swimming wheel/rotor texture bindings **before** rendering any image.
 **Related:** [[Retro-JDM-Style-Car-Modeling-Design]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Game-and-3D-Agent-Skills]]
@@ -15,8 +15,8 @@ Iterating on 3D cars by rendering `3000×1400` turnaround sheets or Cycles still
 ## Key Findings
 
 ### 1. Installed Live Skill Files & Locked Graphic Style
-- **Skill Instructions:** [SKILL.md](file:///C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md)
-- **Headless Blender 5.3 QA Runner:** [verify_car_pre_render.py](file:///C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py)
+- **Skill Instructions:** `C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md`
+- **Headless Blender 5.3 QA Runner:** `C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py`
 - **Locked Default Graphic Style (Ferrari F40 Reference Format):** `make_sheet.py` / `carkit.py` `3000 × 1400` 6-view sheet (`Front three-quarter`, `Front`, `Side` / `Rear three-quarter`, `Rear`, `Top`), `#0c0e1b` dark navy background, flat cel-shaded toon palette, `#109cff` (`4.2 px`) outer electric-cyan rim outline, `#097ad6` (`1.6 px`) interior panel/depth lines (suppressed on wheel spokes/bolts via `id == 4095`), dark-blue glass, warm amber headlights, red taillights, and optional blurred JDM road underglow. *(Semi-hyper-realistic Cycles PBR / wet-asphalt studio mode is opt-in only when explicitly requested.)*
 
 ### 2. The 5 Automated Pre-Render Test Suites (`verify_car_pre_render.py`)
@@ -45,13 +45,15 @@ Tested live on Windows with `C:\Program Files\Blender Foundation\Blender 5.3\ble
 
 ---
 
-## Relevant Links
-- Live Skill File: [SKILL.md](file:///C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md)
-- Live Headless QA Test Script: [verify_car_pre_render.py](file:///C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py)
-- [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md)
-- [Ferrari-F40-Micro-Details-and-Realistic-Texturing.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Micro-Details-and-Realistic-Texturing.md)
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it. Related files:
+
+- Live Skill File: `C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md`
+- Live Headless QA Test Script: `C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py`
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]]
+- [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]]
 
 ---
 
 ## How This Applies to Mason's Projects
-- Eliminates costly trial-and-error render loops across all 8 cars in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md) and future `.glb` companion vehicles (`rarri.glb` and friends) by catching chassis proportion drift, wheel wobble, spinning calipers, and swimming wheel textures in `~1 second` of headless plain-text tests.
+- Eliminates costly trial-and-error render loops across all 8 cars in [[Car-Aero-Project-List]] and future `.glb` companion vehicles (`rarri.glb` and friends) by catching chassis proportion drift, wheel wobble, spinning calipers, and swimming wheel textures in `~1 second` of headless plain-text tests.

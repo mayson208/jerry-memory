@@ -1,8 +1,9 @@
 # Photography and art direction — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for product photography, portraits, graphic design, image editing.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Image prompting · OpenAI API](https://developers.openai.com/api/docs/guides/image-prompting)
 - [Example of Creative Cloud workflow.](https://www.adobe.com/content/dam/cc/tnt/emea/intl1202/Firefly_Prompt_Guide_2026_EN.pdf#page=29)

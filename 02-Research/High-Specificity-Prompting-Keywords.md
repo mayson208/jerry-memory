@@ -1,8 +1,9 @@
 # High-Specificity Prompting Keywords & Engineering Signifiers
 
-**Category:** Web & Dev
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-21
 **Why:** Expanding `07-Reference/Prompting-Cheat-Sheet.md` with precise CS/engineering vocabulary that produces sharper code, deeper reviews, and lower output-token waste.
+**Related:** [[Prompting-Cheat-Sheet]] · [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]]
 
 ---
 
@@ -44,7 +45,7 @@ Precise software-engineering keywords outperform multi-sentence conversational i
 - **Don't stack conflicting signifiers:** Asking for *"exhaustive pre-mortem + degenerate cases + max 5 lines"* forces a tradeoff where either depth or brevity breaks. Pair **1 scope constraint** + **1 quality keyword** + **1 output-shape constraint** (e.g., *"Read-only pass: falsify this hypothesis, cite exact `file:line`, max 8 bullets"*).
 - **Vacuous test trap:** As noted in `TOKEN_EFFICIENCY.md` §6, asking for *"unit tests"* alone can yield tests that pass even when the feature is broken. Pairing **"write a failing regression test first"** or **"assert the invariant, not the mock"** prevents false-green suites.
 
-## Relevant Links
+## Sources
 - Primary references: Reynolds & McDonell (2021), *"Prompt Programming for Large Language Models"* (CHI Extended Abstracts, `arXiv:2102.07350`); Michael Feathers (2004), *Working Effectively with Legacy Code*; Gary Klein (2007), *"Performing a Project Premortem"* (Harvard Business Review); Anthropic Docs, *"Be clear and direct"*.
 - Related vault references: [[07-Reference/Prompting-Cheat-Sheet|Prompting-Cheat-Sheet]], [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]].
 

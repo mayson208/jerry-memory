@@ -1,8 +1,9 @@
 # Sound design and music — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for music composition, foley, ambience, voice direction.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Are there any best practices for prompting Eleven Music? · ElevenLabs Documentation](https://elevenlabs.io/docs/help-center/product/core-capabilities/music/are-there-any-best-practices-for-prompting-eleven-music)
 - [How do I prompt for sound effects? · ElevenLabs Documentation](https://elevenlabs.io/docs/help-center/product/core-capabilities/sound-effects/how-do-i-prompt-for-sound-effects)

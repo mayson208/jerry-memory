@@ -1,5 +1,7 @@
-# Agent skills worth adding (2026-12-23)
+# Agent skills worth adding
 
+**Topic:** Agent skills & Claude Code
+**Researched:** 2026-12-23
 **Related:** [[Game-and-3D-Agent-Skills]] · [[xQc-Vibe-Coding-Skills]] · [[Claude-Code-Local-Research-Lookup]]
 
 Which public agent skills would help with 3D, prompting and coding. The shortlist was installed the same day; see Installed.
@@ -71,3 +73,6 @@ These paper figures came from search summaries, not a full read.
 - Copy only the chosen skills, not whole packs, and pin the reviewed commit: EL4CTEO `04fbfe6`, cloudai-x `2c55717`, mattpocock `688f28b`.
 - The Blender runner must go through JERRYBOT's one-Blender lock.
 - Test on one real task with and without the skill. Remove it if there is no clear difference.
+
+## Sources
+Linked in the text above.

@@ -1,8 +1,8 @@
 # STATE (operational, ~100 lines max — history goes in ADRs)
 
 ## Current task
-ID: Phase 2 (golden v2, rerank, demotion) on branch `feat/golden-set-v2` · Status: done, PR to
-master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
+None open. Phases 1 and 2 and the brain suggestions are merged (PR #1, #2, #3).
+Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre-commit hook, tests, CI) since 2026-12-26.
 
 ## Where things are
 - Behaviour: docstrings in `src/jerry_memory/` (they are the contract) · reasons: `docs/decisions/`
@@ -51,8 +51,7 @@ master next. Phase 1 (PR #1) merged 2026-12-21, CI green on Linux.
 - none
 
 ## Next task (exact)
-1. Open and merge the Phase 2 PR (`feat/golden-set-v2` -> master) once CI is green.
-2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
+1. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
    hits; paraphrase misses ("wake word engine", "really finished"). Offline LLM-judge eval only if
    Mason OKs API cost (they deferred it 2026-12-21).
-3. Project priority after Phase 2: soc-log-classifier (global CLAUDE.md "next up").
+2. Which project comes first: `01-Projects/_INDEX.md`.

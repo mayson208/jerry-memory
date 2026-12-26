@@ -1,8 +1,9 @@
 # Hybrid Search: Why BM25 Often Beats Equal-Weight RRF on Technical Vaults
 
-**Category:** AI & APIs
+**Topic:** Retrieval, memory & tokens
 **Researched:** 2026-12-21
 **Why:** Baseline evals in `docs/ENGINE.md` showed SQLite FTS5 keyword search (`MRR@10 0.82`) outperforming un-reranked RRF hybrid search (`0.75` with `fastembed`, `0.60` with `hashing`).
+**Related:** [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]] · [[Token-Budgeted-Context-Packing]]
 
 ---
 
@@ -29,7 +30,7 @@ Reciprocal Rank Fusion (RRF) merges keyword (BM25) and semantic (vector) ranking
 - **SQLite FTS5 `OR` vs. `AND` query expansion:** FTS5 defaults to implicit `AND` for space-separated words (SQLite FTS5 docs). Converting natural-language questions to `OR`-joined tokens prevents zero-hit failures on conversational words (*"how"*, *"commit"*), because BM25 naturally assigns near-zero IDF to high-frequency terms — but `OR` also admits low-score tail hits into the top-50 candidate list fed to RRF.
 - **Statistical noise on small eval splits:** With 26 answerable questions per split, 1 question shifts `Recall@k` by ~3.8 percentage points, so small RRF weight tweaks (`0.8` vs. `1.0` on `fastembed`) cannot be distinguished from noise without a larger eval set.
 
-## Relevant Links
+## Sources
 - Primary literature: Cormack, Clarke & Büttcher (2009), *"Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods"* (SIGIR); Robertson & Zaragoza (2009), *"The Probabilistic Relevance Framework: BM25 and Beyond"*; Thakur et al. (2021), *"BEIR"* (NeurIPS Datasets & Benchmarks).
 - Related vault research: [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]].
 

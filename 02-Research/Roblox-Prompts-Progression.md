@@ -1,8 +1,9 @@
 # Roblox game design prompts — Tycoon simulator and economy
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Keep simulated balances separate from observed analytics. Mark all invented rates as assumptions.
 
-## Relevant Links
+## Sources
 
 - [Core loops — Roblox](https://create.roblox.com/docs/production/game-design/core-loops)
 - [Balance virtual economies — Roblox](https://create.roblox.com/docs/production/game-design/balance-virtual-economies)

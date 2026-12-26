@@ -22,26 +22,8 @@ def ensure_session_file():
     session_file = os.path.join(SESSIONS_DIR, f"{today}.md")
 
     if not os.path.exists(session_file):
-        content = f"""# Session — {today}
-
-## Summary
-*(auto-created by memory_saver.py)*
-
-## What Happened
--
-
-## Decisions Made
--
-
-## What Claude Learned
--
-
-## Research Done
-*(link to any new files in 02-Research/)*
-
-## Next Steps for Mason
-1.
-"""
+        # Only the title: an empty form would stay in the vault. Sections follow Session-Template.md.
+        content = f"# Session — {today}\n"
         with open(session_file, "w", encoding="utf-8") as f:
             f.write(content)
         print(f"[memory_saver] Created session file: {today}.md")
@@ -83,7 +65,7 @@ def update_home_dashboard():
     with open(home_file, "r", encoding="utf-8") as f:
         content = f.read()
 
-    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    now = get_today()  # no time: that would change the file after every reply
     import re
     updated = re.sub(
         r"\*\*Last updated:\*\* .*",

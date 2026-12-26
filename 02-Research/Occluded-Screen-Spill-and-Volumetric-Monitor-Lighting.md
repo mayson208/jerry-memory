@@ -1,6 +1,6 @@
 # Occluded Screen Spill & Volumetric Monitor Lighting (Seen From Behind)
 
-**Category:** Tools & Libraries / 3D CGI & Real-Time Shaders
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Mason needs exact cinematography/3D terminology and high-specificity prompts to make light visibly project off the front of a computer monitor (or phone/screen prop) when the camera only sees the dark back of the monitor.
 **Related:** [[Blender-Neon-and-Selective-Emission-Terms]] · [[Blender-Dramatic-Character-and-Drop-Lighting]]
@@ -42,7 +42,7 @@ When a camera sees only the dark rear housing of a monitor while light projects 
 - **Keep Rear Monitor Housing Dark:** To sell the contrast that you're behind the monitor, keep the back casing matte dark (`#0a0d18` to `#14192b`) with zero front light leaking *through* the back—either enable shadows or position the `SpotLight` 5–10 mm forward of the screen plane pointing away from the back casing.
 - **Subtle Screen Activity:** Modulating light intensity/tint by `±5–8%` with slow dual-sine waves (simulating scrolling code or UI changes) immediately tells the viewer the hidden screen is alive.
 
-## Relevant Links
+## Sources
 - Three.js `RectAreaLight` documentation (LTC limitation to `MeshStandardMaterial` / `MeshPhysicalMaterial`): https://threejs.org/docs/#api/en/lights/RectAreaLight
 - Blender Manual — Area Light (`Rectangle` shape & `Spread` beam-angle control): https://docs.blender.org/manual/en/latest/render/lights/light_object.html
 

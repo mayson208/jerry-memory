@@ -1,8 +1,9 @@
 # MCP Tool Design & How LLMs Formulate Search Queries
 
-**Category:** AI & APIs
+**Topic:** Retrieval, memory & tokens
 **Researched:** 2026-12-21
 **Why:** Claude reaches JERRY's vault through `search_memory` and `get_linked_notes` (`docs/MCP.md`), meaning tool schemas and descriptions directly control both retrieval quality and upfront context token cost.
+**Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[Claude-Prompt-Caching-and-Context-Layering]] · [[High-Specificity-Prompting-Keywords]]
 
 ---
 
@@ -30,7 +31,7 @@ In Model Context Protocol (MCP) integrations, tool names, parameter schemas, and
 - **Frozen tool schemas protect prompt cache:** In Anthropic's API, `tools` sits at the very top of the prompt-cache prefix (`tools` → `system` → `messages`). Dynamically altering tool descriptions or toggling tools mid-session invalidates the entire prompt cache (Anthropic Prompt Caching docs).
 - **Budget accounting clarity:** If `token_budget=1500` caps passage bodies while citations and security envelopes add ~100–250 tokens on top, documenting that boundary (as `docs/MCP.md` does) prevents callers from over-allocating tight context budgets.
 
-## Relevant Links
+## Sources
 - Primary references: Anthropic Engineering, *"Writing Effective Tools for Agents"*; Model Context Protocol specification (`modelcontextprotocol.io`); SQLite FTS5 Extension documentation (`sqlite.org/fts5.html`).
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/Claude-Prompt-Caching-and-Context-Layering|Claude-Prompt-Caching-and-Context-Layering]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 

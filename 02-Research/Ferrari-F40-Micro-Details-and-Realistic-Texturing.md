@@ -1,6 +1,6 @@
 # Ferrari F40 Micro-Details & Semi-Hyper-Realistic PBR Texturing
 
-**Category:** Tools & Libraries
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Researching authentic factory-accurate Ferrari F40 micro-geometry and multi-scale procedural PBR surface imperfections (composite weave print-through, clearcoat orange peel, cast magnesium vs. spun alloy, fluted lamp optics, heat-blued TIG exhaust, and AO cavity weathering) to eliminate "smooth CGI plastic" look in Blender `4.2`–`5.0`.
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
@@ -44,7 +44,7 @@
 
 ---
 
-## Relevant Links
+## Sources
 - Ferrari Official Classiche Archive — Ferrari F40 Composite & Technical Specs: https://www.ferrari.com/en-EN/auto/f40
 - Blender Manual — `Principled BSDF` Dual-Normal (`Base Normal` vs `Coat Normal`) & `Anisotropy`: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
 - Blender Manual — `Ambient Occlusion` Shader Node (Procedural Cavity Masking): https://docs.blender.org/manual/en/latest/render/shader_nodes/input/ao.html
@@ -52,4 +52,4 @@
 ---
 
 ## How This Applies to Mason's Projects
-- Completes a 3-part Ferrari F40 reference suite in `02-Research/` alongside [Ferrari-F40-Engine-and-Exhaust-Acoustics.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Engine-and-Exhaust-Acoustics.md) and [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md), giving Claude exact, procedural-first (`bpy` node-buildable, zero external image assets required) instructions to upgrade a smooth 3D F40 mesh into a concours-accurate, semi-hyper-realistic machine.
+- Completes a 3-part Ferrari F40 reference suite in `02-Research/` alongside [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] and [[Automotive-CGI-and-Ferrari-F40-Lighting]], giving Claude exact, procedural-first (`bpy` node-buildable, zero external image assets required) instructions to upgrade a smooth 3D F40 mesh into a concours-accurate, semi-hyper-realistic machine.

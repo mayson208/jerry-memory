@@ -1,8 +1,9 @@
 # Token-Budgeted Context Packing & Positional Attention
 
-**Category:** AI & APIs
+**Topic:** Retrieval, memory & tokens
 **Researched:** 2026-12-21
 **Why:** JERRY packs retrieved heading-chunks into a 1,500-approx-token budget (`chars/4`, max 2 chunks per note, `ADR-0005` & `ADR-0007`), directly affecting how much noise enters Claude's context window and where key facts land.
+**Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[RAG-Abstention-and-False-Hits]] · [[Claude-Prompt-Caching-and-Context-Layering]]
 
 ---
 
@@ -27,7 +28,7 @@ Hard token budgets make RAG outputs predictable and safe to inject into agent co
 - **Per-note diversity cap (`max_per_note = 2`):** Capping hits at 2 chunks per note (`ADR-0007`) prevents one long document with repeated keywords from monopolizing the entire 1,500-token budget — a lightweight substitute for Maximal Marginal Relevance (MMR, Carbonell & Goldstein, 1998) without requiring pairwise chunk-vector comparisons at query time.
 - **Heading-path breadcrumbs are high-ROI tokens:** Prepending `Note > H2 > H3` costs ~10–20 tokens per chunk but prevents "orphan chunk syndrome" (e.g., a bullet list under `### Rejected` being misread as an accepted decision because its parent heading was split away; aligns with Anthropic's *Contextual Retrieval* findings, 2024).
 
-## Relevant Links
+## Sources
 - Primary literature: Liu et al. (2023), *"Lost in the Middle: How Language Models Use Long Contexts"* (TACL); Carbonell & Goldstein (1998), *"The Use of MMR, Diversity-Based Reranking"* (SIGIR); Anthropic (2024), *"Introducing Contextual Retrieval"*.
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/Claude-Prompt-Caching-and-Context-Layering|Claude-Prompt-Caching-and-Context-Layering]].
 

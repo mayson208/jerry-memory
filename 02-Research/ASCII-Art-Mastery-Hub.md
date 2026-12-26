@@ -1,8 +1,9 @@
 # Professional ASCII & Textmode Rendering — Mastery Hub
 
-**Category:** Computer Graphics, Shaders & Procedural Textmode Art
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Synthesizing 25+ years of veteran ASCII, ANSI, demoscene, and real-time GPU shader techniques — with runnable GLSL `#version 330` and Python recipes — to elevate procedural 3D ASCII engines from "blurry downsampled text" to crisp, museum-grade moving art.
+**Related:** [[ASCII-Animation-in-Python]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 
 ---
 
@@ -69,3 +70,6 @@ Ordered by **visual leap per line of code** (all fit within a `< 5 ms` frame bud
 | **P4** | **3D Reprojected Hysteresis (`prev_vp * world_pos`)** | "Shower-door" swimming & character boiling during rotation | Cell Selection Pass (`SIGN_FS` / `CELL_FS`) |
 | **P5** | **MSDF Glyph Strip + Tight Core-White / Black-Floor Dual Bloom** | Blurry small/rotated letters & grey background haze | Atlas Builder & Glyph/Bloom Passes (`GLYPH_FS` / `LOOSE_FS`) |
 | **P6** | **Optical-Flow Advection + ETF + Impact-Frame Synthesizer** | Turning 60s anime fight video into a visual masterpiece | Video Ingestion & Action VFX Pipeline |
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

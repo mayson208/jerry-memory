@@ -1,5 +1,7 @@
 # Drawing people in code: hands and faces
 
+**Topic:** ASCII & drawing in code
+**Researched:** 2026-12-24
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Animation-in-Python]]
 
 2026-12-24, for Asciimuse. Search summaries read, not the full tutorials. What was built from it was checked by eye at full size.
@@ -16,3 +18,6 @@
 - Face from the side: the eye is a wedge with a round front, not an almond. The iris is a narrow ellipse, brightest at the bottom.
 - Two tones, a warm dark line, a bright rim and a cool light from below do more than extra detail.
 - A sunlit fringe on blue hair turns grey when mixed with cream. Mix it with rose.
+
+## Sources
+Linked under "From the sources".

@@ -1,8 +1,9 @@
 # Game design prompts — Progression and strategy systems
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Simulations expose assumptions. They cannot substitute for player behavior.
 
-## Relevant Links
+## Sources
 
 - [Framework basics - Machinations Docs](https://machinations.io/docs/framework-basics)
 - [MDA: A Formal Approach to Game Design and Game Research](https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf#page=1)

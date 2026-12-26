@@ -1,6 +1,6 @@
 # Automotive CGI Studio & Drop-Lighting Workflows (Ferrari F40)
 
-**Category:** Tools & Libraries
+**Topic:** Vehicles: general
 **Researched:** 2026-12-22
 **Why:** Researching high-end automotive CGI lighting—specifically sculpting clearcoat reflections, body creases, wheels, and engine-bay details *on a Ferrari F40 model itself*, paired with commercial overhead "drop-light" scrim banks, under-chassis/exhaust glow, and wet-asphalt floor reflections in Blender `4.2`–`5.0`.
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
@@ -73,7 +73,7 @@ In commercial automotive photography & CGI, **"drop lighting"** operates above a
 
 ---
 
-## Relevant Links
+## Sources
 - Blender Manual — Light & Shadow Linking (`4.3`–`5.0`): https://docs.blender.org/manual/en/latest/render/lights/light_linking.html
 - Blender Manual — `Principled BSDF` Clearcoat (`Coat Weight` / `Coat Normal` separation): https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
 - Blender Manual — Area Light `Spread` (Honeycomb Grid Beam Control): https://docs.blender.org/manual/en/latest/render/lights/light_object.html
@@ -82,4 +82,4 @@ In commercial automotive photography & CGI, **"drop lighting"** operates above a
 ---
 
 ## How This Applies to Mason's Projects
-- Pairs directly with [Ferrari-F40-Engine-and-Exhaust-Acoustics.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Ferrari-F40-Engine-and-Exhaust-Acoustics.md) for Mason's future Ferrari F40 project—giving both the **visual showroom/night-stage rig** and **syncable audio-reactive lighting hooks** (e.g., driving the **center wastegate pipe's `1600K–2400K` internal ember/afterburner light** and rear-diffuser ground bounce directly from the `≥ 1.1 bar` boost gate or throttle-lift overrun crackle bus!).
+- Pairs directly with [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] for Mason's future Ferrari F40 project—giving both the **visual showroom/night-stage rig** and **syncable audio-reactive lighting hooks** (e.g., driving the **center wastegate pipe's `1600K–2400K` internal ember/afterburner light** and rear-diffuser ground bounce directly from the `≥ 1.1 bar` boost gate or throttle-lift overrun crackle bus!).

@@ -1,8 +1,9 @@
 # Game design prompts — Level design and navigation
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Test from the playable camera with representative movement speed.
 
-## Relevant Links
+## Sources
 
 - [Blockout · The Level Design Book](https://book.leveldesignbook.com/process/blockout)
 - [Circulation · The Level Design Book](https://book.leveldesignbook.com/process/layout/flow/circulation)

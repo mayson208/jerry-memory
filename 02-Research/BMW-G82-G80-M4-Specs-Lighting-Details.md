@@ -1,6 +1,6 @@
 # BMW M4 Competition (G82 / G80 S58 Platform) — Acoustics, Lighting & Micro-Details
 
-**Category:** Other
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup *(covering the G82 M4 Coupe & shared G80 M3 `S58` architecture colloquially called "G80 M4")*.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] · [[Companion-Traffic-Car-Engine-Sounds]]
@@ -51,11 +51,11 @@ The **BMW G82 M4 Competition** (coupe sibling to the **G80 M3**) runs BMW M's **
 
 ---
 
-## Relevant Links
+## Sources
 - BMW M GmbH — G80 M3 / G82 M4 Competition & CSL Technical Dossier (`S58B30T0`)
-- [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md)
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ---
 
 ## How This Applies to Mason's Projects
-- Complete `S58` acoustic, drop-lighting, and modern M-car micro-detailing reference for **Car #4** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).
+- Complete `S58` acoustic, drop-lighting, and modern M-car micro-detailing reference for **Car #4** in [[Car-Aero-Project-List]].

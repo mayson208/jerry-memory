@@ -1,6 +1,6 @@
 # Game and 3D skills for AI agents
 
-**Category:** AI agents
+**Topic:** Agent skills & Claude Code
 **Researched:** 2026-12-26
 **Why:** Which ready-made skills and habits help when building games and 3D models with Claude Code or Codex.
 **Related:** [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[xQc-Vibe-Coding-Skills]] · [[Agent-Skills-Shortlist]] · [[Game-Design-Prompting]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]

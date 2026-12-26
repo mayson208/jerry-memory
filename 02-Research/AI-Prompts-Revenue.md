@@ -1,8 +1,9 @@
 # Sales and customer success — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for account planning, pipeline review, customer support, customer retention.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Prompt guide for Gemini Agent · Google Cloud](https://cloud.google.com/gemini/resources/prompt-guide)
 - [Prompting - Resource · OpenAI Academy](https://academy.openai.com/en/public/clubs/work-users-ynjqu/resources/prompting)

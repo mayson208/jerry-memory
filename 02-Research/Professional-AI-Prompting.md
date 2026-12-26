@@ -1,8 +1,9 @@
 # Professional AI prompting by niche
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Retrieve practical wording from experienced AI users without pasting a whole prompt library.
+**Related:** [[Game-Design-Prompting]] · [[Roblox-Design-Prompting]] · [[AI-Prompts-Software]] · [[AI-Prompts-Agents]]
 
 ---
 
@@ -55,7 +56,7 @@ These are separate from the original 64 tasks above.
 
 Selection favors public workflows, identifiable contributors and inspectable examples. This is a curated sample. It cannot establish popularity, professional rank or the most effective words. Vendor demos illustrate possible use. Direct wording is marked and linked. Other prompts are original adaptations. Use authorized inputs, remove sensitive details, and verify consequential decisions with a qualified person.
 
-## Relevant Links
+## Sources
 
 Each topic links to its sources. Related local research includes [[High-Specificity-Prompting-Keywords]] lines 19–31 on engineering constraints and [[Token-Budgeted-Context-Packing]] on limiting retrieval.
 

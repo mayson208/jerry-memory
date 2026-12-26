@@ -1,8 +1,9 @@
 # Blender 3D Animation Fundamentals, State Loops & `bpy` Prompting
 
-**Category:** Tools & Libraries
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Building a clean surface-level foundation on how 3D character/model animation works in Blender, which animation method fits each body part, Blender 4.4–5.0 breaking Python API traps, and how to prompt Claude for natural looping animations.
+**Related:** [[Blender-Model-Design-Fundamentals]] · [[Blender-Effects-and-Prompting-Workflows]] · [[Blender-Model-QA-and-Polish-Prompting]]
 
 ---
 
@@ -47,7 +48,7 @@ When animating a character that uses an **inverted-hull `Solidify` neon outline*
 - **Looping `#frame` Shader Drivers Must Match Timeline Length:** A random `#sin(frame * 0.1)` driver will pop at Frame 120 because `120 * 0.1 = 12 rad` is not a multiple of `2π`. Always write cycle-locked drivers: `#base + amp * sin((frame - 1) / 120 * 2 * pi)`.
 - **Origin Placement Before Rotating Parts:** If an ear or head's origin is still at `(0, 0, 0)` world center instead of the joint base, rotating it swings the entire part across space like a pendulum instead of tilting in place.
 
-## Relevant Links
+## Sources
 - Primary references:
   - Blender 4.4 & 5.0 Release Notes / Python API — *Animation & Rigging: Slotted Actions (`ActionSlot`, `ChannelBag`, `fcurve_ensure_for_datablock`, `bpy_extras.anim_utils`)*.
   - Blender Reference Manual — *Animation & Rigging → Armatures, Shape Keys, Drivers, Non-Linear Animation (NLA)*; *glTF 2.0 I/O Add-on Documentation*.

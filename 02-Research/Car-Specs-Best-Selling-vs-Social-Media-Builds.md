@@ -1,6 +1,6 @@
 # Best-Selling Factory Specs vs. Viral Social Media Builds (9-Car Garage)
 
-**Category:** Other
+**Topic:** Vehicles: general
 **Researched:** 2026-12-22
 **Why:** Comparing the highest-volume factory OEM specs against the most recognizable social media / enthusiast builds (colors, body kits, wings, wheels, and stance) across the Ferrari F40 and all 8 cars in `Car-Aero-Project-List.md` so Mason can pick the sharpest color & aero direction for their F40-style turnaround sheets and 3D models.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Retro-JDM-Style-Car-Modeling-Design]]
@@ -38,9 +38,11 @@ Factory best-sellers across modern sports cars lean heavily toward **monochrome 
 
 ---
 
-## Relevant Links
-- [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md)
-- [SKILL.md](file:///C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md)
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it. Related files:
+
+- [[Car-Aero-Project-List]]
+- `C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md`
 
 ---
 

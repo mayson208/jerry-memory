@@ -1,8 +1,9 @@
 # Software engineering — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for requirements, architecture, regression testing, code review.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [My LLM codegen workflow atm · Harper Reed's Blog](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/)
 - [My LLM coding workflow going into 2026 · AddyOsmani.com](https://addyosmani.com/blog/ai-coding-workflow/)

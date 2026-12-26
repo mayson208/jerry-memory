@@ -1,8 +1,9 @@
 # Publishing writing and translation — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for media pitching, copy editing, localization, sports commentary.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [A life coach pitches three editors in one hour with ChatGPT - Blog · OpenAI Academy](https://academy.openai.com/public/blogs/a-life-coach-pitches-three-editors-in-one-hour-with-chatgpt-2026-12-09)
 - [How to Make AI Write Like Your Favorite Author](https://every.to/chain-of-thought/how-to-make-ai-write-like-your-favorite-author)

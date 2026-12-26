@@ -1,8 +1,9 @@
 # RAG Abstention: Fixing False Hits on Unanswerable Queries
 
-**Category:** AI & APIs
+**Topic:** Retrieval, memory & tokens
 **Researched:** 2026-12-21
 **Why:** `docs/ENGINE.md`, `ADR-0012`, and `ADR-0013` show a `1.0` false-hit rate (`0.50` dev / `0.83` test with the BM25 floor of 8) on unanswerable questions — especially *"topic present in vault, specific fact missing"*.
+**Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[Token-Budgeted-Context-Packing]] · [[High-Specificity-Prompting-Keywords]]
 
 ---
 
@@ -27,7 +28,7 @@ Standard RAG retrievers always return top-$k$ nearest neighbours, burning ~1,480
 - **BM25 floors are corpus-dependent:** Because Okapi BM25 IDF scales with total document count $\log\frac{N - n + 0.5}{n + 0.5}$, a hard-coded threshold (like `8.0` in `ADR-0012`) works on a mid-sized vault, breaks on tiny unit-test fixtures, and drifts as the vault grows from 50 notes to 5,000 notes.
 - **Token-burn tradeoff *(Opinion / Unverified on this vault)*:** Returning 1,480 tokens of topically adjacent notes on a missing-fact query isn't always pure waste in an interactive assistant — telling Mason *"Your Discord note covers X and Y, but doesn't list a DB"* is often more helpful than returning `0 hits`. Strict empty-return abstention matters most in automated pipelines where every unanswerable call wastes API budget.
 
-## Relevant Links
+## Sources
 - Primary literature: Bajaj et al. (2016), *"MS MARCO: A Human Generated MAchine Reading COmprehension Dataset"*; Williams, Nangia & Bowman (2018), *"A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference"* (MNLI, NAACL).
 - Related vault research: [[02-Research/Hybrid-Search-BM25-vs-RRF|Hybrid-Search-BM25-vs-RRF]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 

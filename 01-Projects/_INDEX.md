@@ -1,6 +1,7 @@
 # Projects
 
-> One line per project. The live status is in each repo's `docs/STATE.md`, so check there before starting work.
+> One line per project, and the only place a status is written down. The details are in each repo's `docs/STATE.md`,
+> so check there before starting work.
 > Checked 2026-12-26.
 
 ## Active
@@ -8,8 +9,8 @@
 | Project | What it is | Status |
 |---|---|---|
 | [[01-Projects/JERRY\|JERRY]] | A 3D cat who lives in a room on the desktop | Released as [mayson208/jerry](https://github.com/mayson208/jerry). Work goes on in the private JERRYBOT repo: make his functions work well |
-| Asciimuse | Glowing 3D letter animation from short Python scripts | Private, version 1 ready. Log: [[2026-12-24-asciimuse]] |
-| Movement shooter (working name) | Competitive 1v1 shooter with fast movement and a grungy anime look | Private, started 2026-12-26, nothing built yet. Unity with Photon Fusion. Why: [[Game-Engine-for-a-1v1-Movement-Shooter]] |
+| [Asciimuse](https://github.com/mayson208/asciimuse) | Glowing 3D letter animation from short Python scripts | Public since 2026-12-26, version 1 ready. Log: [[2026-12-24-asciimuse]] |
+| Movement shooter (working name) | Competitive 1v1 shooter with fast movement and a grungy anime look | Private, started 2026-12-26. The gray room and a practice dummy are playable. Next: two players online. Unity with Photon Fusion. Why: [[Game-Engine-for-a-1v1-Movement-Shooter]] |
 | [soc-log-classifier](https://github.com/mayson208/soc-log-classifier) | Machine learning on SSH security logs | Works and is tested. Next: independently labeled attack scenarios |
 | [jerry-memory](https://github.com/mayson208/jerry-memory) | This vault and its search engine | In use. See `docs/STATE.md` |
 

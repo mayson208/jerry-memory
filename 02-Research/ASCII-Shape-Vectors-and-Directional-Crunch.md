@@ -1,9 +1,9 @@
 # ASCII Shape Vectors, Directional Contrast Crunch, and O(1) GPU Lookup Tables
 
-**Category:** Computer Graphics, Algorithms & Shaders
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Documenting the mathematical pipeline behind ultra-sharp structural character matching — from Jan Hubička's `AAlib` and Xu & Wong's SIGGRAPH 2010 *Structure-based ASCII Art* to Alex Harri's 6D staggered shape vectors, external directional contrast crunch, and single-fetch GPU LUTs.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
 
 ---
 
@@ -115,3 +115,6 @@ In a colored GPU ASCII engine:
 - Explicit Contour Override Pass: [[02-Research/ASCII-Edge-Extraction-DoG-Sobel-and-ETF|ASCII-Edge-Extraction-DoG-Sobel-and-ETF]]
 - Value Grouping & Material Palettes for Flat Regions: [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 - Rendering the Chosen Glyph Sharply at Any Size: [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

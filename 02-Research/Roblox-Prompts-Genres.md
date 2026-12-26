@@ -1,8 +1,9 @@
 # Roblox game design prompts — Obby racing and multiplayer genres
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 These are original briefs for genre mechanics. Adjust geometry to the actual rig, camera and controls.
 
-## Relevant Links
+## Sources
 
 - [Templates — Roblox](https://create.roblox.com/docs/resources/templates)
 - [Intro to building — Roblox](https://create.roblox.com/docs/tutorials/curriculums/building)

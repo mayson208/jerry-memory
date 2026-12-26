@@ -1,8 +1,9 @@
 # Marketing and SEO — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for search intent, organic reporting, ad copy, campaign analysis.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [How to Use Ahrefs and ChatGPT to Improve Your SEO](https://ahrefs.com/blog/chatgpt-and-ahrefs/)
 - [Prompt guide for Gemini Agent · Google Cloud](https://cloud.google.com/gemini/resources/prompt-guide)

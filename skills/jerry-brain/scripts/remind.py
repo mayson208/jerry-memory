@@ -14,8 +14,9 @@ ENOUGH = 3  # web lookups; fewer is checking a fact, not research
 REASON = (
     "This session looked things up on the web, and no note was saved in JERRY-MEMORY. If a finding "
     "would save another project from looking it up again, write a short note in "
-    "C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/ (answer first, sources, versions, date), "
-    "add its line to _INDEX.md, and commit and push those two files by path. Leave out private "
+    "C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/ by the rules in its "
+    "05-Preferences/Vault-Rules.md (or update the note that covers it), add its line to _INDEX.md, "
+    "run scripts/check_vault.py, and commit and push those files by path. Leave out private "
     "details and anything a connector returned. If nothing is worth keeping, say so in a few words "
     "and stop."
 )

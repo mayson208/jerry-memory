@@ -1,6 +1,6 @@
 # 2022 Ford Mustang Shelby GT500 (S550) — Acoustics, Lighting & Micro-Details
 
-**Category:** Other
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Full reference dossier (matching the Ferrari F40 depth across engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] · [[Companion-Traffic-Car-Engine-Sounds]]
@@ -48,11 +48,11 @@ The **2022 S550 Shelby GT500** pairs a hand-built **`5,163 cc` (`5.2L`) `90°` c
 
 ---
 
-## Relevant Links
+## Sources
 - Ford Performance — 2022 Mustang Shelby GT500 Technical Specifications (`5.2L Predator` & Track Pack)
-- [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md)
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ---
 
 ## How This Applies to Mason's Projects
-- Provides complete acoustic synthesis specs, studio drop-lighting alignment, and factory Track Pack micro-detailing for **Car #1** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).
+- Provides complete acoustic synthesis specs, studio drop-lighting alignment, and factory Track Pack micro-detailing for **Car #1** in [[Car-Aero-Project-List]].

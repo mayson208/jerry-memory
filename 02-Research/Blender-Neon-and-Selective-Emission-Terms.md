@@ -1,8 +1,9 @@
 # Blender Neon Effects & Selective Model Emission Terminology
 
-**Category:** Tools & Libraries
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Identifying exact 3D model-design, shader, outline, color-keying, and color-management terms to prompt for localized neon effects on specific parts, outlines, or target colors of a 3D model without getting flat pastel paint.
+**Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]]
 
 ---
 
@@ -54,7 +55,7 @@ When a model already uses a single texture atlas, vertex colors, or baked paint 
 - **HSV Hue-Mask Saturation Guard:** In Blender, pure black, gray, and white have arbitrary `Hue = 0.0` (red). Always multiply an HSV `Hue` mask by a `Saturation > 0.2` and `Value > 0.1` check so neutral grays/whites don't light up when targeting red/orange hues.
 - **Transparent PNG export caveat (*Film → Transparent*):** Additive `Fog Glow` bloom sitting over empty `Alpha = 0` background pixels can clip or disappear when saved to standard straight-alpha PNGs unless blended via `Alpha Over` or exported to an additive-friendly format (`OpenEXR` or premultiplied dark backdrop).
 
-## Relevant Links
+## Sources
 - Primary references:
   - Blender 4.x / 5.0 Reference Manual — *Render → Color Management → AgX & Looks*, *Compositing → Filter → Glare Node (`Fog Glow`)*, *Shader Nodes → Shader → Principled BSDF (`Emission Color`, `Emission Strength`)*.
   - PBR Texturing Standards (Substance / glTF 2.0 `KHR_materials_emissive_strength`) — *Emissive Map / Emission Mask* & high-dynamic-range emissive multiplier conventions.

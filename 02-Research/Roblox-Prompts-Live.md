@@ -1,8 +1,9 @@
 # Roblox game design prompts — Persistence monetization and LiveOps
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Use synthetic balances and test environments. A purchase prompt closing is insufficient evidence of fulfillment.
 
-## Relevant Links
+## Sources
 
 - [Data stores — Roblox](https://create.roblox.com/docs/cloud-services/data-stores)
 - [Passes — Roblox](https://create.roblox.com/docs/production/monetization/passes)

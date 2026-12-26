@@ -1,5 +1,7 @@
-# How many Blenders can run at once on Mason's PC (measured 2026-12-23)
+# How many Blenders can run at once on Mason's PC
 
+**Topic:** Blender: models, animation & light
+**Researched:** 2026-12-23
 **Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
 
 **Answer: two is safe, one is the rule.** Going to two at once needs Mason's OK (global rule 6).
@@ -14,3 +16,6 @@ Measured with JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RA
 - Three or more was not measured. Heavier scenes need more than this one.
 - One at a time is enforced by a startup script (JERRYBOT `tools/blender/one_at_a_time.py`): a second Blender waits its turn.
 - It is loaded through `BLENDER_SYSTEM_SCRIPTS`. The user startup folder does not work, because `--factory-startup` skips it.
+
+## Sources
+Measured on Mason's PC, 2026-12-23.

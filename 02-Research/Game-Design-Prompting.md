@@ -1,8 +1,9 @@
 # Game design — professional AI prompting
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Prompts-Core]] · [[Game-Prompts-Movement]] · [[Game-Prompts-Levels]] · [[Game-Prompts-Combat]]
 
 ---
 
@@ -38,7 +39,7 @@ Combine [[Game-Prompts-Levels#Blockout]], [[Game-Prompts-Movement#Camera feel]] 
 
 No example has been validated in a playable project here. Treat suggested parameters as experiments. Never report simulated outcomes as observed player behavior.
 
-## Relevant Links
+## Sources
 
 - [[Roblox-Design-Prompting]]
 - [[Professional-AI-Prompting]]

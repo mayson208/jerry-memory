@@ -1,7 +1,7 @@
 # Movement moves library
 
-**Category:** Game movement
-**Started:** 2026-12-26 · **Last tested:** 2026-12-26
+**Topic:** Game movement
+**Researched:** 2026-12-26 · **Last tested:** 2026-12-26
 **Why:** Reusable moves, rules and starting numbers for any movement-heavy game, so nothing is worked out twice.
 **Related:** [[Movement-Code-and-Testing]] · [[Game-Prompts-Movement]] · [[Game-Prompts-Combat]] · [[Game-Engine-for-a-1v1-Movement-Shooter]]
 
@@ -69,3 +69,6 @@ Grapple hook, air stall, bouncing off a dash down, slide hops, wall-to-wall spee
 
 ## Adding to this note
 Add a move when it has been played: the rule, the numbers with units, and Mason's verdict in their words. Move an idea to the table once it is built. Keep failed ideas too, with the reason.
+
+## Sources
+Played and judged by Mason in the movement shooter, 2026-12-26. Other links are in the text above.

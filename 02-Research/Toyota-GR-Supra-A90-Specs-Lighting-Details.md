@@ -1,6 +1,6 @@
 # Toyota GR Supra (A90 / J29) — Acoustics, Lighting & Micro-Details
 
-**Category:** Other
+**Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] · [[Companion-Traffic-Car-Engine-Sounds]]
@@ -49,11 +49,11 @@ The 5th-generation **Toyota GR Supra (`A90` / `J29`, 2020+)** is powered by the 
 
 ---
 
-## Relevant Links
+## Sources
 - Toyota GAZOO Racing — GR Supra (`A90` / `B58B30O1`) Technical Specifications
-- [Automotive-CGI-and-Ferrari-F40-Lighting.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/Automotive-CGI-and-Ferrari-F40-Lighting.md)
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ---
 
 ## How This Applies to Mason's Projects
-- Complete `B58` twin-scroll acoustic, compound-curve drop-lighting, and factory micro-detailing reference for **Car #6** in [Car-Aero-Project-List.md](file:///C:/Users/Rachel/Desktop/JERRY-MEMORY/01-Projects/Car-Aero-Project-List.md).
+- Complete `B58` twin-scroll acoustic, compound-curve drop-lighting, and factory micro-detailing reference for **Car #6** in [[Car-Aero-Project-List]].

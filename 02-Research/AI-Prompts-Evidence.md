@@ -1,8 +1,9 @@
 # Research journalism and legal review — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for data journalism, literature review, legal document analysis, healthcare documentation.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Can AI help overcome biases and shortcomings in data journalism?](https://www.journalism.co.uk/can-ai-help-overcome-biases-and-shortcomings-within-data-journalism/)
 - [Systematic Reviews in Elicit · Elicit Help Center](https://support.elicit.com/en/articles/14759154-systematic-reviews-in-elicit)

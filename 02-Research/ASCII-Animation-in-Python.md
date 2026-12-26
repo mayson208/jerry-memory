@@ -1,4 +1,8 @@
-# Glowing 3D ASCII animation in Python (2026-12-23)
+# Glowing 3D ASCII animation in Python
+
+**Topic:** ASCII & drawing in code
+**Researched:** 2026-12-23
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 
 How the TikTok ASCII art Mason saved is made, and how to learn it. Runnable lessons: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (private repo `mayson208/ascii-lab`).
 
@@ -50,3 +54,6 @@ The source code itself is not available here; only what is readable on screen wa
 - [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — Roy/SAC & *Stone Story* "black moats", 3-stop value grouping, and semantic material ramps
 - [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — SDF/MSDF razor-sharp glyphs at any angle/size and white-core neon bloom without gray haze
 - [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — `prev_vp` 3D motion reprojection, Ghibli streamline letters, and anime fight clip impact frames
+
+## Sources
+Linked under "What the references show" and "Best reading".

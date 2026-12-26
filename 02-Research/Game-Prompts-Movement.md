@@ -1,8 +1,9 @@
 # Game design prompts — Platforming and game feel
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Tune one parameter per run and record the units. A wider input window can accidentally enable shortcuts.
 
-## Relevant Links
+## Sources
 
 - [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html)
 - [Platformer Toolkit by Game Maker's Toolkit](https://gmtk.itch.io/platformer-toolkit)

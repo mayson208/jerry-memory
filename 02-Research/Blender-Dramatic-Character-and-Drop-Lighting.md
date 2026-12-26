@@ -1,6 +1,6 @@
 # Blender Dramatic Character Lighting & Drop-Lighting Workflows
 
-**Category:** Tools & Libraries
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Researching high-impact 3D lighting techniques—both directly on a dark stylized character model (like the JERRY black-cat companion) and via overhead/under-base "drop lighting"—along with Blender `4.2`–`5.0` Light Linking, EEVEE raytracing, volumetrics, and high-specificity prompting terms.
 **Related:** [[Blender-Neon-and-Selective-Emission-Terms]] · [[Occluded-Screen-Spill-and-Volumetric-Monitor-Lighting]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]]
@@ -69,7 +69,7 @@ Lighting only looks "insane" when bright specular glints and underglow roll off 
 
 ---
 
-## Relevant Links
+## Sources
 - Blender Manual — Light & Shadow Linking (`4.3`–`5.0` Cycles & EEVEE): https://docs.blender.org/manual/en/latest/render/lights/light_linking.html
 - Blender Manual — EEVEE Raytracing & Volumetrics: https://docs.blender.org/manual/en/latest/render/eevee/render_settings/raytracing.html
 - Blender Manual — `Principled BSDF` (`Coat` & Microfiber `Sheen`): https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html

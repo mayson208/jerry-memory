@@ -1,8 +1,9 @@
 # Manufacturing retail and construction — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for procurement, merchandising, construction, gis site selection.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [Manufacturing scenario: Identify new suppliers – Microsoft Adoption](https://adoption.microsoft.com/en-us/scenario-library/manufacturing/identify-new-suppliers/)
 - [Retail scenario: Improve merchandising decisions – Microsoft Adoption](https://adoption.microsoft.com/en-us/scenario-library/retail/improve-merchandising-decisions/)

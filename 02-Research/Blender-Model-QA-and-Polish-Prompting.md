@@ -1,8 +1,9 @@
 # Blender Model QA, Defect Terminology & Polish-Pass Prompting
 
-**Category:** Tools & Libraries
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Finding exact 3D QA vocabulary, edge-smoothing / corner-rounding workflows, and structured audit prompts so Claude systematically detects and fixes neglected modeling, shading, outline, and assembly flaws during final polish instead of only checking one hero camera angle.
+**Related:** [[Blender-Model-Design-Fundamentals]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[High-Specificity-Prompting-Keywords]]
 
 ---
 
@@ -63,7 +64,7 @@ Asking an LLM simply to *"smooth the model"* often makes it call destructive ver
 - **Applying Scale Changes `Solidify` & Curve `bevel_depth` Appearance:** When fixing unapplied object scale (`Ctrl+A → Scale`), existing `Solidify` thicknesses or `Bevel` widths now evaluate in true `1:1` world units—always re-check outline thickness immediately after `transform_apply(scale=True)`.
 - **Evaluating World Bounding Boxes Requires `depsgraph`:** Checking raw `obj.bound_box` ignores `Subdivision`, `Solidify`, and `Curve` modifiers. Prompts should ask Claude to inspect the **evaluated dependency-graph mesh** (`obj.evaluated_get(depsgraph)`) for accurate ground contact and intersection checks.
 
-## Relevant Links
+## Sources
 - Primary references:
   - Blender 4.x / 5.0 Python API Docs — `bmesh.ops` (`remove_doubles`, `recalc_face_normals`), `mathutils.bvhtree.BVHTree`, `Object.closest_point_on_mesh`, `Object.evaluated_get(depsgraph)`, `bpy.ops.object.shade_auto_smooth`.
 - Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/Blender-Neon-and-Selective-Emission-Terms|Blender-Neon-and-Selective-Emission-Terms]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].

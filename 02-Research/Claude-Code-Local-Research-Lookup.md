@@ -1,5 +1,7 @@
 # Claude Code and JERRY research reuse
 
+**Topic:** Agent skills & Claude Code
+**Researched:** 2026-12-22
 **Related:** [[Agent-Skills-Shortlist]] · [[Hybrid-Search-BM25-vs-RRF]]
 
 Checked 2026-12-22 on Mason's Windows machine.
@@ -23,3 +25,6 @@ Since 2026-12-23 a suggestion needs a match with what a note is about: its name,
 `scripts/remind.py` is an optional `Stop` hook: after three or more web lookups with no note saved, it asks for one, once a session. Mason switched it on in `~/.claude/settings.json` on 2026-12-23. Before it existed, 4 of 12 sessions with that much web research had saved a note.
 
 Before that change, the short query “Blender dramatic lighting” scored 6.8 locally. A minimum score of 8 missed it, so the suggestion helper also accepts 3 or higher when two keywords match the research title. Results are candidates to review, especially for version-sensitive topics.
+
+## Sources
+Tested on Mason's PC, 2026-12-22 and 2026-12-23. Other links are in the text above.

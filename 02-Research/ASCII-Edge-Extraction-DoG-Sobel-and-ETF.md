@@ -1,9 +1,9 @@
 # ASCII Edge Extraction: DoG, Sobel Directional Voting, and Edge Tangent Flow
 
-**Category:** Computer Graphics & GLSL Shaders
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Explaining how veteran real-time ASCII shaders (Garrett Gunnell's `AcerolaFX_ASCII` and Winnemöller/Kang's XDoG + ETF) extract crisp internal and external contour characters (`/ \ | _ -`) where naive depth-thresholding fails.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]]
 
 ---
 
@@ -153,3 +153,6 @@ Feeding `structure_tensor_tangent(J)` into the 4-bin cell voter produces **unbro
 - Next Step After Edge Detection (Interior & Boundary Shape Matching): [[02-Research/ASCII-Shape-Vectors-and-Directional-Crunch|ASCII-Shape-Vectors-and-Directional-Crunch]]
 - Separating Overlapping Edges With Dark Cutouts: [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 - Applying ETF to Real Anime Video: [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

@@ -1,8 +1,9 @@
 # Roblox game design prompts — First session analytics and discovery
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 A drop in the funnel identifies where to investigate. It cannot establish why somebody quit.
 
-## Relevant Links
+## Sources
 
 - [Onboarding — Roblox](https://create.roblox.com/docs/production/game-design/onboarding)
 - [Funnel events — Roblox](https://create.roblox.com/docs/production/analytics/funnel-events)

@@ -1,8 +1,9 @@
 # Roblox game design prompts — Studio Assistant and Luau
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 The example paths below are placeholders. Have Assistant inspect Explorer before suggesting changes. Avoid duplicate scripts on repeated runs.
 
-## Relevant Links
+## Sources
 
 - [Assistant prompt guide and examples — Roblox](https://create.roblox.com/docs/assistant/prompt-engineering)
 - [Assistant for Studio — Roblox](https://create.roblox.com/docs/assistant/guide)

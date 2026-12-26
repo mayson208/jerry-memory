@@ -1,9 +1,9 @@
 # Temporal Coherence, Surface-Flow Letters, and Anime Fight Clip Conversion
 
-**Category:** Computer Graphics, Animation & Video Stylization
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Eliminating character boiling and the NPR "shower-door effect" in moving 3D ASCII art, placing surface-attached streamline letters on living creatures, and architecting the video-to-ASCII pipeline for high-speed 60s anime fight clips.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] · [[ASCII-Animation-in-Python]]
 
 ---
 
@@ -95,3 +95,6 @@ Pure video conversion is passive; **masterpiece edits layer procedural `Loose` +
 - Structure Tensor & ETF Math for Anime Linework: [[02-Research/ASCII-Edge-Extraction-DoG-Sobel-and-ETF|ASCII-Edge-Extraction-DoG-Sobel-and-ETF]]
 - SDF Glyphs for Crisp Rotated `Loose` Letters & Slash Debris: [[02-Research/ASCII-MSDF-Glyphs-and-Black-Floor-Bloom|ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
 - Foundational Python ASCII Pipeline: [[02-Research/ASCII-Animation-in-Python|ASCII-Animation-in-Python]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

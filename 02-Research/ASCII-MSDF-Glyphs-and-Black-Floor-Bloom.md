@@ -1,9 +1,9 @@
 # Crisp Typography & Neon Glow: MSDF Glyph Atlases and Black-Floor Bloom
 
-**Category:** Computer Graphics, Typography & Post-Processing Shaders
+**Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Why:** Solving blurry small/rotated ASCII glyphs and muddy gray bloom haze using Viktor Chlumský's Multi-channel Signed Distance Fields (MSDF) and dual-zone HDR bloom with black-floor preservation.
-**Hub:** [[02-Research/ASCII-Art-Mastery-Hub|ASCII-Art-Mastery-Hub]]
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 
 ---
 
@@ -120,3 +120,6 @@ At `letters=100` (`360×192` cells, each only `3×6` pixels!), a font weight tun
 - Choosing Which Glyph Index to Feed Into the SDF Atlas: [[02-Research/ASCII-Shape-Vectors-and-Directional-Crunch|ASCII-Shape-Vectors-and-Directional-Crunch]]
 - Compositional Black Space & Value Grouping: [[02-Research/ASCII-ANSI-Composition-Negative-Space-and-Palettes|ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
 - Preventing Subpixel Flicker in Motion: [[02-Research/ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX|ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]]
+
+## Sources
+No links were saved when this note was written. Check a number elsewhere before relying on it.

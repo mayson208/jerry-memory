@@ -1,8 +1,9 @@
 # Architecture and 3D rendering — professional AI prompts
 
-**Category:** AI & APIs
+**Topic:** Professional AI prompts
 **Researched:** 2026-12-25
 **Why:** Find precise language for architecture, interiors, automotive cgi, material look development.
+**Related:** [[Professional-AI-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ Original prompt adaptations by task. Replace bracketed inputs and use the check 
 
 The quoted fragment comes from the linked source. Keywords include related professional vocabulary. The examples and checks are JERRY’s adaptations, with no benchmark or endorsement implied.
 
-## Relevant Links
+## Sources
 
 - [AI Architecture: 15 Breathtaking Modern Residences (Prompts Included) - Architizer Journal](https://architizer.com/blog/inspiration/collections/ai-architecture-15-breathtaking-modern-residences-prompts-included/amp/)
 - [Principled BSDF - Blender 5.2 LTS Manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)

@@ -1,27 +1,18 @@
-# [Topic Name]
+# What it is about, in search words
 
-**Category:** *(AI & APIs / Tools & Libraries / Business & SaaS / Web & Dev / Other)*
+**Topic:** a heading of 02-Research/_INDEX.md, word for word
 **Researched:** YYYY-MM-DD
-**Why:** *(what prompted this research)*
+**Why:** what prompted it
+**Related:** [[Another-Note]] · [[One-More]]
 
----
+## Answer first
+Two or three sentences someone can act on.
 
-## Summary
-*(2-3 sentence overview)*
+## Findings
+Numbers with units and versions. Say what was measured and what is a guess.
 
-## Key Findings
+## Traps
+What goes wrong, and how to avoid it.
 
-### Finding 1
-...
-
-### Finding 2
-...
-
-## Important Details / Gotchas
-...
-
-## Relevant Links
--
-
-## How This Applies to Mason's Projects
-...
+## Sources
+- Links, with the date for anything that changes. Or "Measured on Mason's PC, YYYY-MM-DD".

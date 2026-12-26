@@ -44,7 +44,7 @@ flowchart LR
 | [`02-Research/`](02-Research/_INDEX.md) | **Research Library** | Every topic looked up, grouped by subject: games, Blender, cars, ASCII art, agent skills, prompting |
 | [`03-People/`](03-People/) | **People** | Context notes on collaborators and inspirations |
 | [`04-Ideas/`](04-Ideas/_INDEX.md) | **Ideas & Backlog** | What may come next, and what waits for a decision |
-| [`05-Preferences/`](05-Preferences/) | **Rules & Stack** | [Claude Rules](05-Preferences/Claude-Rules.md) · [Tech Stack](05-Preferences/Tech-Stack.md) |
+| [`05-Preferences/`](05-Preferences/) | **Rules & Stack** | [Claude Rules](05-Preferences/Claude-Rules.md) · [Vault Rules](05-Preferences/Vault-Rules.md) · [Tech Stack](05-Preferences/Tech-Stack.md) |
 | [`06-Sessions/`](06-Sessions/) | **Session Logs** | Curated history of engineering sessions ([Index](06-Sessions/_INDEX.md)) |
 | [`07-Reference/`](07-Reference/) | **Reference** | [Engineering Standards](07-Reference/Standards/README.md) · [Installed Tools](07-Reference/Installed-Tools.md) · [API Key Locations](07-Reference/API-Key-Locations.md) |
 | [`08-Templates/`](08-Templates/) | **Templates** | Reusable [Project Starter](08-Templates/Project-Starter/) kit, research & session templates |
@@ -95,6 +95,7 @@ Lightweight, zero-dependency Python scripts keep the vault synced with every ses
 | :--- | :--- | :--- |
 | [`memory_loader.py`](memory_loader.py) | Restores rules, tech stack, JERRY state, ideas, and session history into stdout | `python memory_loader.py` |
 | [`memory_saver.py`](memory_saver.py) | Claude Code `Stop` hook — logs sessions and refreshes `00-HOME.md` | `python memory_saver.py` |
+| [`scripts/check_vault.py`](scripts/check_vault.py) | Checks every note against the [Vault Rules](05-Preferences/Vault-Rules.md); runs before each commit and in CI | `python scripts/check_vault.py` |
 | [`scripts/generate_brain.py`](scripts/generate_brain.py) | Procedurally renders the 3D rotating neural brain hero (`assets/jerry-brain.gif`) | `python scripts/generate_brain.py` |
 
 ```text

@@ -1,8 +1,9 @@
 # Blender 3D Model Design Fundamentals
 
-**Category:** Tools & Libraries
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Building a structured surface-level foundation in Blender 3D modeling, topology, modifier pipelines, and render engines to support procedural effects and AI-assisted (`bpy` / MCP) 3D workflows.
+**Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[High-Specificity-Prompting-Keywords]]
 
 ---
 
@@ -40,7 +41,7 @@ In the Shader Editor, the **Texture Coordinate** node dictates how textures wrap
 - **Flipped Face Normals:** Inside-out faces break Boolean operations, Glass IOR refraction, and Subsurface Scattering. Enable *Viewport Overlays → Face Orientation* (blue = outside, red = flipped inside) and fix with `Alt+N → Recalculate Outside` in Edit Mode.
 - **Shade Smooth + Auto Smooth:** Raw low/mid-poly meshes look faceted (*Shade Flat*). Apply *Shade Smooth* (or *Shade Auto Smooth* modifier in Blender 4.1+, where Auto Smooth moved from Mesh Data properties into a Geometry Nodes-backed modifier asset).
 
-## Relevant Links
+## Sources
 - Primary references: Blender 4.x / 5.0 Reference Manual — *Modeling → Meshes → Structure & Normals*, *Modifiers → Introduction*, *Shader Nodes → Input → Texture Coordinate*, and *Render → EEVEE & Cycles* (`docs.blender.org/manual/en/latest/`).
 - Related vault notes: [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 

@@ -1,8 +1,9 @@
 # Game design prompts — Puzzles and interactive narrative
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Trace the least informed route. The writer already knows the answer.
 
-## Relevant Links
+## Sources
 
 - [GDC Vault - Puzzle Writing: Best Practices](https://www.gdcvault.com/play/1013851/puzzle-writing-best)
 - [ink/Documentation/WritingWithInk.md at master · inkle/ink · GitHub](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md)

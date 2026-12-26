@@ -1,8 +1,9 @@
 # Roblox game design prompts — Social systems and server rules
 
-**Category:** AI & APIs
+**Topic:** Roblox
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
+**Related:** [[Roblox-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Prototype with separate clients. Keep client effects reversible until the server confirms the outcome.
 
-## Relevant Links
+## Sources
 
 - [Recommended strategies — Roblox](https://create.roblox.com/docs/get-started/strategies)
 - [Matchmaking — Roblox](https://create.roblox.com/docs/matchmaking)

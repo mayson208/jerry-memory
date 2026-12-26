@@ -1,8 +1,9 @@
 # Game design prompts — Playtesting and iteration
 
-**Category:** AI & APIs
+**Topic:** Game design
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
+**Related:** [[Game-Design-Prompting]]
 
 ---
 
@@ -52,7 +53,7 @@ JERRY’s original prompts follow. Replace bracketed inputs with project details
 
 Keep observation, participant report and designer interpretation separate.
 
-## Relevant Links
+## Sources
 
 - [How To Run A Games User Research Playtest · Games User Research](https://gamesuserresearch.com/how-to-run-a-games-user-research-playtest/)
 - [Blockout · The Level Design Book](https://book.leveldesignbook.com/process/blockout)

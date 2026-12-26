@@ -8,7 +8,7 @@
 
 ## AI
 - **Claude API (Anthropic)** — brain/reasoning for all AI projects
-- Always use the latest capable model (currently `claude-sonnet-4-20250514`)
+- Always use the latest capable model. Look its name up each time (this note used to say `claude-sonnet-4-20250514`, now old)
 
 ## Voice
 - **ElevenLabs** — TTS for JERRY and future projects
@@ -27,6 +27,10 @@
 
 ## Payments
 **Stripe** — for SaaS projects (Stripe CLI installed)
+
+## Used in current projects
+- **JERRY's room:** TypeScript, React, three.js, with Blender models and a small Python window ([[01-Projects/JERRY|JERRY]])
+- **Movement shooter:** C# in Unity with Photon Fusion ([[Game-Engine-for-a-1v1-Movement-Shooter]])
 
 ## OS & Environment
 - **Windows 11**

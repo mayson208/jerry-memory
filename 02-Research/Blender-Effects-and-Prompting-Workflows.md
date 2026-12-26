@@ -1,8 +1,9 @@
 # Blender Effects Architecture & AI Prompting Workflows
 
-**Category:** AI & APIs
+**Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Mapping how visual effects are built across Blender's four procedural subsystems and how to prompt LLMs (`bpy` scripts or Blender MCP) using exact node/socket vocabulary without version-drift hallucinations.
+**Related:** [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]] · [[MCP-Tool-Design-and-Query-Formulation]]
 
 ---
 
@@ -59,7 +60,7 @@ LLMs trained heavily on pre-2024 Blender 3.x code routinely fail on four modern 
 3. **Node Group Sockets (`Blender 4.0+`):** `node_group.inputs.new(...)` was removed. Scripts must use `node_group.interface.new_socket(name=..., in_out='INPUT', socket_type=...)`.
 4. **Compositor Node Tree Decoupled from Scene (`Blender 5.0+`):** In Blender `≤ 4.5`, scripts enabled compositing via `scene.use_nodes = True` and `scene.node_tree`. In **Blender 5.0+**, `scene.node_tree` was removed in favor of creating a `CompositorNodeTree` data-block in `bpy.data.node_groups.new(..., type="CompositorNodeTree")` and assigning it to `scene.compositing_node_group` (Blender 5.0 Python API Release Notes). Always check which major version you have installed (`4.x` vs. `5.x`) and state it in line 1 of your prompt.
 
-## Relevant Links
+## Sources
 - Primary references:
   - Blender Python API Docs (`docs.blender.org/api/current/`) — `bpy.types.NodeTreeInterface`, `bpy.types.ShaderNodeBsdfPrincipled`, `bpy.types.CompositorNodeGlare`.
   - Blender Release Notes (`developer.blender.org/docs/release_notes/`) — *4.0 Python API & Shading (Principled BSDF v2, Node Tree Interface)*, *4.2 EEVEE Next & Viewport Compositor*, *5.0 Python API (`compositing_node_group` removal of `Scene.node_tree`)*.
