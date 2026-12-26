@@ -10,6 +10,7 @@
 |---|---:|---|
 | [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
 | [[#Game design]] | 10 | Which engine to use, prompts for mechanics, levels, combat, economy, playtests |
+| [[#Game movement]] | 2 | Moves with numbers, what Mason likes, how to code and test movement |
 | [[#Roblox]] | 9 | Prompts for Studio, genres, progression, multiplayer |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 5 | Car workflow, styles, paint, engine sounds |
@@ -37,6 +38,10 @@
 - [[Game-Prompts-Economy]] — Game design prompts for progression and strategy systems, Resource flow, Upgrade pacing, Strategy balance, Roguelike builds
 - [[Game-Prompts-Feedback]] — Game design prompts for audio accessibility and feedback, Audio cues, Adaptive music, Accessible UI, Input accessibility
 - [[Game-Prompts-Testing]] — Game design prompts for playtesting and iteration, Playtest plan, Debrief, Difficulty diagnosis, Iteration
+
+## Game movement
+- [[Movement-Moves-Library]] — movement mechanics for a movement shooter or platformer: dash, air dash, dash down, slide, wall run, wall jump, momentum and speed building, GunZ K-style animation cancels, starting numbers, what Mason likes
+- [[Movement-Code-and-Testing]] — how to code and test a character controller: fixed ticks, input buffering, tuning sliders, frame rate independence, movement tests, gray room, example code in Unity
 
 ## Roblox
 - [[Roblox-Design-Prompting]] — Roblox game design professional AI prompting library, published phrases, designer techniques and playtests
