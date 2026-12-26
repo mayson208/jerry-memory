@@ -54,18 +54,23 @@ def ensure_session_file():
 def update_session_index():
     """Add today's session to the index if not already there."""
     today = get_today()
-    entry = f"- [{today}]({today}.md)\n"
+    entry = f"| [[{today}\\|{today}]] | Not summarized yet |\n"
+    header = "|------|---------|\n"
 
     if not os.path.exists(INDEX_FILE):
         with open(INDEX_FILE, "w", encoding="utf-8") as f:
-            f.write("# Sessions Index\n\n")
+            f.write("# Session Log Index\n\n| Date | Summary |\n" + header)
 
     with open(INDEX_FILE, "r", encoding="utf-8") as f:
         content = f.read()
 
     if today not in content:
-        with open(INDEX_FILE, "a", encoding="utf-8") as f:
-            f.write(entry)
+        if header in content:  # newest first
+            content = content.replace(header, header + entry, 1)
+        else:
+            content = content.rstrip("\n") + "\n\n| Date | Summary |\n" + header + entry
+        with open(INDEX_FILE, "w", encoding="utf-8") as f:
+            f.write(content)
         print(f"[memory_saver] Added {today} to sessions index")
 
 

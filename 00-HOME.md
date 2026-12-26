@@ -1,41 +1,32 @@
 # JERRY-MEMORY — Mason's Second Brain
 
 > JERRY & Claude's persistent memory vault. Everything researched, built, and decided lives here.
-> Auto-saved and pushed to GitHub after every Claude Code session.
 
 **Vault:** `C:\Users\Rachel\Desktop\JERRY-MEMORY`
-**GitHub:** https://github.com/mayson208/jerry-memory
-**Last updated:** 2026-12-24 01:26
+**GitHub:** https://github.com/mayson208/jerry-memory (public: no keys, no private details)
+**Last updated:** 2026-12-26 10:53
 
 ---
 
-## Active Project
+## Find something
 
-| Project | Status | Repo | Next Action |
-|---------|--------|------|-------------|
-| [[01-Projects/JERRY\|JERRY AI Assistant]] | 🟡 Built — needs API keys | [JERRYBOT](https://github.com/mayson208/JERRYBOT) | Fill `.env` → pick a TTS voice → test |
+| I want... | Go to |
+|---|---|
+| Something we looked up before | [[02-Research/_INDEX\|Research Index]], grouped by topic |
+| Where a project stands | [[01-Projects/_INDEX\|Projects]] |
+| What happened on a day | [[06-Sessions/_INDEX\|Session Log]] |
+| Something to build later | [[04-Ideas/_INDEX\|Ideas]] |
+| How Mason likes things done | [[05-Preferences/Claude-Rules\|Claude's Rules]] |
 
----
+Or ask any agent: "check JERRY's brain for ...".
 
-## Ideas & Future Plans
+## Waiting for a decision
 
-| Idea | Status | Notes |
-|------|--------|-------|
-| [[04-Ideas/Jerry-Voice-Clone\|JERRY Voice Selection]] | 🔄 Open | One-to-one clone of Jerry dropped — choosing a voice model instead |
-| [[04-Ideas/Discord-Bot\|Discord Bot]] | 💡 Someday | Auto-respond when specific person messages |
-
----
-
-## Session Log
-
-→ [[06-Sessions/_INDEX|Full Session Index]]
-
-| Date | What Happened |
-|------|--------------|
-| [[06-Sessions/2026-06-26-ct-dashboard-build\|2026-06-26]] | CT Dashboard build session |
-| [[06-Sessions/2026-03-25\|2026-03-25]] | Vault reorganization + cleanup |
-| [[06-Sessions/2026-03-23\|2026-03-23]] | 16 PRs merged (Pull Shark gold) · Stop hook configured |
-| [[06-Sessions/2026-03-22\|2026-03-22]] | Initial setup · JERRY scaffold · tools installed · vault created |
+| What | Where |
+|---|---|
+| Install four game skills and build our own `yoink` for 3D | [[Game-and-3D-Agent-Skills]] |
+| Bubble-style Windows taskbar: mock up first? | [[Windows-11-Bubble-and-Mac-Style-UI]] |
+| The next big project | [[Next-Project-Options]] |
 
 ---
 

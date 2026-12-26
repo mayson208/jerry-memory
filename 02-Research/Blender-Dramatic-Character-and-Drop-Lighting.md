@@ -3,6 +3,7 @@
 **Category:** Tools & Libraries
 **Researched:** 2026-12-22
 **Why:** Researching high-impact 3D lighting techniques—both directly on a dark stylized character model (like the JERRY black-cat companion) and via overhead/under-base "drop lighting"—along with Blender `4.2`–`5.0` Light Linking, EEVEE raytracing, volumetrics, and high-specificity prompting terms.
+**Related:** [[Blender-Neon-and-Selective-Emission-Terms]] · [[Occluded-Screen-Spill-and-Volumetric-Monitor-Lighting]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]]
 
 ---
 

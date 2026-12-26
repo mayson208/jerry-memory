@@ -43,5 +43,5 @@ Browse ElevenLabs → Voice Lab → Voice Design, generate 2–3 candidates, pas
 
 ## Related
 
-- [[../01-Projects/JERRY]] — project brief and setup checklist
-- [[../03-People/Jerry]] — the person the project was named after
+- [[01-Projects/JERRY]] — project brief and setup checklist
+- [[03-People/Jerry]] — the person the project was named after

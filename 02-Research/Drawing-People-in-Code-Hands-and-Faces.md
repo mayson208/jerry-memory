@@ -1,5 +1,7 @@
 # Drawing people in code: hands and faces
 
+**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Animation-in-Python]]
+
 2026-12-24, for Asciimuse. Search summaries read, not the full tutorials. What was built from it was checked by eye at full size.
 
 ## From the sources

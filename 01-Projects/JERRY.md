@@ -127,7 +127,7 @@ SILENCE_THRESHOLD=500
 ## Next Steps
 
 1. Fill in `.env` with real API keys (Anthropic, ElevenLabs, Porcupine)
-2. Pick a TTS voice → see [[../04-Ideas/Jerry-Voice-Clone]]
+2. Pick a TTS voice → see [[04-Ideas/Jerry-Voice-Clone]]
 3. Download `hey_jerry.ppn` from console.picovoice.ai → place in project root
 4. Run `pip install -r requirements.txt` → `python main.py`
 5. Test full pipeline: wake word → STT → Claude → ElevenLabs → UI response
@@ -136,5 +136,5 @@ SILENCE_THRESHOLD=500
 
 ## Related
 
-- [[../04-Ideas/Jerry-Voice-Clone]] — Voice selection options
-- [[../07-Reference/API-Key-Locations]] — Where to find/store all keys
+- [[04-Ideas/Jerry-Voice-Clone]] — Voice selection options
+- [[07-Reference/API-Key-Locations]] — Where to find/store all keys

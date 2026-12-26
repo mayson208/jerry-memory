@@ -1,5 +1,7 @@
 # Companion traffic cars: engine sounds (research 2026-12-22)
 
+**Related:** [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+
 For the JERRY Desk Companion `rarri` drive. Text sources only: no audio was listened to or analysed.
 
 ## Engines (pitch of the note = rpm / 60 x cylinders / 2)

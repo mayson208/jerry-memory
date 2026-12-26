@@ -1,16 +1,19 @@
 # Session Log Index
 
-> Curated work sessions with real notes. Auto-saved to GitHub via `memory_saver.py`.
+> Newest first. `memory_saver.py` adds a row for each new day; replace "Not summarized yet" when the day is done.
 
 ---
 
 | Date | Summary |
 |------|---------|
+| [[2026-12-26\|2026-12-26]] | xQc's skills, game and 3D skills, brain reorganized |
+| [[2026-12-25\|2026-12-25]] | Prompt libraries: [[2026-12-25-Professional-AI-Prompting\|professional]] · [[2026-12-25-Game-Design-Prompts\|game design and Roblox]] |
+| [[2026-12-24\|2026-12-24]] | JERRY goes public · [[2026-12-24-asciimuse\|Asciimuse version 1]] · Windows look research |
+| [[2026-12-23\|2026-12-23]] | JERRY's room merged · movable furniture · rtk and DeskDive set up · agent skills installed · next project ideas |
+| [[2026-12-22\|2026-12-22]] | JERRY's 3D model: shape, night theme, ears, paws |
+| [[2026-12-21\|2026-12-21]] | JERRY companion started · Blender bridge |
 | [[2026-06-26-ct-dashboard-build\|2026-06-26]] | CT Dashboard build session |
 | [[2026-03-25\|2026-03-25]] | Vault reorganization + cleanup |
 | [[2026-03-24\|2026-03-24]] | Research & production workflow notes |
 | [[2026-03-23\|2026-03-23]] | 16 PRs merged (Pull Shark gold) · Stop hook configured |
 | [[2026-03-22\|2026-03-22]] | Initial setup · JERRY scaffold built · tools installed · vault created |
-- [2026-12-21](2026-12-21.md)
-- [2026-12-22](2026-12-22.md)
-- [2026-12-23](2026-12-23.md)

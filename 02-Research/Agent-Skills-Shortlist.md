@@ -1,5 +1,7 @@
 # Agent skills worth adding (2026-12-23)
 
+**Related:** [[Game-and-3D-Agent-Skills]] · [[xQc-Vibe-Coding-Skills]] · [[Claude-Code-Local-Research-Lookup]]
+
 Which public agent skills would help with 3D, prompting and coding. The shortlist was installed the same day; see Installed.
 
 ## How this was ranked

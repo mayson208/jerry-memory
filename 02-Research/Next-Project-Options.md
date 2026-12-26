@@ -1,5 +1,7 @@
 # Next project options (2026-12-23)
 
+**Related:** [[Game-and-3D-Agent-Skills]] · [[Game-Design-Prompting]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+
 What to build after JERRY's room: bigger, with more 3D. **Status: ideas only, Mason has not chosen.**
 
 Sources were read as search summaries and GitHub pages, not in full. Effort levels are judgement, not measured.

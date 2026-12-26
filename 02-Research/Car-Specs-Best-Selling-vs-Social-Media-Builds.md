@@ -3,6 +3,7 @@
 **Category:** Other
 **Researched:** 2026-12-22
 **Why:** Comparing the highest-volume factory OEM specs against the most recognizable social media / enthusiast builds (colors, body kits, wings, wheels, and stance) across the Ferrari F40 and all 8 cars in `Car-Aero-Project-List.md` so Mason can pick the sharpest color & aero direction for their F40-style turnaround sheets and 3D models.
+**Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Retro-JDM-Style-Car-Modeling-Design]]
 
 ---
 

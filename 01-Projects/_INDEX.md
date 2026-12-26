@@ -1,0 +1,26 @@
+# Projects
+
+> One line per project. The live status is in each repo's `docs/STATE.md`, so check there before starting work.
+> Checked 2026-12-26.
+
+## Active
+
+| Project | What it is | Status |
+|---|---|---|
+| [[01-Projects/JERRY\|JERRY]] | A 3D cat who lives in a room on the desktop | Released as [mayson208/jerry](https://github.com/mayson208/jerry). Work goes on in the private JERRYBOT repo: make his functions work well |
+| Asciimuse | Glowing 3D letter animation from short Python scripts | Private, version 1 ready. Log: [[2026-12-24-asciimuse]] |
+| [soc-log-classifier](https://github.com/mayson208/soc-log-classifier) | Machine learning on SSH security logs | Works and is tested. Next: independently labeled attack scenarios |
+| [jerry-memory](https://github.com/mayson208/jerry-memory) | This vault and its search engine | In use. See `docs/STATE.md` |
+
+## Stopped
+
+| Project | Note |
+|---|---|
+| [[01-Projects/CT-Civic-Dashboard\|CT Civic Dashboard]] | Dropped and made private 2026-12-21 |
+| YouTube AI Studio | Dropped 2026-12-21 |
+| JERRY's voice assistant | Paused. Described in [[01-Projects/JERRY\|JERRY]] |
+
+## Material
+
+- [[Car-Aero-Project-List]] — cars Mason wants to use in later projects
+- `car-sheets/` — turnaround sheets for the DB12, M4, GT500 and MR2, and the scripts that made them

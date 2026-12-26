@@ -1,5 +1,7 @@
 # Claude Code and JERRY research reuse
 
+**Related:** [[Agent-Skills-Shortlist]] · [[Hybrid-Search-BM25-vs-RRF]]
+
 Checked 2026-12-22 on Mason's Windows machine.
 
 ## Automatic suggestions

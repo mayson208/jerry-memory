@@ -3,6 +3,7 @@
 **Category:** Windows
 **Researched:** 2026-12-24
 **Why:** Asked what it would take to turn the taskbar into a floating bubble and restyle the rest of the UI.
+**Related:** [[Desktop-Window-for-a-Web-App]]
 
 ## Answer first
 The taskbar, Start menu, quick settings and notification center can be restyled with Windhawk themes. The Settings app mostly can't, beyond colors and dark mode (own judgment, not sourced). Pick: Windhawk with its "DockLike" taskbar theme, because it restyles the real taskbar, so tray and notifications keep working. Update Windows first, since a feature update can break the look.

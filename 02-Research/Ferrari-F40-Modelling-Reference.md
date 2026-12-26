@@ -1,5 +1,7 @@
 # Ferrari F40 — modelling reference (2026-12-22)
 
+**Related:** [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+
 Gathered to build `tools/blender/build_f40.py` in JERRYBOT (branch `feat/companion-animations`).
 
 ## Published sizes (1987-92 road car, not LM / Competizione)

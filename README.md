@@ -40,10 +40,10 @@ flowchart LR
 | Directory | Role | Contents |
 | :--- | :--- | :--- |
 | [`00-HOME.md`](00-HOME.md) | **Command Hub** | Obsidian dashboard linking active work, rules, and recent sessions |
-| [`01-Projects/`](01-Projects/) | **Projects** | Status, architecture and notes for **JERRY** and others |
-| [`02-Research/`](02-Research/) | **Research Library** | Technical deep dives and assistant architecture notes |
+| [`01-Projects/`](01-Projects/_INDEX.md) | **Projects** | What is active, what is stopped, and notes on **JERRY** and others |
+| [`02-Research/`](02-Research/_INDEX.md) | **Research Library** | Every topic looked up, grouped by subject: games, Blender, cars, ASCII art, agent skills, prompting |
 | [`03-People/`](03-People/) | **People** | Context notes on collaborators and inspirations |
-| [`04-Ideas/`](04-Ideas/) | **Ideas & Backlog** | [Discord Bot](04-Ideas/Discord-Bot.md) |
+| [`04-Ideas/`](04-Ideas/_INDEX.md) | **Ideas & Backlog** | What may come next, and what waits for a decision |
 | [`05-Preferences/`](05-Preferences/) | **Rules & Stack** | [Claude Rules](05-Preferences/Claude-Rules.md) · [Tech Stack](05-Preferences/Tech-Stack.md) |
 | [`06-Sessions/`](06-Sessions/) | **Session Logs** | Curated history of engineering sessions ([Index](06-Sessions/_INDEX.md)) |
 | [`07-Reference/`](07-Reference/) | **Reference** | [Engineering Standards](07-Reference/Standards/README.md) · [Installed Tools](07-Reference/Installed-Tools.md) · [API Key Locations](07-Reference/API-Key-Locations.md) |

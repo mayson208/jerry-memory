@@ -3,6 +3,7 @@
 **Category:** AI & APIs
 **Researched:** 2026-12-22
 **Why:** Building a token-saving `car-model-creation` skill with an executable headless Blender 5.3 Python test suite (`verify_car_pre_render.py`) that verifies real-world chassis shape (`BVH` dimensions + `15ms` side-silhouette `IoU`), live `37°/90°` wheel rotation & stationary calipers, and anti-swimming wheel/rotor texture bindings **before** rendering any image.
+**Related:** [[Retro-JDM-Style-Car-Modeling-Design]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Game-and-3D-Agent-Skills]]
 
 ---
 
