@@ -44,6 +44,17 @@ Private repo `mayson208/movement-shooter`, at `C:\Users\Rachel\Desktop\Coding\mo
 
 Then press simulated keys in the running game, and look at one picture. Tests missed that the room was drawn inside out; the picture showed it.
 
+## Putting it online (Photon Fusion 2.1.4, host mode)
+Measured on Mason's PC, 2026-12-26, with two copies and bots:
+- The same state struct (180 bytes) was sent as it is. The movement code did not change.
+- **Fake delay adds only half of what you ask for.** Asking for 80 ms added about 45 to the round trip. Ask for double, and check the ping before judging fairness.
+- **Rewind hits yourself** by keeping each fighter's recent states and judging an attack against the moment the attacker saw. Both sides' hit logs then agreed tick for tick.
+- Copying `NetworkProjectConfig` through its text form drops the prefab table. Set `PrefabTable` again or spawning fails.
+- The first seconds of a laggy match have many corrections while the clocks settle. Start the real round about 4 seconds later.
+- The host has an edge even between equal bots. Ranked play needs a neutral server.
+- Test copies without a window still play sound. Mute them when `Application.isBatchMode` is true.
+- Fusion 2.1.4 ran on Unity 6.7, though its page listed support only up to 6.3.
+
 ## Tuning with Mason
 1. Give them a build and one or two things to try.
 2. Ask what feels worst, not for numbers.

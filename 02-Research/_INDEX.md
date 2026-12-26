@@ -41,7 +41,7 @@
 
 ## Game movement
 - [[Movement-Moves-Library]] — movement mechanics for a movement shooter or platformer: dash, air dash, dash down, slide, wall run, wall jump, momentum and speed building, GunZ K-style animation cancels, starting numbers, what Mason likes
-- [[Movement-Code-and-Testing]] — how to code and test a character controller: fixed ticks, input buffering, tuning sliders, frame rate independence, movement tests, gray room, example code in Unity
+- [[Movement-Code-and-Testing]] — how to code and test a character controller: fixed ticks, input buffering, tuning sliders, frame rate independence, movement tests, gray room, example code in Unity, online netcode with Photon Fusion, fake lag, hit rewind
 
 ## Roblox
 - [[Roblox-Design-Prompting]] — Roblox game design professional AI prompting library, published phrases, designer techniques and playtests
