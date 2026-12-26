@@ -1,0 +1,208 @@
+/* Sage Constellation: slate, sage and parchment, sampled from a graph-view image.
+   Sampled: slate #3a4549 (background), sage #8ba59a (links), parchment #d3c4a5 (nodes),
+   ash #78756c (unresolved nodes). Every other shade is mixed from those.
+   Dark mode only; light mode keeps Obsidian's own colours. */
+
+.theme-dark {
+  --sc-slate: #3a4549;
+  --sc-slate-deep: #323c40;
+  --sc-slate-deepest: #2b3438;
+  --sc-sage: #8ba59a;
+  --sc-sage-bright: #afcabe;
+  --sc-parchment: #d3c4a5;
+  --sc-parchment-bright: #ecdfc4;
+  --sc-ash: #78756c;
+
+  /* Obsidian's main scale */
+  --color-base-00: #3a4549;
+  --color-base-05: #374246;
+  --color-base-10: #364044;
+  --color-base-20: #323c40;
+  --color-base-25: #414d51;
+  --color-base-30: #4a575b;
+  --color-base-35: #536165;
+  --color-base-40: #5f6e71;
+  --color-base-50: #93a098;
+  --color-base-60: #a5afa5;
+  --color-base-70: #bbbfaf;
+  --color-base-100: #e6dcc6;
+  --mono-rgb-0: 43, 52, 56;
+  --mono-rgb-100: 230, 220, 198;
+
+  --accent-h: 155;
+  --accent-s: 13%;
+  --accent-l: 60%;
+
+  --color-red-rgb: 226, 152, 138;
+  --color-red: #e2988a;
+  --color-orange-rgb: 222, 169, 124;
+  --color-orange: #dea97c;
+  --color-yellow-rgb: 222, 196, 128;
+  --color-yellow: #dec480;
+  --color-green-rgb: 168, 196, 148;
+  --color-green: #a8c494;
+  --color-cyan-rgb: 148, 197, 189;
+  --color-cyan: #94c5bd;
+  --color-blue-rgb: 151, 187, 204;
+  --color-blue: #97bbcc;
+  --color-purple-rgb: 194, 173, 205;
+  --color-purple: #c2adcd;
+  --color-pink-rgb: 219, 166, 181;
+  --color-pink: #dba6b5;
+
+  /* Surfaces */
+  --background-primary: var(--sc-slate);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--sc-slate-deep);
+  --background-secondary-alt: var(--sc-slate-deepest);
+  --background-modifier-border: #4b595c;
+  --background-modifier-border-hover: #5f6e71;
+  --background-modifier-border-focus: var(--sc-sage);
+  --background-modifier-hover: rgba(139, 165, 154, 0.13);
+  --background-modifier-active-hover: rgba(139, 165, 154, 0.2);
+  --background-modifier-form-field: var(--sc-slate-deepest);
+  --background-modifier-cover: rgba(30, 37, 40, 0.65);
+  --titlebar-background: var(--sc-slate-deepest);
+  --titlebar-background-focused: var(--sc-slate-deepest);
+  --tab-container-background: var(--sc-slate-deepest);
+  --ribbon-background: var(--sc-slate-deepest);
+  --status-bar-background: var(--sc-slate-deep);
+  --prompt-background: var(--sc-slate-deep);
+  --modal-background: var(--sc-slate);
+  --divider-color: #465357;
+
+  /* Text and links */
+  --text-accent: var(--sc-sage-bright);
+  --text-accent-hover: var(--sc-parchment-bright);
+  --text-on-accent: #20282b;
+  --text-selection: rgba(139, 165, 154, 0.36);
+  --text-highlight-bg: rgba(211, 196, 165, 0.27);
+  --caret-color: var(--sc-parchment-bright);
+  --interactive-accent: var(--sc-sage);
+  --interactive-accent-hover: #a0baaf;
+  --link-unresolved-color: #b9b3a2;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--sc-ash);
+  --link-decoration-thickness: 1px;
+  --link-external-color: var(--color-blue);
+
+  --bold-color: var(--sc-parchment-bright);
+  --inline-title-color: var(--sc-parchment);
+  --h1-color: var(--sc-parchment);
+  --h2-color: var(--sc-parchment);
+  --h3-color: var(--sc-sage-bright);
+  --h4-color: var(--sc-sage-bright);
+  --h5-color: var(--color-base-70);
+  --h6-color: var(--color-base-70);
+
+  /* Notes: bullets are nodes, guides are links */
+  --list-marker-color: var(--sc-sage);
+  --list-marker-color-hover: var(--sc-parchment);
+  --list-marker-color-collapsed: var(--sc-parchment);
+  --list-bullet-size: 0.36em;
+  --indentation-guide-color: rgba(139, 165, 154, 0.28);
+  --indentation-guide-color-active: rgba(139, 165, 154, 0.7);
+  --nav-indentation-guide-color: rgba(139, 165, 154, 0.28);
+  --blockquote-border-color: var(--sc-sage);
+  --blockquote-color: var(--color-base-70);
+  --hr-color: rgba(139, 165, 154, 0.45);
+  --hr-thickness: 1px;
+
+  --checkbox-radius: 50%;
+  --checkbox-border-color: var(--sc-sage);
+  --checkbox-color: var(--sc-parchment);
+  --checkbox-color-hover: var(--sc-parchment-bright);
+  --checkbox-marker-color: var(--sc-slate-deepest);
+  --checklist-done-color: var(--color-base-50);
+
+  --tag-color: var(--sc-parchment);
+  --tag-color-hover: var(--sc-parchment-bright);
+  --tag-background: rgba(211, 196, 165, 0.1);
+  --tag-background-hover: rgba(211, 196, 165, 0.18);
+  --tag-border-color: rgba(211, 196, 165, 0.32);
+  --tag-border-width: 1px;
+  --tag-padding-y: 0.1em;
+
+  --table-border-color: #4d5b5e;
+  --table-header-background: var(--sc-slate-deep);
+  --table-header-color: var(--sc-parchment);
+  --table-row-background-hover: rgba(139, 165, 154, 0.08);
+
+  --code-background: var(--sc-slate-deepest);
+  --code-normal: #dcd2bc;
+  --code-comment: #93a098;
+  --code-punctuation: #aeb6aa;
+  --code-operator: var(--color-red);
+  --code-keyword: var(--color-pink);
+  --code-function: var(--color-yellow);
+  --code-property: var(--color-cyan);
+  --code-string: var(--color-green);
+  --code-tag: var(--color-red);
+  --code-value: var(--color-purple);
+  --code-important: var(--color-orange);
+
+  /* File list, tabs and icons */
+  --nav-item-color: var(--color-base-70);
+  --nav-item-color-active: var(--sc-parchment-bright);
+  --nav-item-background-active: rgba(139, 165, 154, 0.18);
+  --icon-color: #a5b1a8;
+  --icon-color-hover: var(--sc-parchment);
+  --icon-color-active: var(--sc-parchment);
+  --tab-text-color: var(--color-base-60);
+  --tab-text-color-focused: var(--color-base-60);
+  --tab-text-color-focused-active: var(--sc-parchment);
+  --tab-text-color-focused-active-current: var(--sc-parchment);
+  --scrollbar-thumb-bg: rgba(139, 165, 154, 0.25);
+  --scrollbar-active-thumb-bg: rgba(139, 165, 154, 0.5);
+
+  /* Graph: the sampled colours, unchanged */
+  --graph-text: var(--color-base-100);
+  --graph-line: var(--sc-sage);
+  --graph-node: var(--sc-parchment);
+  /* Obsidian draws these at half opacity: this lands on ash #78756c */
+  --graph-node-unresolved: #b6a58f;
+  --graph-node-focused: #fff3d6;
+  --graph-node-tag: var(--color-green);
+  --graph-node-attachment: var(--color-blue);
+
+  --canvas-background: var(--sc-slate);
+  --canvas-dot-pattern: #55646a;
+}
+
+/* Hovering a node lights up its links */
+.theme-dark .graph-view.color-fill-highlight,
+.theme-dark .graph-view.color-line-highlight { color: #fff3d6; }
+
+/* Rules are a link with a node in the middle */
+.theme-dark .markdown-rendered hr,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line hr {
+  position: relative;
+  overflow: visible;
+}
+.theme-dark .markdown-rendered hr::after,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--sc-parchment);
+  box-shadow: 0 0 0 5px var(--sc-slate);
+}
+
+/* The open note is marked with a node in the file list */
+.theme-dark .nav-file-title { position: relative; }
+.theme-dark .nav-file-title.is-active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 9px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sc-parchment);
+}

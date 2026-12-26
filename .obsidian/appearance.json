@@ -1,4 +1,5 @@
 {
-  "cssTheme": "Minimal",
-  "theme": "obsidian"
+  "cssTheme": "Sage Constellation",
+  "theme": "obsidian",
+  "showRibbon": true
 }
