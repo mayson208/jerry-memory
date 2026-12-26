@@ -32,7 +32,7 @@ Times are ticks, 60 a second.
 | Wall run and climb | Hold forward at a wall; facing it climbs, beside it runs | 9 m/s, 50 ticks at most | Built |
 | Wall jump | Pushes out and up, then a flip locks steering | 6 m/s out, 8.5 m/s up, 26-tick flip | Built |
 | Wall cancel | Slash during the flip to stop flying away and return to the wall | possible from tick 3 | Built |
-| Momentum | See below | +2 m/s each, at most +9 | Liked; first timing was too easy, harder version not judged |
+| Momentum | See below | +2 m/s each, at most +9 | Liked: "it feels perfect" |
 
 ## Momentum: earned speed that carries over
 - Jump within 1 tick (17 ms) of the first possible tick, early or late. Wall jumps get 3.
@@ -52,6 +52,8 @@ Times are ticks, 60 a second.
 | Wall cancel | wall jump, slash, back on the wall |
 
 Give every action a windup, active and recovery time, the tick it may be cut short from, and a list of what may cut it. Then chains are rules, not glitches. Moves are from the [GunZ guide](https://gunz.gitbook.io/gunz-guide/how-to-play-gunz/combat-guide/k-style), read 2026-12-26.
+
+**Guard limit:** a block that lasts forever invites turtling, and Mason does not want it. Ours breaks after 1.5 s held, blocked hits wear it faster, and it refills in 2 s, so quick blocks inside chains stay free. Built, not judged.
 
 ## Traps found while building
 - **Swap skips the reload.** Swapping away and back skipped the shotgun's delay until the delay got its own timer.
