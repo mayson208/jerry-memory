@@ -9,7 +9,7 @@
 | Topic | Notes | What is in it |
 |---|---:|---|
 | [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
-| [[#Game design]] | 10 | Which engine to use, prompts for mechanics, levels, combat, economy, playtests |
+| [[#Game design]] | 11 | Which engine to use, prompts for mechanics, levels, combat, economy, playtests |
 | [[#Game movement]] | 2 | Moves with numbers, what Mason likes, how to code and test movement |
 | [[#Roblox]] | 9 | Prompts for Studio, genres, progression, multiplayer |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
@@ -32,6 +32,7 @@
 - [[Game-Design-Prompting]] — Game design professional AI prompting library, published phrases, designer techniques and playtests
 - [[Game-Prompts-Core]] — Game design prompts for concepts and core loops, Game pitch, Core loop, Systems design, Rapid prototyping
 - [[Game-Prompts-Movement]] — Game design prompts for platforming and game feel, Jump forgiveness, Movement tuning, Moving platforms, Camera feel
+- [[Deadlock-New-York-Map-Art-and-Layout]] — Deadlock (Valve) New York map, the Cursed Apple: art style, lighting, color palette, architecture, buildings, map layout, vertical routes, and what to use in our grungy 1v1 arena
 - [[Game-Prompts-Levels]] — Game design prompts for level design and navigation, Blockout, Wayfinding, Multiplayer maps, Exploration
 - [[Game-Prompts-Combat]] — Game design prompts for combat and enemy encounters, Attack readability, Enemy composition, Boss design, Weapon balance
 - [[Game-Prompts-Narrative]] — Game design prompts for puzzles and interactive narrative, Puzzle clues, Hint systems, Branching dialogue, Quest logic
