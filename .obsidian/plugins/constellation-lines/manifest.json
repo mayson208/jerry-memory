@@ -1,0 +1,10 @@
+{
+  "id": "constellation-lines",
+  "name": "Constellation Lines",
+  "version": "1.0.0",
+  "minAppVersion": "1.6.0",
+  "description": "Redraws graph links as curved, folder-colored lines with dotted links between folders and small moving sparks.",
+  "author": "mayson208",
+  "authorUrl": "https://github.com/mayson208",
+  "isDesktopOnly": true
+}
