@@ -15,6 +15,7 @@ Start from the table below, put every number on a slider, and let Mason tune by 
 - **Earned speed.** A hard-to-do mechanic that builds a little speed and carries it over, "not too much".
 - **Flat dashes.** A dash holds the height it started at, so timing the jump's peak matters.
 - **Dash down that kills all sideways speed.** It "adds a layer of skill" and room for creativity.
+- **Hard timing with a big payout,** over easy timing with a small one.
 - **Pattern:** moves with one clear, strict rule that players can combine, over soft or automatic help.
 
 ## Moves and starting numbers
@@ -26,15 +27,17 @@ Times are ticks, 60 a second.
 | Jump | Allowed shortly after a ledge, or pressed just before landing | 9 m/s up, gravity 25 m/s², 6 ticks of forgiveness each way | Built |
 | Air steering | Turns speed, never adds any above top speed | 38 m/s², drag 3 m/s² only above top speed | Built |
 | Dash | Flat, four directions, no rise or fall during it | 14 m/s for 10 ticks, wait 18 ticks, 2 in the air | Liked |
-| Dash down | Double-tap crouch in the air, straight down, sideways speed becomes 0 | 22 m/s, uses an air dash | Liked |
+| Dash down | Double-tap crouch in the air, straight down, sideways speed and momentum become 0 | 22 m/s, uses an air dash | Liked |
 | Slide | Boost at the start, then slow friction; faster downhill | +3 m/s up to 15, friction 5 m/s², boost every 60 ticks | Built |
 | Wall run and climb | Hold forward at a wall; facing it climbs, beside it runs | 9 m/s, 50 ticks at most | Built |
 | Wall jump | Pushes out and up, then a flip locks steering | 6 m/s out, 8.5 m/s up, 26-tick flip | Built |
 | Wall cancel | Slash during the flip to stop flying away and return to the wall | possible from tick 3 | Built |
-| Momentum | See below | +1 m/s each, at most +6 | Asked for by Mason, timing not judged |
+| Momentum | See below | +2 m/s each, at most +9 | Liked; first timing was too easy, harder version not judged |
 
 ## Momentum: earned speed that carries over
-- Jump within 2 ticks (33 ms) of the first possible tick, early or late. Wall jumps get 4.
+- Jump within 1 tick (17 ms) of the first possible tick, early or late. Wall jumps get 3.
+- First try was 2 ticks (walls 4), +1 each, at most +6. Mason hit a 15 streak within four tries and called it too generous: "it should really be a skill-intensive thing". Harder timing, bigger reward.
+- A dash down wipes the whole bonus: "it should kill everything".
 - Each perfect jump adds less than the last: `gain x (1 - current / max)`. It can never pass the limit.
 - The bonus raises the top speed of running, dashing, air movement, wall runs and slides, so it carries through everything.
 - Too early or mashing costs 35%. Plain running drains it in about half a second; a slide drains it four times slower.
@@ -56,6 +59,7 @@ Give every action a windup, active and recovery time, the tick it may be cut sho
 - **A dash down can stick on landing.** End the dash the moment the feet touch ground.
 - **A buffered dash can fire late.** Throw away a dash down pressed on or just before landing.
 - **Downhill landings add speed.** Falling speed turns into forward speed on a ramp. Decide whether you want that.
+- **The fastest cancel can erase the hit.** If a slash may be cancelled on the tick its hit starts, a perfect butterfly does no damage. Never allow a cancel before the first hit tick.
 
 ## Ideas not tried
 Grapple hook, air stall, bouncing off a dash down, slide hops, wall-to-wall speed bonus.
