@@ -6,6 +6,26 @@
 
 ---
 
+## Professional AI prompts by niche
+- [[Professional-AI-Prompting]] — professional AI prompting keywords, expert phrases and copyable prompts by niche
+- [[AI-Prompts-Software]] — Software engineering AI prompts for Requirements, Architecture, Regression testing, Code review
+- [[AI-Prompts-Agents]] — AI agents and retrieval AI prompts for RAG search, Context budget, Model evaluation, Agent testing
+- [[AI-Prompts-Data]] — Data engineering and analytics AI prompts for SQL modeling, Spreadsheet cleanup, Business intelligence, Visualization
+- [[AI-Prompts-Images]] — Photography and art direction AI prompts for Product photography, Portraits, Graphic design, Image editing
+- [[Drawing-People-in-Code-Hands-and-Faces]] — how to draw people, hands and faces in code
+- [[AI-Prompts-Motion]] — Cinematography and animation AI prompts for Camera direction, Focus pulling, Character animation, Atmospheric loops
+- [[AI-Prompts-Spatial]] — Architecture and 3D rendering AI prompts for Architecture, Interiors, Automotive CGI, Material look development
+- [[AI-Prompts-Audio]] — Sound design and music AI prompts for Music composition, Foley, Ambience, Voice direction
+- [[AI-Prompts-Product]] — Product management and UX AI prompts for Product brief, UX interviews, Usability studies, Game prototyping
+- [[AI-Prompts-Marketing]] — Marketing and SEO AI prompts for Search intent, Organic reporting, Ad copy, Campaign analysis
+- [[AI-Prompts-Revenue]] — Sales and customer success AI prompts for Account planning, Pipeline review, Customer support, Customer retention
+- [[AI-Prompts-Operations]] — Manufacturing retail and construction AI prompts for Procurement, Merchandising, Construction, GIS site selection
+- [[AI-Prompts-People]] — Education coaching and HR AI prompts for Tutoring, Lesson planning, Coaching, Employee onboarding
+- [[AI-Prompts-Evidence]] — Research journalism and legal review AI prompts for Data journalism, Literature review, Legal document analysis, Healthcare documentation
+- [[AI-Prompts-Editorial]] — Publishing writing and translation AI prompts for Media pitching, Copy editing, Localization, Sports commentary
+- [[AI-Prompts-Planning]] — Finance grants and public programs AI prompts for Budget review, Scenario planning, Grant writing, Public program reporting
+- [[AI-Prompts-Practice]] — Professional training and communication AI prompts for Mock interviews, Language learning, UX microcopy, IT knowledge base
+
 ## Retrieval, prompting & tokens
 - [[Hybrid-Search-BM25-vs-RRF]] — why keyword search beat equal-weight fusion with vector search and embeddings; weighted RRF and rerank
 - [[RAG-Abstention-and-False-Hits]] — a chatbot that makes things up when the notes hold no answer: hallucination, off-topic and unanswerable questions, saying "I don't know"
