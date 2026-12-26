@@ -37,6 +37,7 @@ Times are ticks, 60 a second.
 ## Momentum: earned speed that carries over
 - Jump within 1 tick (17 ms) of the first possible tick, early or late. Wall jumps get 3.
 - First try was 2 ticks (walls 4), +1 each, at most +6. Mason hit a 15 streak within four tries and called it too generous: "it should really be a skill-intensive thing". Harder timing, bigger reward.
+- **Perfect wall bounce** (Mason asked, not judged yet): on time and at least 30 degrees off head-on, it returns all the speed you came in with and adds none. Save the velocity from before contact, because sliding along the wall has already removed part of it by the time the jump runs.
 - A dash down wipes the whole bonus: "it should kill everything".
 - Each perfect jump adds less than the last: `gain x (1 - current / max)`. It can never pass the limit.
 - The bonus raises the top speed of running, dashing, air movement, wall runs and slides, so it carries through everything.
