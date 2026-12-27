@@ -14,7 +14,7 @@
 | [[#Roblox]] | 9 | Prompts for Studio, genres, progression, multiplayer |
 | [[#Blender: models, animation & light]] | 9 | Modeling, animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 5 | Car workflow, styles, paint, engine sounds |
-| [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
+| [[#Vehicles: one car each]] | 14 | Sizes, lamps, sound and details per car |
 | [[#ASCII & drawing in code]] | 9 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 5 | Search, false answers, caching, MCP tools |
 | [[#Professional AI prompts]] | 18 | Expert wording by field |
@@ -87,6 +87,7 @@
 - [[Porsche-911-GT3-RS-992-Specs-Shape-and-Story]] — Porsche 911 GT3 RS 992: dimensions, measured body points, aero parts, wing and DRS, headlights, engine, lap time
 - [[Toyota-GR-Supra-A90-Specs-Lighting-Details]] — Toyota Supra A90 sizes, sound, lamps and small details
 - [[Toyota-GR86-FA24-Engine-Parts-and-Motion]] — Toyota GR86 and Subaru BRZ engine (FA24, FA20 boxer): every moving part, crank, pistons, rods, valves, cams, timing chain, sizes, firing order, how to animate it
+- [[Toyota-GR86-Interior-and-Recaro-Seat-Sizes]] — Toyota GR86 cabin, screen and steering wheel sizes, Recaro Pole Position seat dimensions, what was not found
 - [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] — Toyota MR2 sizes, sound, lamps and small details
 
 ## ASCII & drawing in code
