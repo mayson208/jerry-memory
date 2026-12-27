@@ -1,7 +1,7 @@
 # Tech Stack Preferences
 
 ## Primary Language
-**Python 3.12** — used for all projects
+**Python 3.12** — the default for all projects. A game or a web page uses what fits it: see the end of this note
 
 ## UI / Desktop
 **PyQt5** — dark futuristic aesthetic, always
@@ -11,7 +11,7 @@
 - Always use the latest capable model. Look its name up each time (this note used to say `claude-sonnet-4-20250514`, now old)
 
 ## Voice
-- **ElevenLabs** — TTS for JERRY and future projects
+- **ElevenLabs** — TTS for JERRY and future projects (JERRY is silent for now)
 - **OpenAI Whisper** — speech-to-text
 - **Porcupine (Picovoice)** — wake word detection
 

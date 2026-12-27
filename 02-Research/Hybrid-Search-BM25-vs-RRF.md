@@ -1,40 +1,55 @@
-# Hybrid Search: Why BM25 Often Beats Equal-Weight RRF on Technical Vaults
+# Searching a notes vault: what works, measured on this one
 
 **Topic:** Retrieval, memory & tokens
-**Researched:** 2026-12-21
-**Why:** Baseline evals in `docs/ENGINE.md` showed SQLite FTS5 keyword search (`MRR@10 0.82`) outperforming un-reranked RRF hybrid search (`0.75` with `fastembed`, `0.60` with `hashing`).
-**Related:** [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]] · [[Token-Budgeted-Context-Packing]]
-**Asked as:** keyword search or embeddings · vector search · hybrid search · rerank results · search quality
+**Researched:** 2026-12-27
+**Why:** The choices behind JERRY's memory search, with the numbers that decided them, so they are not tried again from zero.
+**Related:** [[Claude-Code-Local-Research-Lookup]] · [[Next-Project-Options]]
+**Asked as:** keyword search or embeddings · vector search · hybrid search · rerank results · search quality · chatbot makes things up · hallucination · say I don't know · RAG wrong answers · use fewer tokens · save tokens
 
 ---
 
-## Summary
-Reciprocal Rank Fusion (RRF) merges keyword (BM25) and semantic (vector) rankings using ordinal positions rather than raw scores, avoiding brittle score calibration. However, on small, jargon-heavy developer vaults full of exact identifiers (filenames, CLI flags, ADR numbers), zero-shot dense embeddings introduce semantic drift that dilutes exact lexical matches when fused 1:1. Combining weighted RRF with a second-stage cross-encoder reranker recovers lexical precision while keeping semantic recall for paraphrased queries.
+## Answer first
 
-## Key Findings
+For a small vault full of exact names, start with plain keyword search (BM25). On this vault it found the right note first in 67% of test questions. Meaning-based search alone managed 37%, and both mixed 1:1 managed 54%. Adding a second model that re-sorts the results brought the mix back to 67%, at 250 ms instead of 4 ms. No score can tell "about this subject" from "contains the answer", so let the AI that reads the passages say "not in my notes".
 
-### 1. Why RRF Discards Scores — and Why `k=60` Flattens Top Ranks
-- **Mechanism:** Introduced by Cormack, Clarke, and Büttcher (2009, SIGIR), RRF scores each document $d$ across retrievers $R$ as $\sum_{r \in R} \frac{1}{k + r(d)}$ with $k = 60$.
-- **Why $k = 60$:** BM25 scores are unbounded `[0, ∞)` (or negative in SQLite FTS5's internal `bm25()` sort) while cosine similarities sit in `[-1, 1]`. $k = 60$ smooths rank differences (`1/61 ≈ 0.0164` vs. `1/65 ≈ 0.0154`) so consensus across lists beats an outlier #1 rank in a single list.
-- **Side effect on small vaults:** When BM25 nails the exact note at rank #1 (`1/61 = 0.01639`) and misses everything else, while a noisy vector search ranks a vaguely related note #2 in both lists (`1/62 + 1/62 = 0.03226`), consensus overrides the exact match.
+## Measured here
 
-### 2. Why Lexical BM25 Shines on Code & Engineering Notes (BEIR Finding)
-- **Empirical precedent:** Thakur et al. (2021, *BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models*) showed that Okapi BM25 (Robertson & Zaragoza, 2009) consistently matches or beats out-of-the-box dense bi-encoders (`bge-small`, `tas-b`, etc.) on domain-specific, entity-heavy, or rare-token tasks.
-- **Token granularity:** Dense embedders compress an entire chunk (up to hundreds of tokens) into a single 384-dimensional vector (`BAAI/bge-small-en-v1.5`), averaging out rare identifiers like `JERRY_MEMORY_MIN_FTS_SCORE` or `--enable-log-session`. BM25's Inverse Document Frequency (IDF) gives rare tokens maximum weight.
+26 test questions, 2026-12 (`docs/ENGINE.md`). One question is about 4 points, so small gaps are noise.
 
-### 3. Three Standard Fixes for Vector Dilution
-- **Weighted RRF:** Multiplies each retriever's reciprocal rank by a channel weight $w_r$. Down-weighting weaker vector channels stops random or loose semantic neighbours from outvoting strong keyword hits.
-- **Two-stage retrieve-then-rerank:** Use hybrid RRF purely for **candidate recall** (e.g., top 20–50), then re-score query-chunk pairs jointly with a cross-encoder (Nogueira & Cho, 2019), which attends across query and passage tokens simultaneously.
-- **Query-aware routing *(Opinion / Unverified on this vault)*:** Queries containing quotes, file paths, snake_case identifiers, or ADR IDs rarely benefit from vector expansion and could weight BM25 higher dynamically, though regex heuristics add maintenance complexity for modest gain once a reranker is active.
+| Search | Right note first | In the top 5 | Time |
+|---|---:|---:|---:|
+| Keywords only | 0.67 | 0.87 | 4 ms |
+| Meaning only (fastembed) | 0.37 | 0.63 | |
+| Both, mixed (fastembed) | 0.54 | 0.79 | 8 ms |
+| Both, mixed (hashing), then re-sorted | 0.67 | 0.79 | 250 ms |
 
-## Important Details / Gotchas
-- **SQLite FTS5 `OR` vs. `AND` query expansion:** FTS5 defaults to implicit `AND` for space-separated words (SQLite FTS5 docs). Converting natural-language questions to `OR`-joined tokens prevents zero-hit failures on conversational words (*"how"*, *"commit"*), because BM25 naturally assigns near-zero IDF to high-frequency terms — but `OR` also admits low-score tail hits into the top-50 candidate list fed to RRF.
-- **Statistical noise on small eval splits:** With 26 answerable questions per split, 1 question shifts `Recall@k` by ~3.8 percentage points, so small RRF weight tweaks (`0.8` vs. `1.0` on `fastembed`) cannot be distinguished from noise without a larger eval set.
+- One search returns about 1,480 tokens. The whole vault was about 17,800 when this was measured.
+- On questions that the vault cannot answer, every kind of search still returned something.
+
+## Why
+
+- **Exact names win.** An embedding squeezes a whole passage into 384 numbers, so a rare name such as `JERRY_MEMORY_MIN_FTS_SCORE` gets lost. Keyword search gives rare words the most weight. The BEIR benchmark found the same: keyword search is a hard baseline to beat on new subjects.
+- **Mixing by rank (RRF, `1 / (60 + rank)`) can bury a sure hit.** First place in one list gives 0.0164. A vague note in second place in both lists gives 0.0323 and wins. Give the weaker list a lower weight: 0.25 here for hashing (ADR-0011).
+- **SQLite FTS5 needs every word by default.** One extra word in a question gives no hits at all. Join the words with `OR` (ADR-0007).
+
+## Saying "I don't know"
+
+- **Subject not in the notes at all:** a lowest score works. The right number moves when the vault grows, so check it again.
+- **Subject is there, the fact is not:** no score works. One such question scored +5.68 in the re-sorting model, inside the range of the good ones (−8.3 to +6.8, ADR-0013).
+- What helps: tell the AI in the tool's description that these are the closest matches, not confirmed answers.
+- Score the two apart: did the search stay silent, and did the AI admit it?
+
+## Fewer tokens
+
+- Stop early. If the first passage answers it, four more are noise that stays in the chat for every later message.
+- At most two passages per note, or one long note fills the whole budget (ADR-0007).
+- Put the headings in front of a passage (`Note > Part > Point`). It costs 10 to 20 tokens and stops a "rejected" list from being read as a plan.
+- `characters / 4` is fine for plain text and too low for tables, paths and code. Leave 20 to 30% spare. That share is an estimate, not measured here.
+- Models read the start and the end of a long text better than the middle ("Lost in the Middle").
 
 ## Sources
-- Primary literature: Cormack, Clarke & Büttcher (2009), *"Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods"* (SIGIR); Robertson & Zaragoza (2009), *"The Probabilistic Relevance Framework: BM25 and Beyond"*; Thakur et al. (2021), *"BEIR"* (NeurIPS Datasets & Benchmarks).
-- Related vault research: [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]], [[02-Research/Token-Budgeted-Context-Packing|Token-Budgeted-Context-Packing]].
 
-## How This Applies to Mason's Projects
-- **Already validated in JERRY-MEMORY:** `ADR-0011` implemented weighted RRF (`0.25` vector weight for `hashing`, `1.0` for `fastembed`), fixing catastrophic hashing dilution, and `ADR-0013` added `Xenova/ms-marco-MiniLM-L-6-v2` reranking over the top 20 candidates — lifting hybrid test `R@1` to `0.67` vs. keyword-only `0.58` (at ~250 ms CPU latency).
-- **Next portfolio takeaway:** When presenting JERRY-MEMORY in interviews or college applications, frame hybrid search not as *"vectors beat keywords"*, but as **recall-precision division of labor**: RRF widens candidate recall at `<10 ms`, while the cross-encoder restores exact-term precision at the top rank.
+- Measured on Mason's PC: `docs/ENGINE.md` and `docs/decisions/` ADR-0005, 0007, 0011, 0012, 0013
+- [Reciprocal Rank Fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) (Cormack and others, 2009) · [BEIR](https://arxiv.org/abs/2104.08663) (2021) · [Lost in the Middle](https://arxiv.org/abs/2307.03172) (2023)
+- Anthropic: [contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval) · [writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- [SQLite FTS5](https://sqlite.org/fts5.html)

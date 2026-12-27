@@ -33,12 +33,8 @@ The enhance file itself was never read out in the passages checked. A Dec 15 pro
 - Agents edited the same file; too many game instances overloaded the PC.
 - "Until perfect" has no stopping point, so it burns credits.
 
-## Improvements for our version
-- Cap at 4 rounds. Keep a new version only if it beats the last best one; otherwise go back.
-- Same camera and frame every round. The auditor sees only the reference and the result, not the history.
-- Write the traits to match first. List what is different on purpose.
-- One Blender job at a time; only the auditor is an extra agent.
-- Learn technique from other people's work; do not copy their characters or assets.
+## Our version
+The plan, with a limit of four rounds, is in [[Game-and-3D-Agent-Skills]].
 
 ## Tools seen
 Claude Code and Codex, Roblox Studio then Unreal Engine through MCP, Blender MCP, yt-dlp. Tripo, Meshy and ElevenLabs came up; how much each was used was not checked. pstack (Lauren Tan, `cursor/plugins`) was recommended on Dec 13; no evidence found that it was installed.

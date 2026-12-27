@@ -2,22 +2,19 @@
 
 **Topic:** Ideas researched
 **Researched:** 2026-12-23
-**Related:** [[Game-and-3D-Agent-Skills]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+**Related:** [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Retro-JDM-Style-Car-Modeling-Design]]
 **Asked as:** what should I build next · next project ideas · project we should do next · new project idea
 
 ## Answer first
 Recommended then: a Godot racing game whose drivers learn by reinforcement learning, using Mason's ten finished cars. Mason chose the 1v1 movement shooter instead on 2026-12-26, so these are ideas for later. Status of every project: `01-Projects/_INDEX.md`.
 
-What to build after JERRY's room: bigger, with more 3D. **Status: Mason started a different game on 2026-12-26, a 1v1 movement shooter ([[Game-Engine-for-a-1v1-Movement-Shooter]]). These stay as ideas for later.**
-
 Sources were read as search summaries and GitHub pages, not in full. Effort levels are judgement, not measured.
 
 ## What Mason already has
 
-- Ten finished cars as GLB files in JERRYBOT `companion/public/` (`cars/*.glb` and `rarri.glb`): 7,800 to 15,000 triangles each, with four separate wheels. Checked 2026-12-23.
+- Ten finished cars as GLB files in JERRY's repo, `companion/public/` (`cars/*.glb` and `rarri.glb`): 7,800 to 15,000 triangles each, with four separate wheels. Checked 2026-12-23.
 - RTX 4070 (12 GB), Ryzen 7 7800X3D, 32 GB RAM, about 600 GB free.
 - Two earlier garage projects: `apex-garage` (Three.js and Spring Boot) and the Garage Simulator repo.
-- Community college for AI engineering starts fall 2027, so ML depth counts.
 
 ## Recommended: a racing game whose drivers learn
 
@@ -48,4 +45,4 @@ A plain car configurator was left out: many exist, and `apex-garage` already cov
 - Real car names and badges are a licensing question if a game is ever sold. Use invented names and badges for a public release.
 
 ## Sources
-Linked in the text above, read as search summaries and GitHub pages.
+Linked in the text above, read 2026-12-23 as search summaries and GitHub pages.

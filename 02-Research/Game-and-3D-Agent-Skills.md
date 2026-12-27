@@ -9,7 +9,7 @@
 ## Answer first
 Take four: `game-loop`, `game-visuals` and `game-feel` from the gamedev-skills pack, and `game-glossary` from xqcstack. Build our own `yoink` for matching a 3D reference. xQc made no game design or modeling skill that could be found; the methods below are what can be copied.
 
-**Status:** nothing installed or built yet. Waiting for Mason's yes.
+**Status:** nothing installed or built yet. Waiting for Mason's yes. Since then a pack of Unity skills went in on 2026-12-26. Its `craft-game-floors` covers the game loop, look and feel too, so compare it with these four before adding them.
 
 ## Ready-made game skills worth taking
 Read, not run or installed. Stars read 2026-12-26.

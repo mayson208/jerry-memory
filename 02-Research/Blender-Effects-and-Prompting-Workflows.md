@@ -3,7 +3,7 @@
 **Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Mapping how visual effects are built across Blender's four procedural subsystems and how to prompt LLMs (`bpy` scripts or Blender MCP) using exact node/socket vocabulary without version-drift hallucinations.
-**Related:** [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]] · [[MCP-Tool-Design-and-Query-Formulation]]
+**Related:** [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]]
 **Asked as:** particle effects in Blender · geometry nodes · water splash effect · come out of the water · VFX in Blender · smoke and fire · puddle effect
 
 ---
@@ -77,7 +77,6 @@ Worked for a whole shop corner, built and baked by one script in about 80 second
   - Blender Python API Docs (`docs.blender.org/api/current/`) — `bpy.types.NodeTreeInterface`, `bpy.types.ShaderNodeBsdfPrincipled`, `bpy.types.CompositorNodeGlare`.
   - Blender Release Notes (`developer.blender.org/docs/release_notes/`) — *4.0 Python API & Shading (Principled BSDF v2, Node Tree Interface)*, *4.2 EEVEE Next & Viewport Compositor*, *5.0 Python API (`compositing_node_group` removal of `Scene.node_tree`)*.
   - Blender MCP ecosystem — Siddharth Ahuja's `ahujasid/blender-mcp` (GitHub) & `mcp-for-blender` architecture docs.
-- Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]].
 
 ## How This Applies to Mason's Projects
 - **JERRY HUD / Animated Assistant Visuals:** The *Sci-Fi Hologram / HUD Orb* recipe (`Layer Weight` rim + 4D `Noise` displacement + `FOG_GLOW` glare on a transparent film background) is the standard pipeline for rendering reactive AI-assistant orb loops (idle, listening, speaking states) that drop cleanly into a frameless dark PyQt5 overlay.

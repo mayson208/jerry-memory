@@ -15,7 +15,7 @@
 | [[#Vehicles: general]] | 5 | Car workflow, styles, paint, engine sounds |
 | [[#Vehicles: one car each]] | 14 | Sizes, lamps, sound and details per car |
 | [[#ASCII & drawing in code]] | 9 | Letter art, edges, glow, motion, people |
-| [[#Retrieval, memory & tokens]] | 5 | Search, false answers, caching, MCP tools |
+| [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
 | [[#Windows & desktop apps]] | 2 | Changing how Windows looks, web pages as apps |
 | [[#Ideas researched]] | 1 | What to build next |
@@ -23,7 +23,7 @@
 ## Agent skills & Claude Code
 - [[Game-and-3D-Agent-Skills]] — game design and 3D modeling skills to install for Claude Code or Codex: game-loop, game-visuals, game-feel, glossary; how xQc builds games and models with Tripo and Blender; plan for our own yoink
 - [[xQc-Vibe-Coding-Skills]] — the skills xQc made on vibe coding streams (yoink, observe, enhance, hypercook, sweatshop, zerg, swarm), hill climb loop with a fresh auditor, which to copy
-- [[Agent-Skills-Shortlist]] — popular and past-week agent skills, audits, and which ones fit JERRYBOT and Blender
+- [[Agent-Skills-Shortlist]] — which public agent skills are installed, their safety audits, what was skipped, and whether skills help
 - [[Claude-Code-Local-Research-Lookup]] — how the jerry-brain skill and its UserPromptSubmit hook work, install and token budget
 
 ## Movement shooter: engine, moves & maps
@@ -82,10 +82,7 @@
 - [[ASCII-UI-Filters-and-Professional-Looks]] — studio-grade ASCII UI filters, look presets and micro-controls: dual-ink neon, P31 CRT phosphor, Rutt-Etra oscilloscope trace, structural code-weave typography, and two-tone Risograph ink print with zero backdrop pixels
 
 ## Retrieval, memory & tokens
-- [[Hybrid-Search-BM25-vs-RRF]] — why keyword search beat equal-weight fusion with vector search and embeddings; weighted RRF and rerank
-- [[RAG-Abstention-and-False-Hits]] — a chatbot that makes things up when the notes hold no answer: hallucination, off-topic and unanswerable questions, saying "I don't know"
-- [[Token-Budgeted-Context-Packing]] — fit more context into fewer tokens; lost in the middle, score-cliff cutoffs, chars/4 drift on code
-- [[MCP-Tool-Design-and-Query-Formulation]] — MCP server tool descriptions, tool schema cost, how LLMs write search queries
+- [[Hybrid-Search-BM25-vs-RRF]] — keyword search against embeddings and hybrid search, measured on this vault; reranking, false answers and saying "I don't know", saving tokens
 - [[Claude-Prompt-Caching-and-Context-Layering]] — prompt caching with the Claude API: prefix order, cost math, cache-busting bugs
 
 ## Professional AI prompts
