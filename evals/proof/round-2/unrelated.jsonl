@@ -1,0 +1,60 @@
+{"message": "what's the difference between a tuple and a namedtuple, and when would I bother with a dataclass instead"}
+{"message": "My Go program deadlocks when I close a channel from the receiver side. Who is supposed to close channels, and why?"}
+{"message": "how do I reverse a linked list in place, iteratively"}
+{"message": "Explain the CAP theorem with a concrete example, like a shopping cart service split across two data centers that lose their connection to each other."}
+{"message": "Write a TypeScript type that makes every property of an object optional except 'id'."}
+{"message": "I'm making sourdough for the first time and my starter smells like nail polish remover. Is it dead or just hungry?"}
+{"message": "my houseplant leaves are going yellow at the edges, I water it once a week, what am I doing wrong"}
+{"message": "How does a B-tree index differ from a hash index in Postgres, and when would I want the hash one?"}
+{"message": "write a haiku about off-by-one errors"}
+{"message": "Rust borrow checker says \"cannot borrow `v` as mutable because it is also borrowed as immutable\" when I push to a Vec while iterating over it. What's the idiomatic fix?"}
+{"message": "how do small teams actually choose between REST and GraphQL"}
+{"message": "Write a C function that counts the set bits in a 32-bit integer, then show the Brian Kernighan trick and explain why it's faster."}
+{"message": "I want five cheap weeknight dinners that reheat well for lunch the next day. Give me rough prep times too."}
+{"message": "what's a monad. please no burrito analogies"}
+{"message": "Explain the Node.js event loop, microtasks vs macrotasks, then predict the output order of a snippet that mixes setTimeout, Promise.resolve().then, and process.nextTick."}
+{"message": "kotlin coroutines vs java virtual threads, what's the actual practical difference"}
+{"message": "Write a short toast for my brother's wedding. He's an engineer, and it should be under two minutes and a little funny but not embarrassing."}
+{"message": "how do I make vim use spaces instead of tabs"}
+{"message": "Explain two's complement and why -1 is all ones in binary."}
+{"message": "My C++ program segfaults only in release builds, never in debug. Where do I even begin?"}
+{"message": "Write a Makefile for a small C project with src/ and include/ folders, a separate build/ directory for object files, and a clean target."}
+{"message": "mutex vs semaphore, what's the difference"}
+{"message": "I'm moving apartments next month. Give me a checklist grouped by how many weeks before the move each thing should happen."}
+{"message": "Implement an LRU cache in Python without functools.lru_cache. get and put both need to be O(1). Explain the data structures you picked."}
+{"message": "is tabs vs spaces still a real debate or did everyone just pick spaces"}
+{"message": "How does consistent hashing work, and why do distributed caches use it instead of plain modulo hashing?"}
+{"message": "Explain Dijkstra's algorithm step by step and why it breaks with negative edge weights."}
+{"message": "Write a bash script that gzips every .log file in a folder that's older than 7 days and skips files that are already compressed."}
+{"message": "how do I bring up the dishes situation with my roommate without it turning into a fight"}
+{"message": "What's the difference between unit, integration, and end-to-end tests, and roughly what mix should a small backend project aim for?"}
+{"message": "why does 0.1 + 0.2 not equal 0.3 in basically every language"}
+{"message": "Help me name a variable that holds the number of retries left before we give up. retriesLeft feels off for some reason."}
+{"message": "Write a Haskell function that groups consecutive equal elements of a list without using group from Data.List."}
+{"message": "Shallow copy vs deep copy in Python. When does it actually bite you?"}
+{"message": "tips for staying focused working from home when the upstairs neighbor is always stomping around"}
+{"message": "Explain closures in JavaScript with a counter example, then show the classic var-in-a-for-loop bug and how let fixes it."}
+{"message": "My Kubernetes pod keeps going into CrashLoopBackOff. What commands should I run, in order, to find out why?"}
+{"message": "how does a bloom filter work and when is a false positive ok"}
+{"message": "regex to pull just the version number out of strings like 'v2.13.0-beta.4'"}
+{"message": "I'm writing a short story about a lighthouse keeper. Can you give me honest feedback on this opening line: 'The light had not failed in forty years, and tonight it would.'"}
+{"message": "inner join vs left join, show me with two tiny tables"}
+{"message": "Explain the SOLID principles with one bad and one fixed code example for each. Python is fine."}
+{"message": "how long should I steep green tea? mine always comes out bitter"}
+{"message": "Write a Python generator that yields chunks of n items from any iterable, including the last partial chunk, and doesn't load the whole thing into memory."}
+{"message": "How are hash collisions handled with open addressing vs chaining, and what are the tradeoffs?"}
+{"message": "My Terraform plan wants to destroy and recreate a resource when all I changed was a tag. Why would that happen?"}
+{"message": "what does const actually guarantee in javascript compared to Object.freeze"}
+{"message": "I have an interview Thursday for a junior backend role. Give me five likely light system design questions and how to approach each one."}
+{"message": "Explain the difference between concurrency and parallelism in one paragraph."}
+{"message": "convert this callback-style function to async/await: function getUser(id, cb) { db.find(id, (err, user) => { if (err) return cb(err); cb(null, user); }); }"}
+{"message": "How do I write a bug report for an open source project that maintainers won't just ignore?"}
+{"message": "what is tail call optimization and why doesn't python have it"}
+{"message": "Write a C# LINQ query that groups orders by customer and returns the top 3 customers by total spend."}
+{"message": "is 6 hours of sleep actually fine if I feel ok, or am I fooling myself"}
+{"message": "What does a memory leak look like in a garbage-collected language like Java or JS? I thought the GC prevented those."}
+{"message": "Give me a way to remember the OSI layers that isn't the pizza one."}
+{"message": "Write a function that merges overlapping intervals, e.g. [[1,3],[2,6],[8,10]] -> [[1,6],[8,10]], and explain why sorting first matters."}
+{"message": "why does my excel VLOOKUP return #N/A when I can literally see the value in the column"}
+{"message": "Explain semantic versioning and how to decide whether a change counts as breaking."}
+{"message": "My dog barks at every delivery truck that goes by. Any training tips that don't involve yelling at him?"}

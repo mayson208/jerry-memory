@@ -42,7 +42,8 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
   (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Mason, 2026-12-23).
 
 - Memory upgrade (2026-12-27): hooks hand over note summaries (messages and web searches), 36/40 right, 20/20 silent, 0% dead ends. 36/40 is too kind: the phrases were written after those messages.
-- Proof test (2026-12-27, `evals/proof/`, script `scripts/prove_brain.py`): facts right 54% without memory, 84% old, 90% new. New against old: no difference shown in answers, cost or time, and it finds fewer notes on fresh questions (64 against 80 of 178), see B-13.
+- Proof test (2026-12-27, `evals/proof/`, script `scripts/prove_brain.py`): facts right 54% without memory, 84% old, 90% new. New against old: no difference shown in answers, cost or time, and it finds fewer notes on fresh questions (64 against 80 of 178).
+- Search fixed and tested on new questions (round 2, `evals/proof/round-2/`): facts right 78% old, 92% new (proven); right note 51 old, 111 new of 178; cost and time the same. Released as v0.2.0, notes in `docs/PATCH-NOTES.md`. Weak spot: casual questions, B-14.
   Score: `scripts/score_brain.py --test` (needs the private messages on this PC). On/off/back: `scripts/install_brain.py`.
   Compare: `scripts/compare_brain.py` (uses allowance). Results and what failed: `docs/ROADMAP.md`.
 - Skills (2026-12-27): `realistic-mechanical-models`, `lived-in-game-maps` (on trial), `movement-that-feels-good`, in `skills/`, installed in

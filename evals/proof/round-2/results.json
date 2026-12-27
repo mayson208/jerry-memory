@@ -1,0 +1,115 @@
+{
+ "found": {
+  "precise": {
+   "questions": 89,
+   "before": 39,
+   "after": 85,
+   "gained": 46,
+   "lost": 0,
+   "p": 2.842170943040401e-14,
+   "first": 37
+  },
+  "everyday": {
+   "questions": 89,
+   "before": 12,
+   "after": 26,
+   "gained": 16,
+   "lost": 2,
+   "p": 0.001312255859375,
+   "first": 15
+  },
+  "unrelated": {
+   "questions": 60,
+   "before": 59,
+   "after": 60,
+   "gained": 1,
+   "lost": 0,
+   "p": 1.0,
+   "first": 60
+  },
+  "ms_before": 27.5,
+  "ms_first": 17.2,
+  "ms_after": 33.4
+ },
+ "answers": {
+  "before -> after": {
+   "facts": {
+    "old": 3.1,
+    "new": 3.6667,
+    "difference": 0.5667,
+    "low": 0.1667,
+    "high": 1.0167,
+    "p": 0.01485,
+    "new_higher": 13,
+    "same": 15,
+    "new_lower": 2
+   },
+   "cost": {
+    "old": 0.0949,
+    "new": 0.0957,
+    "difference": 0.0009,
+    "low": -0.012,
+    "high": 0.0131,
+    "p": 0.89356,
+    "new_higher": 18,
+    "same": 0,
+    "new_lower": 12
+   },
+   "seconds": {
+    "old": 10.725,
+    "new": 9.9933,
+    "difference": -0.7317,
+    "low": -1.9117,
+    "high": 0.4217,
+    "p": 0.24134,
+    "new_higher": 13,
+    "same": 0,
+    "new_lower": 17
+   },
+   "tokens": {
+    "old": 62697.0833,
+    "new": 61965.3667,
+    "difference": -731.7167,
+    "low": -11593.15,
+    "high": 9464.2333,
+    "p": 0.89351,
+    "new_higher": 21,
+    "same": 0,
+    "new_lower": 9
+   },
+   "steps": {
+    "old": 2.95,
+    "new": 2.7167,
+    "difference": -0.2333,
+    "low": -0.8167,
+    "high": 0.35,
+    "p": 0.47663,
+    "new_higher": 12,
+    "same": 6,
+    "new_lower": 12
+   },
+   "searches": {
+    "old": 0.1,
+    "new": 0.05,
+    "difference": -0.05,
+    "low": -0.15,
+    "high": 0.0167,
+    "p": 0.50107,
+    "new_higher": 1,
+    "same": 26,
+    "new_lower": 3
+   },
+   "wrong": {
+    "old": 0.1667,
+    "new": 0.1,
+    "difference": -0.0667,
+    "low": -0.15,
+    "high": 0.0,
+    "p": 0.25159,
+    "new_higher": 0,
+    "same": 27,
+    "new_lower": 3
+   }
+  }
+ }
+}

@@ -12,5 +12,6 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-09] Make `memory_loader.py` use the engine — it must not change for now.
 - [B-10] Done 2026-12-27: lookups hand over summaries, and the six changes after it. Results: `docs/ROADMAP.md`.
 - [B-11] Done 2026-12-27: `evals/proof/`. Memory against none: better answers. New against old: no difference shown.
-- [B-13] Suggestions miss fresh questions: right note 64/178, old version 80/178 (`evals/proof/results.json`). Idea: when no "Asked as" phrase fits, fall back on the old text search and hand over that note's summary. Score it on newly written questions, not on these.
+- [B-13] Done 2026-12-27: the search weighs the whole note text, 111/178 on new questions (old memory 51), `evals/proof/round-2/`.
+- [B-14] Casual questions that share few words with a note: right note 26/89. Idea: more "Asked as" phrases, or matching by meaning. Needs new questions to score.
 - [B-12] The four missed messages (three about the 3D cat) — left alone so the score is not tuned to its own test.
