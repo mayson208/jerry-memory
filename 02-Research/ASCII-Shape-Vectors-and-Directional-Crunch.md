@@ -10,11 +10,11 @@ Measure how full each letter is in six overlapping circles (two columns, three r
 
 ## How (Alex Harri)
 1. **Six circles:** left ones a little lower, right ones a little higher, and large enough to cover the gaps. Divide by the highest value in each position over the whole alphabet.
-2. **Contrast inside the cell:** divide the six numbers by their own maximum, raise to a power, multiply back. Dark parts fall away, the brightest stays.
-3. **Contrast with the neighbours:** ten more circles just outside the cell. For each inner circle take the brightest nearby outer one, and do step 2 with that as the maximum. A cell that only touches a bright shape then becomes empty instead of a stray dot.
+2. **Contrast inside the cell:** divide the six numbers by their own maximum, raise to a power, multiply back. Dark parts fall away, the brightest stays, so a half-lit cell gets a corner letter and not a mushy `+` or `#`. Subtracting the average (`tone + (L - mean) * sharp`) lifts the dark half and does the opposite.
+3. **Contrast with the neighbours:** ten more circles just outside the cell. For each inner circle take the brightest nearby outer one, and do step 2 with that as the maximum. A cell that only touches a bright shape then becomes empty instead of showing little dots around the edges.
 4. **Speed:** round each number to 5 bits, pack all six into one 30-bit key and remember the answer. Collecting the samples was the slow part, so that moved to the graphics card.
 
-With 3 bits per number there are 8^6 = 262,144 keys, exactly a 512 x 512 texture, so the graphics card can look the letter up in one read. That is arithmetic, not something we built: Asciimuse dropped it because its other looks were already fast enough.
+With 3 bits per number there are 8^6 = 262,144 keys, exactly a 512 x 512 texture, so the shader can look the letter up in one read instead of looping over 95 glyphs. That is arithmetic, not something we built: Asciimuse dropped it because its other looks were already fast enough.
 
 ## Asciimuse's own version
 The looks other than `glow` compare a 4 x 8 grid per cell with every letter, add a small penalty for wrong overall weight, and keep the old letter unless the new one is clearly better (`hold` 0.012), which stops flicker.

@@ -14,6 +14,10 @@ For letters that turn or grow, draw the font once at 32 x 64 pixels per letter: 
 - Push the colour, not only the light: 1.30 times more saturated, then mix toward white only for the very brightest (up to 55 percent) and for lines (22 percent inside, 42 percent on outlines).
 - Fiery things turn pale fast, because edge, light and glow add up. Keep their sum under about .6 and end the colours in gold, not cream.
 
+**Colors go wrong:** a strong blue multiplied by 2.5 clips and turns cyan. Mix the brightest strokes toward white instead of multiplying.
+**Rows of text blur together:** the glow is too wide. Keep most of it within a few pixels and let the wide, smaller mip levels count little.
+**Thin letters flicker or drop out:** at 3 x 6 pixels per cell a slash or dot is thinner than a pixel. Use fewer letters, or make thin strokes slightly heavier at that size.
+
 ## Distance-field letters (known, not needed so far)
 Worth it only if letters must stay sharp at very different sizes from one picture. A single-channel field rounds corners; the three-channel kind (MSDF) keeps them.
 

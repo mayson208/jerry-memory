@@ -21,6 +21,17 @@ Cover a 3D shape with points, keep the nearest one per letter cell, and turn its
 
 How a whole piece is built, with every lesson from the eleven pieces, stands in Asciimuse itself: `docs/RECIPE.md`.
 
+## When it looks wrong
+| What you see | Usual cause and fix |
+|---|---|
+| Petals or walls melt into one blob or mush, and nothing looks in front | No line where depth bends, no dark gap on the farther part |
+| TV static, a wall of noise, every material the same texture | Too many steps of light and one set of characters for everything: five steps, own letters per material |
+| Letters crawl, swim or flicker while the model spins | No hold on the old letter, or random letters chosen by time |
+| Letters look painted on glass while the model slides behind | A fixed grid does that. Lay letters on the body instead |
+| Random holes | Too few points |
+| Letters blurry when small or turning | Font picture too small: 32 x 64 per letter |
+| Black turns grey, colors wash out | Faint glow not cut off, light pushed instead of color |
+
 ## What we tried in Asciimuse (2026-12-24)
 | Idea | Result |
 |---|---|
@@ -47,7 +58,7 @@ How a whole piece is built, with every lesson from the eleven pieces, stands in 
 | Golden koi | @pythonwsumy | pygame at 60 fps, letters lie along the body, not in a grid |
 | Crimson eye | @noahs.tech0 | OpenCV webcam, the palm steers the gaze (hand tracker is a guess) |
 
-First lessons to run: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (letters, donut, heart, Jerry). Too few points leave holes that look like stray outlines, so raise the point count first. Draw each letter and colour once and reuse it.
+First lessons to run: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (letters, donut, heart, Jerry). Too few points leave holes that look like stray outlines, so raise the point count first. If pygame gets slow, draw each letter and color once and reuse the picture.
 
 ## Sources
 - Our own tests: Asciimuse `docs/decisions/0004` and `0005`, checked against `src/asciimuse/engine/` on 2026-12-27

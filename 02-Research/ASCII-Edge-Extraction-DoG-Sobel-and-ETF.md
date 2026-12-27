@@ -26,7 +26,9 @@ float angle = .5 * atan(2.*j.y, j.x-j.z);
 ```
 
 - Fold the angle to 0 to 90 degrees: above 1.33 rad is `|`, below 0.46 rad is `_`, `-` or `~` by height, the rest is `/` or `\`.
-- In a cell twice as high as wide, the slash of the font stands at about 63 degrees, not 45.
+- In a cell twice as high as wide, the slash of the font stands at about 63 degrees, not 45. With 45, slashes come out at the wrong angles.
+
+Lines vanish when an edge is only looked for against the empty background: overlapping petals at nearly the same depth fill the whole cell, so nothing is found.
 
 ## Limits that were needed
 Without them lines scratched soft folds, bit into neon signs and cut words. A line inside a shape is drawn only when all of this holds:

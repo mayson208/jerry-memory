@@ -4,7 +4,7 @@
 **Researched:** 2026-12-27
 **Why:** One place for the Roblox facts that are easy to get wrong, so a prompt or a script starts from the real limits.
 **Related:** [[High-Specificity-Prompting-Keywords]] · [[Movement-Code-and-Testing]]
-**Asked as:** Roblox game design · make a Roblox game · Roblox prompts for Studio Assistant · save player data in Roblox · Roblox tycoon or obby · sell game passes and developer products · stop exploiters in Roblox · Roblox game on phones
+**Asked as:** Roblox · Studio Assistant · save player data · game passes and developer products · stop exploiters
 
 ---
 
@@ -63,6 +63,19 @@ No Roblox game has been built from this note yet. The facts come from Roblox's o
 - `LogOnboardingFunnelStepEvent` is for the first session, once per player. `LogFunnelStepEvent` is for things that repeat, like a shop, and needs a session ID per try.
 - Skipping a step marks the earlier ones as done, so log the steps in order or the numbers lie.
 - Limits: 10 funnels, 100 steps each, 10 currencies, 3 custom fields, `120 + 20 × players online` events per minute.
+
+## When something goes wrong
+| What you see | Look here first |
+|---|---|
+| Progress reset to zero after joining | A failed read was treated as a new player. Stop, try again, and do not save over it |
+| Paid or counted twice, also after a cancelled purchase | Count only in `ProcessReceipt`, and skip a `PurchaseId` you already stored |
+| Free laps by driving back and forth over the finish line | The server counts a lap only after every checkpoint in order |
+| Quest arrow breaks after driving far away and back | The target streamed out. Keep the progress on the server and find the model again |
+| Shop NPC stuck in a doorway | `Path.Blocked` fired and nobody computed a new path |
+| Old traps or a second payout in the next round | Things of the last round were not removed. Put each round in one folder and delete it |
+| A co-op mission hangs when one player quits | Listen to `PlayerRemoving` and free what that player held |
+| Lag in a busy town, though the phone preview looks fine | The preview runs on the PC. Measure on a real phone with the MicroProfiler, before and after |
+| Players leave in the first minutes | An onboarding funnel shows at which step they quit |
 
 ## Asking Studio Assistant
 

@@ -13,6 +13,8 @@ Against flicker, let each cell keep its old letter until the light has moved cle
 - Lines get two limits: harder to appear than to stay (for example 3.4 and 2.6 of line strength).
 - Pick random letters from the cell or from the thing itself, never from time.
 
+Letters that look painted on the glass while the model slides behind them (the "shower-door effect") come from choosing letters by screen position. Letters laid on the body, below, do not do it. Reading the old letter at the place where the surface was one frame ago also works, but was not worth it here.
+
 ## Letters on a body
 - Place letters on the surface and turn each one along the body or the wind.
 - Bend only the spine and let every letter blend between its two nearest pieces. Hung on one piece, bends tear into stripes.
@@ -22,7 +24,7 @@ Against flicker, let each cell keep its old letter until the light has moved cle
 
 ## Clips into letters (plan, nothing tested)
 Fight clips come after version 1 of Asciimuse. Its own plan is `docs/PLAN.md`, part 5. Order of steps:
-1. Smooth colour areas but keep outlines (bilateral filter), so compression noise does not boil.
+1. Smooth colour areas but keep outlines (bilateral filter), so the background stops crawling. Push dark backgrounds to black and make the characters more colorful, so fighters do not disappear into it.
 2. Take the drawn lines with the video method in [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]].
 3. Move the old letters along with the picture (optical flow, for example Farneback in OpenCV) before comparing.
 4. Add our own effects on the hits: impact frame, slash, ring, sparks.

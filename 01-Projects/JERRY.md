@@ -1,6 +1,5 @@
 # JERRY
 
-**Status:** 🟢 Active. A cat who lives in his room on Mason's desktop
 **Repo:** https://github.com/mayson208/JERRYBOT
 **Local:** `C:\Users\Rachel\Desktop\Coding\jerry`
 
@@ -27,9 +26,8 @@ Everything below describes the first version. The code is still in the repo, but
 clone a friend's voice was dropped on 2026-12-21.
 
 ## What It Was
-JERRY is Mason's personal AI desktop assistant. Named after their friend Jerry — an offhand naming choice early on, not a deep tie to the person; a rename is on the table eventually. Voice-controlled, always-on HUD companion.
-
----
+A voice-controlled desktop assistant with an orb window. It opened apps and games, set timers and volume, and answered out
+loud. It was never tested end to end: the keys and a voice were still missing.
 
 ## Tech Stack
 
@@ -43,8 +41,6 @@ JERRY is Mason's personal AI desktop assistant. Named after their friend Jerry �
 | Text-to-Speech | ElevenLabs (fallback: Windows SAPI via pyttsx3) |
 | PC Control | pyautogui, pycaw |
 
----
-
 ## Architecture
 
 | File | Role |
@@ -56,24 +52,17 @@ JERRY is Mason's personal AI desktop assistant. Named after their friend Jerry �
 | `controller.py` | PC actions: apps, games, volume, timer, screenshots, history |
 | `config.py` | All settings loaded from `.env` with sensible defaults |
 
----
-
 ## What It Can Do (Current Features)
 
-- **Open apps** — Chrome, Spotify, Discord, File Explorer, Notepad, etc.
-- **Launch games** — Steam, Ubisoft, Epic, EA — searches by name across all launchers
-- **Search the web** — opens Google in default browser
-- **Take screenshots** — saves timestamped PNG to Desktop
-- **Tell time/date** — natural language response
-- **Control volume** — set, raise, lower, mute individual apps (e.g. "lower Spotify")
-- **Set timers** — "Set a 10 minute timer" → fires callback when done
-- **Command history** — recalls last 20 commands this session
-- **Save conversation** — exports full chat to timestamped .txt on Desktop
-- **Memory summarization** — compresses old messages to save tokens while preserving context
-- **Speak without keys** — falls back to Windows SAPI voice when ElevenLabs isn't configured
-- **Custom wake word** — auto-loads `hey_jerry.ppn` if present; falls back to "bumblebee"
+- Open apps, launch games (Steam, Ubisoft, Epic, EA), search the web, tell the time
+- Set, raise, lower or mute the volume of single apps, and set timers
+- Take screenshots, recall the last 20 commands, and save the conversation as a .txt on the desktop
+- Shorten old messages to save tokens; speak with the Windows voice when ElevenLabs is not set up
 
----
+## UI Design
+
+- A glowing orb whose color shows the state: blue (idle), cyan (listening), orange (thinking), green (speaking)
+- An always-on-top pill in the bottom-right corner, the conversation as text, and a "Clear Memory" button
 
 ## Configuration (`.env`)
 
@@ -94,45 +83,6 @@ SAMPLE_RATE=16000
 RECORD_SECONDS=8
 SILENCE_THRESHOLD=500
 ```
-
----
-
-## UI Design
-
-- Animated glowing orb — state-coded: blue (idle) → cyan (listening) → orange (thinking) → green (speaking)
-- Always-on-top HUD pill in bottom-right corner
-- Real-time conversation transcript
-- "Clear Memory" button
-
----
-
-## Progress Checklist
-
-- [x] Full scaffold built
-- [x] Pushed to GitHub (https://github.com/mayson208/JERRYBOT)
-- [x] CLAUDE.md added
-- [x] Command history + timer system
-- [x] Conversation export + memory summarization
-- [x] All settings .env-overridable
-- [x] Windows SAPI fallback TTS (works without ElevenLabs keys)
-- [x] hey_jerry.ppn auto-load system
-- [x] requirements.txt organized with version pins + pyttsx3
-- [ ] API keys filled in `.env`
-- [ ] TTS voice chosen → `ELEVENLABS_VOICE_ID` updated
-- [ ] hey_jerry.ppn downloaded from console.picovoice.ai
-- [ ] Full pipeline tested end-to-end
-
----
-
-## Next Steps
-
-1. Fill in `.env` with real API keys (Anthropic, ElevenLabs, Porcupine)
-2. Pick a TTS voice → see [[04-Ideas/Jerry-Voice-Clone]]
-3. Download `hey_jerry.ppn` from console.picovoice.ai → place in project root
-4. Run `pip install -r requirements.txt` → `python main.py`
-5. Test full pipeline: wake word → STT → Claude → ElevenLabs → UI response
-
----
 
 ## Related
 

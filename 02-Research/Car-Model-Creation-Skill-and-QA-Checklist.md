@@ -4,7 +4,7 @@
 **Researched:** 2026-12-27
 **Why:** Looking at renders to find faults costs thousands of tokens per try. A script finds most of them in about a second.
 **Related:** [[Retro-JDM-Style-Car-Modeling-Design]] · [[Blender-Model-QA-and-Polish-Prompting]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]]
-**Asked as:** start car modeling · make a car model · our own car model · model a car in Blender · cars look like real life · car-model-creation · accurate car model
+**Asked as:** start car modeling · make a car model · our own car model · model a car in Blender · cars look like real life · car-model-creation · accurate car model · car wheels spin · car side profile
 
 ---
 
@@ -22,6 +22,10 @@ Use the `/car-model-creation` skill: build the stock car first, then add mods on
 | Materials | Scale 1, image files present, bump 0.065 or less, textures fixed to the wheel | Patterns that swim while the wheel turns |
 
 Add `--require-rotatable-wheels` for anything that drives. A car joined into one object for a still picture does not need it.
+
+**Side profile without rendering:** the script casts 120 x 48 rays from the side and compares the shape with a side-view reference photo. An overlap (IoU) of 0.88 passes. It is also given for the front, the cabin and the rear, so you see which third looks off.
+
+**Wheels fly around the car, or the brakes turn with them:** the wheel's origin is not in its hub. Put each wheel on its own empty at the hub center, hang the calipers on the body, and tie the tire and rim texture to the wheel object, or the pattern slides while it turns.
 
 ## Results on Mason's PC (Blender 5.3)
 - Test car with turning wheels: 14 of 14 checks, about 1.0 s.

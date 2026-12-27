@@ -43,7 +43,7 @@ Figures from search summaries, not a full read of the papers.
 - [Audit of 98,380 skills](https://arxiv.org/abs/2602.06547): 157 confirmed harmful.
 
 ## Rules for adding one
-- Copy only the skills you chose, not the whole pack, and write down the commit.
+- Copy only the few skills you chose, not the whole pack, and write down the commit, so they do not change on you later.
 - Read the text and any script in it for network and shell calls first.
 - Try one real task with and without it. Remove it if there is no clear difference.
 

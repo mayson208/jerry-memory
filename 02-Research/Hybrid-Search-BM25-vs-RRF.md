@@ -37,6 +37,7 @@ For a small vault full of exact names, start with plain keyword search (BM25). O
 - **Subject not in the notes at all:** a lowest score works. The right number moves when the vault grows, so check it again.
 - **Subject is there, the fact is not:** no score works. One such question scored +5.68 in the re-sorting model, inside the range of the good ones (−8.3 to +6.8, ADR-0013).
 - What helps: tell the AI in the tool's description that these are the closest matches, not confirmed answers.
+- A separate checking model (NLI entailment) is not the way: it judges whether one statement follows from another, and a question is not a statement. The AI that reads the chunks can decide it, and costs nothing extra.
 - Score the two apart: did the search stay silent, and did the AI admit it?
 
 ## Fewer tokens
@@ -44,8 +45,8 @@ For a small vault full of exact names, start with plain keyword search (BM25). O
 - Stop early. If the first passage answers it, four more are noise that stays in the chat for every later message.
 - At most two passages per note, or one long note fills the whole budget (ADR-0007).
 - Put the headings in front of a passage (`Note > Part > Point`). It costs 10 to 20 tokens and stops a "rejected" list from being read as a plan.
-- `characters / 4` is fine for plain text and too low for tables, paths and code. Leave 20 to 30% spare. That share is an estimate, not measured here.
-- Models read the start and the end of a long text better than the middle ("Lost in the Middle").
+- Counting tokens as `ceil(len(text) / 4)` is fine for plain text and too low for tables, paths and code. Leave 20 to 30% spare. That share is an estimate, not measured here.
+- Models read the start and the end of a long text better than the middle ("Lost in the Middle"). With 10 to 20 chunks, put the best ones first and last.
 
 ## Sources
 

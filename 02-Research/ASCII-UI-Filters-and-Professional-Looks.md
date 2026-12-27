@@ -20,9 +20,12 @@ A look is a set of values used while letters are chosen and drawn, not a tint on
 ## Facts for making them more real
 - **Green screen:** the usual phosphor (P31, zinc sulfide with copper) peaks at 531 nm and fades within 0.01 to 1 ms, so long trails are artistic, not real.
 - Scan lines should close where the light is strong. Darkening everything evenly makes highlights dull.
-- **Wave lines (Rutt/Etra):** this old video device bent the beam of the screen by the brightness of the picture. In letters: lift each row by its light. Not built.
+- **Wave lines (Rutt/Etra):** this old video device bent the beam of the screen by the brightness of the picture. In letters: move each glyph up by its brightness, for grid letters and free letters alike, dim blue in the valleys and near white on the ridges. It gives the old wavy oscilloscope lines, without a backdrop image. Not built.
 - **Print:** paper is the light. Turn the light around before choosing letters.
 - **Words:** keep outlines as lines and put words only inside. If a space falls on a bright spot, use the next letter, or it looks like a hole.
+
+## Sliders for a look (idea, not built)
+Beside the preset buttons: `tone` (contrast and steps of light), `glow` (or ink weight) and `edge` (line strength), each 0 to 100 with 50 as the look's own value, and one key that sets all three back to 50.
 
 ## Ideas on the list, not picked
 Outlines in their own colour over a flat body (to try first), three to five flat colours, dim echo lines outside the body, bent rows as a look. Per look: steps of light, line strength, letter weight, invert. They stand in Asciimuse's `docs/BACKLOG.md`.

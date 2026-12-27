@@ -57,7 +57,7 @@ Add a glowing material on the bulb or cover, **in the same color as the light** 
 ## Unity 6.7 with URP: what matters
 - **Fixtures from Blender, lights from Unity.** FBX can carry lights, but an area light came back as a point light when read back into Blender [tested]. Add an empty named `LIGHT_lamp` at the bulb, and place the Unity light there.
 - **Make each fixture a prefab:** model, glow material and lights together. Then glow and light always match, and one change fixes every copy.
-- **A glowing material does not light characters by itself.** Its light has to be baked, only static objects receive that directly, and moving ones need probes [read, page for Unity's older renderer].
+- **A glowing material does not light characters by itself:** the lamp model glows, but someone walking under it stays dark. Its light has to be baked, only static objects receive that directly, and moving ones need probes [read, page for Unity's older renderer].
 - **Many lights are fine.** With Forward+, there is no limit per object and about 256 per camera on a PC [read]. The shooter already uses Forward+ [tested: read from its settings].
 - **Keep each light's range short.** Hundreds can work if most reach only a small area [read, BeamNG's engine].
 - **Shadows cost more than lights.** Use them on a few lamps where fighters cast a shadow, and turn them off on fill, glow and sign lights. The shooter's extra lights share one 2048 shadow picture [tested]. A point light needs six views of it, a spot light one [JERRY's knowledge, not looked up].

@@ -27,7 +27,8 @@ Short and very wide at the back, with a roof that has two humps, a hood that wra
 - Layers: turbo whistle at 2.5 to 9.5 kHz, weak pops on lift-off when stock.
 
 ## What makes it a Supra
-- No seam on top of the fender: the hood is one shell that ends above the wheel arch.
+- No seam on top of the fender: the hood is one shell that wraps over the front wheels and ends above the arch. A hood line cut on top of the fender breaks the reflections at the front.
+- Light it with two long strips above, one along each hump of the roof, and a soft strip from each side. With one flat light the render looks flat.
 - Six small lamps per headlight under a hooked light strip.
 - A small square lamp low in the middle of the rear, like a Formula 1 rain light.
 - Two 100 mm pipes, red front calipers.

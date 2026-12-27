@@ -101,7 +101,7 @@ Matches three of the breakdowns [read]: big shapes, then medium, then small.
   - Distribution Method: Poisson disk, with a Minimum Distance about the size of the item
   - Randomize on: full turn around Z, small tilt, small scale change
   - Pick Instance on, with a Collection of 4 to 8 versions
-  - **Distribution Mask or Image Mask:** paint where trash collects. This matters most: an even spread is the giveaway.
+  - **Distribution Mask or Image Mask:** paint where trash collects. This matters most: trash sprinkled evenly over a street looks fake, junk really piles up in corners and against walls.
 - **Hero scenes: by hand.** Bethesda places all non-gameplay clutter by hand from reusable "clutter sets" [read]. Save each finished scene as a collection asset, then change 2 or 3 things every time it is reused.
 - **Origins:** bottom for floor props, back for wall props, so they snap flush [read].
 - **Wear at contact:** darken the base, and add a thin dirt decal where a prop meets the ground.

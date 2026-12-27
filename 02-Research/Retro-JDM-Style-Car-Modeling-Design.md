@@ -4,7 +4,7 @@
 **Researched:** 2026-12-27
 **Why:** One place for the look of the car sheets, every car's status and size, and ideas for mods.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Companion-Traffic-Car-Engine-Sounds]]
-**Asked as:** retro JDM · JDM style car · cel-shaded car · cyan outline car · 90s Japanese car look · mod the car · lowered on coilovers · widebody build · car stance · aftermarket wheels · popular car builds · real builds on social media · car list · which cars are finished
+**Asked as:** retro JDM · JDM style car · cel-shaded car · cyan outline car · 90s Japanese car look · mod the car · lowered on coilovers · widebody build · car stance · aftermarket wheels · popular car builds · real builds on social media · car list · which cars are finished · body kits · which car color
 
 ---
 
