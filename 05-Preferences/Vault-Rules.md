@@ -64,4 +64,15 @@
 1. Run `python scripts/check_vault.py` and fix what it lists.
 2. Commit only your own files, by path, and push.
 
+## 9. When a topic becomes a skill
+A note stores what we know. A skill says what to do with it. Skills are few and short, because every description loads in every chat.
+- When Mason says a result is wrong, add it to [[05-Preferences/Corrections|Corrections]] or raise its count.
+- A topic becomes a skill when **two or more** are true: it was used in two tasks or projects; Mason corrected the same thing twice; getting
+  it wrong costs a long render or a rebuild; a script or a short list can check it.
+- First look for a skill that exists and fits. Adding five lines to it beats a new one.
+- `python scripts/skill_maker.py gather "TOPIC"` collects the notes and corrections. Write `skills/NAME/SKILL.md` (100 lines at most, facts stay
+  in the notes), then `check NAME` ✔.
+- Try the same real task with and without it. Keep it only if the result is better, or as good for fewer tokens.
+- Mason reads the draft and says yes. Then `install NAME`. If it stops helping, `remove NAME` and write down why.
+
 New PC or fresh copy: run `git config core.hooksPath .githooks` once to switch the commit check on.

@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import runpy
 import subprocess
@@ -71,6 +72,12 @@ def test_everyday_words_find_a_note_only_when_they_stand_together(tmp_path):
     assert "Studio.md" in suggest("start on the M4 next", vault)
     apart = "The car is done and saved. " + "Now something else entirely. " * 5 + "It looks fake."
     assert not suggest(apart, vault)
+
+
+def test_short_words_are_not_cut_into_everyday_ones():
+    stem = runpy.run_path(str(SCRIPT))["stem"]
+    assert stem("notes") == stem("note") != stem("not")
+    assert stem("models") == stem("modeling") == stem("modelling")
 
 
 def test_the_hook_answers_messages_and_web_searches_and_survives_bad_input(tmp_path, monkeypatch):
@@ -166,3 +173,19 @@ def test_every_research_note_has_a_line_in_the_index():
     listed = set(re.findall(r"^- \[\[([^\]|]+)", index, flags=re.M))
     assert notes
     assert not notes - listed
+
+
+def test_the_brain_can_be_switched_off_for_a_comparison():
+    message = json.dumps({"prompt": "fix z fighting on decals"})
+    said = [
+        subprocess.run(
+            [sys.executable, "-X", "utf8", str(SCRIPT)],
+            input=message,
+            capture_output=True,
+            encoding="utf-8",
+            env={**os.environ, "JERRY_BRAIN": switch},
+        ).stdout
+        for switch in ("on", "off")
+    ]
+    assert "Blender-Model-QA" in said[0] or not (Path.home() / "Desktop/JERRY-MEMORY").exists()
+    assert said[1] == ""

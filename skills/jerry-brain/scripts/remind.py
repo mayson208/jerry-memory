@@ -5,6 +5,7 @@ Reads the session's own transcript. No network, no log. Not switched on by insta
 
 import contextlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -24,7 +25,7 @@ REASON = (
 
 def unsaved(transcript: Path) -> bool:
     """Whether the session did research and never touched the research folder."""
-    lookups = 0
+    lookups = set()  # by id: a transcript can hold the same call on two lines
     with transcript.open(encoding="utf-8", errors="ignore") as lines:
         for line in lines:
             if '"tool_use"' not in line:
@@ -32,13 +33,14 @@ def unsaved(transcript: Path) -> bool:
             for block in (json.loads(line).get("message") or {}).get("content") or []:
                 if not isinstance(block, dict) or block.get("type") != "tool_use":
                     continue
-                lookups += block["name"] in ("WebSearch", "WebFetch")
+                if block["name"] in ("WebSearch", "WebFetch"):
+                    lookups.add(block.get("id") or len(lookups))
                 writes = block["name"] in ("Write", "Edit") or re.search(
                     r"git (add|commit)|>\s*\S*02-Research", str(block.get("input"))
                 )
                 if writes and "02-Research" in str(block.get("input")):
                     return False
-    return lookups >= ENOUGH
+    return len(lookups) >= ENOUGH
 
 
 def remind(message: dict) -> str:
@@ -52,7 +54,7 @@ def remind(message: dict) -> str:
     return json.dumps({"decision": "block", "reason": REASON})
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and os.environ.get("JERRY_BRAIN") != "off":
     # A half-written transcript must not keep a session from ending.
     with contextlib.suppress(Exception):
         print(remind(json.load(sys.stdin)), end="")

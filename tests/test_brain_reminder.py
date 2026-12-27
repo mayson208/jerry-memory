@@ -16,7 +16,10 @@ def ask(tmp_path, monkeypatch):
 
     def end(session, *uses, **extra):
         transcript = tmp_path / f"{session}.jsonl"
-        blocks = [{"type": "tool_use", "name": n, "input": i} for n, i in uses]
+        blocks = [
+            {"type": "tool_use", "id": f"call{k}", "name": n, "input": i}
+            for k, (n, i) in enumerate(uses)
+        ]
         lines = [
             {"message": {"content": "hello"}},
             *({"message": {"content": [b]}} for b in blocks),
@@ -46,3 +49,14 @@ def test_nothing_is_asked_after_a_quick_check_or_a_saved_note(ask):
 
 def test_a_session_already_held_open_may_end(ask):
     assert not ask("held", SEARCH, SEARCH, SEARCH, stop_hook_active=True)
+
+
+def test_a_call_written_twice_in_the_transcript_counts_once(ask, tmp_path):
+    ask("twice", SEARCH, SEARCH)
+    transcript = tmp_path / "twice.jsonl"
+    text = transcript.read_text(encoding="utf-8")
+    transcript.write_text(text + "\n" + text, encoding="utf-8")
+    unsaved = runpy.run_path(str(SCRIPT))["unsaved"]
+    assert not unsaved(transcript)
+    transcript.write_text(text + "\n" + text.replace("call1", "call2"), encoding="utf-8")
+    assert unsaved(transcript)

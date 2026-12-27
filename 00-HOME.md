@@ -18,6 +18,7 @@
 | Something to build later | [[04-Ideas/_INDEX\|Ideas]] |
 | How Mason likes things done | [[05-Preferences/Claude-Rules\|Claude's Rules]] |
 | Where a new note goes, and how it looks | [[05-Preferences/Vault-Rules\|Vault Rules]] |
+| What Mason had to correct, and which skill covers it | [[05-Preferences/Corrections\|Corrections]] |
 
 Or ask any agent: "check JERRY's brain for ...".
 

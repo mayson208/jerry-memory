@@ -96,11 +96,11 @@ Each skill is about 100 lines at most and is tried with and without it. **Needs:
 - [x] 2 Dead ends
 - [x] 3 Summaries
 - [x] 4 Match by meaning
-- [ ] 5 Switched on
-- [ ] 6 Before the web
-- [ ] 7 Index and project lists
-- [ ] 8 On/off test
-- [ ] 9 Skill-maker
+- [x] 5 Switched on
+- [x] 6 Before the web
+- [x] 7 Index and project lists
+- [x] 8 On/off test
+- [x] 9 Skill-maker
 - [ ] 10 Mechanical models
 - [ ] 11 Lived-in maps
 - [ ] 12 Movement feel
@@ -120,3 +120,28 @@ The 40 messages were chosen by hand, and only if the message itself says what it
 **The 40 of 40 target was missed: 36.** The honest number for new messages is lower still. The kept-aside half scored 16 of 20 the first
 time it was used, and 17 after one more rule (a single word such as "F40" counts for more). Claude had also seen those messages while
 labelling them, before writing the "Asked as" lines. The four left are messages about JERRY's cat and one long mixed message.
+
+### Before a web search (step 6)
+Replayed on 221 past searches: 136 match a note, and for 64 of those the note already existed that day. About 5 of the 64 were the
+wrong subject, and about 13 were price shopping, which a note cannot answer. Checked by reading them, so roughly.
+
+### On and off (step 8)
+Five small tasks, once each per side, same model and setup, 2026-12-27.
+
+| Task | Tokens on | Tokens off | Cost on | Cost off | Quality |
+|---|---:|---:|---:|---:|---|
+| Engine numbers | 290,056 | 122,083 | $0.334 | $0.278 | On slightly better |
+| Alley props | 80,810 | 78,739 | $0.218 | $0.231 | Equal |
+| App window | 154,711 | 38,417 | $0.164 | $0.177 | On better: measured on this PC |
+| Wall bounce | 77,359 | 162,504 | $0.189 | $0.258 | Equal |
+| Paint | 38,252 | 37,917 | $0.170 | $0.167 | Equal |
+| **Total** | **641,188** | **439,660** | **$1.075** | **$1.111** | **On better in 2, equal in 3** |
+
+**Reading it honestly:** the brain used 46% more tokens and cost 3% less, because most of the extra ones were cheap re-reads. With one
+run per side, 3% is luck, not a saving. What it does show is better answers in two of five for the same money.
+
+- The brain run on the engine was inflated by a bug found here: the end-of-task reminder counted every web search twice. Fixed. The same
+  task then took 253,139 tokens.
+- **Tried and removed:** handing over the lines that match the question, on top of the summary. Claude opened the note anyway (wall
+  bounce: 77,013 tokens against 77,359). Costs of that rerun cannot be compared, because its runs shared a saved cache.
+- The test used about $3.20 of allowance at list prices, more than twice what was announced.

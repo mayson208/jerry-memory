@@ -7,6 +7,7 @@ or by the skill with search words as arguments. Says nothing when unsure.
 import contextlib
 import json
 import math
+import os
 import re
 import sys
 import tempfile
@@ -44,8 +45,11 @@ SHARE = 0.4  # of the words in that sentence, how many must be about the note
 DISTINCT = 4  # a topic word shared by more notes than this does not say which one is meant
 SLACK = 5  # other words allowed between the words of an "Asked as" phrase
 CLOSE = 0.5  # a second note this much weaker than the best one is left out
-LONGEST = 500  # characters of one summary: two of them stay under 350 tokens
-SKIPPED = re.compile(r"\b(sources?|related|links|references|reading|summary|answer first)\b", re.I)
+LONGEST = 500  # characters of one summary
+SKIPPED = re.compile(
+    r"\b(sources?|related|links|references|reading|summary|answer first|adding to this note)\b",
+    re.I,
+)
 INTRO = "From JERRY's saved research. Skip it if it does not fit the task."
 
 
@@ -69,7 +73,8 @@ def stem(word: str) -> str:
     short = re.sub(r"(?:ing|ed)$", "", word)
     if len(short) >= 4 and short != word:
         word = re.sub(r"([^\Wlsz])\1$", r"\1", short)
-    return re.sub(r"(?<=\w{3})e$", "", re.sub(r"ll$", "l", word))
+    # Four letters stay whole, or "note" would become "not".
+    return re.sub(r"(?<=\w{4})e$", "", re.sub(r"ll$", "l", word))
 
 
 def words(text: str) -> list[str]:
@@ -279,7 +284,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) > 1:  # direct lookup from the skill
         print(suggest(" ".join(sys.argv[1:]), VAULT, asked=True) or "No saved research found.")
-    else:
+    elif os.environ.get("JERRY_BRAIN") != "off":  # off: for a comparison without the brain
         # A missing note or malformed input must not block the message.
         with contextlib.suppress(Exception):
             print(answer(json.load(sys.stdin), VAULT), end="")
