@@ -10,3 +10,4 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-07] Exclude `08-Templates/` from search — placeholder text may crowd results; one line in `.memoryignore` if the evals show it.
 - [B-08] Done 2026-12-26: dangling links are repaired, and `scripts/check_vault.py` refuses new ones.
 - [B-09] Make `memory_loader.py` use the engine — it must not change for now.
+- [B-10] Make lookups hand over summaries instead of line numbers, and the six changes after it — waits for Mason's OK. Measurements and order: `docs/TOKEN-REPORT.md`.
