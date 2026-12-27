@@ -1,60 +1,45 @@
-# Blender 3D Animation Fundamentals, State Loops & `bpy` Prompting
+# Animating a character in Blender without a full rig
 
 **Topic:** Blender: models, animation & light
-**Researched:** 2026-12-22
-**Why:** Building a clean surface-level foundation on how 3D character/model animation works in Blender, which animation method fits each body part, Blender 4.4–5.0 breaking Python API traps, and how to prompt Claude for natural looping animations.
-**Related:** [[Blender-Model-Design-Fundamentals]] · [[Blender-Effects-and-Prompting-Workflows]] · [[Blender-Model-QA-and-Polish-Prompting]]
+**Researched:** 2026-12-27
+**Why:** Pick the lightest way to move each part of JERRY or another stylized character, and keep the loop smooth.
+**Related:** [[Blender-Version-Traps-and-Unity-Export]] · [[Blender-Model-QA-and-Polish-Prompting]]
 **Asked as:** animate the character · make an animation · start on animations · animation state · rig the model · walk cycle · idle loop · keyframes · legs move wrong
 
 ---
 
-## Summary
-Animating a stylized 3D character in Blender does not require a complex full-body humanoid rig from day one. Most companion animations combine **4 lightweight layers**—**Pivot Parenting** (head tilts, ear twitches), **Shape Keys** (eye blinks/expressions), **Simple Bone Chains** (flexible tail wave), and **Shader Drivers** (pulsing neon emission)—stacked above `Subdivision` and `Solidify` so outlines deform cleanly in real time.
+## Answer first
 
-## Key Findings
+Use the lightest tool for each part: turn whole parts on their joint for the head and ears, shape keys for eyes and mouth, a chain of 3 or 4 bones for the tail, and a formula for glow. Set the pivot at the joint before turning anything. Give every part its own timing, because parts on the same wave look like a robot. A loop is smooth only if every wave fits a whole number of times into its length.
 
-### 1. The 4 Ways to Animate a Model (Pick the Lightest Tool per Part)
-| Method | How It Works | Best Used For | Complexity |
-| :--- | :--- | :--- | :--- |
-| **1. Pivot Parenting (Object Transforms)** | Set each part's origin (`pivot`) at its joint base (e.g., base of ear, base of neck), parent `Ear → Head → Body`, and keyframe `rotation_euler` / `scale`. | Head tilts, ear twitches, subtle breathing scale/bob, floating props. Zero weight-painting issues. | Lowest |
-| **2. Shape Keys (Morph Targets)** | Stores vertex-offset poses on a mesh (`Basis`, `Blink`, `Happy_Arc`, `Wide_Alert`) blended `0.0 → 1.0`. | Stylized glowing eyes (blinking, happy `^ ^` squints), mouth shapes, cheek puff. | Low |
-| **3. Armature & Skinning (Bones + Weights)** | Internal bone hierarchy (`pose.bones`) deforming a mesh via an `Armature` modifier and vertex weights. | Flexible continuous curves like a **3–4 bone cat tail**, bending torso, or stepping paws. | Medium |
-| **4. Shader / Modifier Drivers (`#frame`)** | Math expression on material or modifier sockets (e.g., `#4.5 + 1.2 * sin(frame * 0.08)`). | Pulsing neon outline/eye brightness, rippling floor shadow puddles, drifting particles. | Lowest |
+## Which tool for which part
 
-### 2. Animation Principles & Keywords That Stop AI Animations Looking Robotic
-LLMs default to putting every part on the exact same `sin()` wave, which feels mechanical. Prompting these four terms produces organic life:
-- **"Seamless mathematical loop (`frame_start` matches `frame_end + 1`)"**: Normalize `progress = (frame - start) / (end - start + 1)` over `0 → 2π` so the final frame steps into Frame 1 with zero duplicate-frame pause or pop.
-- **"Phase-shifted overlapping action (wave propagation)"**: Along a multi-bone chain (`Tail.001 → Tail.002 → Tail.003 → Tail.004`), delay each child bone's sine phase by `~0.4–0.6 rad` so an `S`-curve ripples smoothly from base to tip instead of swinging stiffly like a stick.
-- **"Continuous carrier wave + sparse impulse events"**: Combine slow continuous motion (breathing, gentle tail sway) with **sparse asymmetric impulses** (`5–8 frame` quick snap + soft settle for **eye blinks** and **ear flicks** separated by stillness).
-- **"Named State Actions (`Idle`, `Listening`, `Thinking`, `Speaking`, `Sleep`)"**: Author separate reusable Blender `Actions` per assistant state rather than one giant timeline.
+| Tool | For | Watch out |
+|---|---|---|
+| Parts parented to parts, turned on their pivot | Head tilt, ear twitch, breathing | A pivot left at the world center swings the part through the room |
+| Shape keys | Blink, squint, mouth, whole poses such as JERRY's sit | Same mesh and same point order in every shape |
+| Bones and weights | Tail, bending body, stepping paws | Weights take the most time |
+| Formula (driver) | Glow that pulses, drifting dust | Must fit the loop length |
 
-### 3. Critical Modifier Stack Order for Animated Outlined Models
-When animating a character that uses an **inverted-hull `Solidify` neon outline**:
-1. **`Armature`** *(top — deforms base cage first)*
-2. **`Subdivision Surface`** *(smooths the bent silhouette)*
-3. **`Solidify`** *(bottom — generates the inverted-hull neon outline around the deformed, smoothed pose every frame)*
+## Rules that make it look alive
 
-### 4. Exporting Animated Models Into an Application (PyQt5 / Web / Game)
-- **Pre-rendered State Loops (`PNG` sequence / `WebM VP9` with alpha / sprite sheets):** Preserves **100% of Blender's EEVEE/Cycles shaders, `Solidify` outlines, `AgX Punchy` tone mapping, and Compositor `Fog Glow`** with minimal CPU/GPU usage inside a Python/PyQt5 desktop UI. *(Note: bake neon glow over a dark background or premultiplied alpha so additive halo pixels aren't clipped by straight-alpha PNGs.)*
-- **Real-Time 3D (`glTF 2.0` / `.glb`):** Exports Armature bones, Shape Keys, and `KHR_materials_emissive_strength` for interactive 3D engines (Three.js, QtQuick3D, Unity/Godot), **but** Blender's Compositor `Fog Glow` and unapplied procedural modifiers do not export—post-process bloom must be re-added in the target renderer.
+- **Loop:** use `progress = (frame - start) / (end - start + 1)` and turn it into 0 to 2π. The last frame then flows into the first with no double frame.
+- **Driver in a 120-frame loop:** `base + amp * sin((frame - 1) / 120 * 2 * pi)`. A plain `sin(frame * 0.1)` jumps at the end.
+- **Tail:** each bone runs 0.4 to 0.6 rad behind the one before it, so the wave travels to the tip.
+- **Quick and rare on top of slow and steady:** breathing never stops; a blink or ear flick takes 5 to 8 frames, then nothing for a while. Never on both sides at the same time.
+- **One action per state** (idle, working, sleeping), not one long timeline.
 
-### 5. Ready-to-Paste Idle Animation Prompt for Claude
-> *"Set up a **120-frame seamless `24 fps` idle loop** (`frame 1` transitions into `frame 121 == frame 1` with no duplicate hitch frame) using `keyframe_insert` (avoid deprecated `action.fcurves` for Blender 4.4+/5.0 compatibility):*
-> *1. **Joint Pivots & Parenting:** Place origins at anatomical joint bases (`Head` at neck base, `Ears` at skull attachment), parent facial features/ears to `Head` and `Head` to `Body`, and keep modifier order **`Armature → Subdivision → Solidify`**.*
-> *2. **Layered Motion:** Add a slow continuous **breathing bob + subtle head tilt** (`sin` cycle), a **3–4 bone phase-shifted tail wave** (`-0.5 rad` lag per segment for smooth `S`-curve follow-through), **sparse asymmetric impulses** for a quick 6-frame **eye blink** (Shape Key or Z-scale with pinned pivot) and an occasional **single-ear twitch**, plus a subtle **looping neon emission pulse**."*
+The frame counts and the tail delay are starting values, not measured on JERRY.
 
-## Important Details / Gotchas
-- **Blender `4.4` / `5.0` Breaking Change — `action.fcurves` Removed (Slotted Actions):** Blender 4.4 introduced **Slotted Actions** (`ActionSlot` → `ChannelBag`) and **Blender 5.0 completely removed `action.fcurves`** (`AttributeError: 'Action' object has no attribute 'fcurves'`).
-  - *Safe universal pattern:* Use `obj.keyframe_insert(...)`, `pose_bone.keyframe_insert(...)`, and `shape_key.keyframe_insert(...)` (works in 3.x, 4.x, and 5.0+), or use `action.fcurve_ensure_for_datablock(datablock, data_path, index=...)` / `bpy_extras.anim_utils.action_get_channelbag_for_slot(action, slot)` when editing F-Curves directly in `4.4+`/`5.0+`.
-- **Looping `#frame` Shader Drivers Must Match Timeline Length:** A random `#sin(frame * 0.1)` driver will pop at Frame 120 because `120 * 0.1 = 12 rad` is not a multiple of `2π`. Always write cycle-locked drivers: `#base + amp * sin((frame - 1) / 120 * 2 * pi)`.
-- **Origin Placement Before Rotating Parts:** If an ear or head's origin is still at `(0, 0, 0)` world center instead of the joint base, rotating it swings the entire part across space like a pendulum instead of tilting in place.
+## Traps
+
+- **Order of modifiers with an outline shell:** Armature, then Subdivision, then Solidify. The outline is made last, around the bent shape.
+- **`action.fcurves` is gone in Blender 5.** `keyframe_insert` works in every version.
+- **Going to the room (.glb):** bones and shape keys come along. Compositor glow and unapplied node effects do not, so glow has to be made again in three.js.
+- **Going to a see-through video:** soft glow over an empty background gets cut off in a normal PNG. Render it on a dark background instead.
 
 ## Sources
-- Primary references:
-  - Blender 4.4 & 5.0 Release Notes / Python API — *Animation & Rigging: Slotted Actions (`ActionSlot`, `ChannelBag`, `fcurve_ensure_for_datablock`, `bpy_extras.anim_utils`)*.
-  - Blender Reference Manual — *Animation & Rigging → Armatures, Shape Keys, Drivers, Non-Linear Animation (NLA)*; *glTF 2.0 I/O Add-on Documentation*.
-  - Johnston & Thomas, *The Illusion of Life* — *Overlapping Action & Follow-Through*.
-- Related vault notes: [[02-Research/Blender-Model-Design-Fundamentals|Blender-Model-Design-Fundamentals]], [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/Blender-Model-QA-and-Polish-Prompting|Blender-Model-QA-and-Polish-Prompting]].
 
-## How This Applies to Mason's Projects
-- **JERRY Cat / Companion States:** Lets Mason animate rich state loops (`Idle`, `Listening` ear perk, `Thinking` tail swish, `Speaking` neon pulse + blink) using lightweight pivot parenting + a 4-bone tail chain + eye shape keys, and either render lightweight looping video/sprites for PyQt5 or export `.glb` rigs without hitting Blender 5.0's `action.fcurves` crash.
+- Blender 5.0 release notes, [Python: the old action API is removed](https://developer.blender.org/docs/release_notes/5.0/python_api/)
+- [Blender manual: shape keys](https://docs.blender.org/manual/en/latest/animation/shape_keys/index.html) · [glTF export](https://docs.blender.org/manual/en/4.2/addons/import_export/scene_gltf2.html)
+- Overlapping motion and follow-through: Johnston and Thomas, *The Illusion of Life* (1981)

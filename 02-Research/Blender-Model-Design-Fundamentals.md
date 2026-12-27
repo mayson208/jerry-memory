@@ -3,7 +3,7 @@
 **Topic:** Blender: models, animation & light
 **Researched:** 2026-12-22
 **Why:** Building a structured surface-level foundation in Blender 3D modeling, topology, modifier pipelines, and render engines to support procedural effects and AI-assisted (`bpy` / MCP) 3D workflows.
-**Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[High-Specificity-Prompting-Keywords]]
+**Related:** [[Blender-Version-Traps-and-Unity-Export]] · [[High-Specificity-Prompting-Keywords]]
 **Asked as:** start modeling in Blender · clean topology · modifier order · quads · model for a game
 
 ---
@@ -44,7 +44,7 @@ In the Shader Editor, the **Texture Coordinate** node dictates how textures wrap
 
 ## Sources
 - Primary references: Blender 4.x / 5.0 Reference Manual — *Modeling → Meshes → Structure & Normals*, *Modifiers → Introduction*, *Shader Nodes → Input → Texture Coordinate*, and *Render → EEVEE & Cycles* (`docs.blender.org/manual/en/latest/`).
-- Related vault notes: [[02-Research/Blender-Effects-and-Prompting-Workflows|Blender-Effects-and-Prompting-Workflows]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
+- Related vault notes: [[02-Research/Blender-Version-Traps-and-Unity-Export|Blender-Version-Traps-and-Unity-Export]], [[02-Research/High-Specificity-Prompting-Keywords|High-Specificity-Prompting-Keywords]].
 
 ## How This Applies to Mason's Projects
 - **3D UI Assets for JERRY (`JERRYBOT`):** If you ever replace or upgrade JERRY's 2D PyQt5 orb animation (`main.py`) with pre-rendered transparent PNG sequences/WebM loops from Blender (*Film → Transparent* enabled), clean quad sphere/icosphere topology + non-destructive modifiers let you iterate styles without remodeling.

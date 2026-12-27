@@ -41,7 +41,7 @@
 - [[Blender-Model-Design-Fundamentals]] — quad topology, modifier stack order, Object vs UV coordinates, EEVEE Next vs Cycles
 - [[Blender-Animation-Fundamentals-and-Prompting]] — rig and armature basics, keyframes, walk cycle and idle loops, squash and stretch, NLA and glTF export
 - [[Blender-Model-QA-and-Polish-Prompting]] — words for model defects (z-fighting, shading seams, flipped normals) and prompts for a polish pass
-- [[Blender-Effects-and-Prompting-Workflows]] — effects map (Geometry Nodes, shaders, volumetrics, compositor), `bpy` and MCP prompting, Blender 4.0–5.0 API traps
+- [[Blender-Version-Traps-and-Unity-Export]] — Python errors after the change to Blender 4 and 5 (sockets, fcurves, compositor, glare), glow code that works, painted look, baking, and FBX export from Blender to Unity
 - [[Blender-Dramatic-Character-and-Drop-Lighting]] — dramatic rim, key and spot lighting for characters and product reveals
 - [[Blender-Neon-and-Selective-Emission-Terms]] — neon signs, and glow or bloom on some objects only: emission, light linking
 - [[Blender-Memory-Running-Several-at-Once]] — how much RAM and graphics memory one, two or more Blender renders in parallel take on Mason's PC

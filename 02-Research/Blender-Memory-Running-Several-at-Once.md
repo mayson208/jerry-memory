@@ -2,7 +2,7 @@
 
 **Topic:** Blender: models, animation & light
 **Researched:** 2026-12-23
-**Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Related:** [[Blender-Version-Traps-and-Unity-Export]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
 **Asked as:** how many Blenders at once · two Blenders running · Blender RAM · render in parallel · subagents using Blender
 
 ## Answer first
