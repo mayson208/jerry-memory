@@ -41,7 +41,8 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - Brain skill (2026-12-23): suggestions match a note's topic, not its text; all notes are in `02-Research/_INDEX.md`
   (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Mason, 2026-12-23).
 
-- Memory upgrade (2026-12-27): hooks hand over note summaries (messages and web searches), 36/40 right, 20/20 silent, 0% dead ends.
+- Memory upgrade (2026-12-27): hooks hand over note summaries (messages and web searches), 36/40 right, 20/20 silent, 0% dead ends. 36/40 is too kind: the phrases were written after those messages.
+- Proof test (2026-12-27, `evals/proof/`, script `scripts/prove_brain.py`): facts right 54% without memory, 84% old, 90% new. New against old: no difference shown in answers, cost or time, and it finds fewer notes on fresh questions (64 against 80 of 178), see B-13.
   Score: `scripts/score_brain.py --test` (needs the private messages on this PC). On/off/back: `scripts/install_brain.py`.
   Compare: `scripts/compare_brain.py` (uses allowance). Results and what failed: `docs/ROADMAP.md`.
 - Skills (2026-12-27): `realistic-mechanical-models`, `lived-in-game-maps` (on trial), `movement-that-feels-good`, in `skills/`, installed in

@@ -11,5 +11,6 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-08] Done 2026-12-26: dangling links are repaired, and `scripts/check_vault.py` refuses new ones.
 - [B-09] Make `memory_loader.py` use the engine — it must not change for now.
 - [B-10] Done 2026-12-27: lookups hand over summaries, and the six changes after it. Results: `docs/ROADMAP.md`.
-- [B-11] Repeat the on/off comparison with several runs per task — one run cannot show a saving; costs allowance.
+- [B-11] Done 2026-12-27: `evals/proof/`. Memory against none: better answers. New against old: no difference shown.
+- [B-13] Suggestions miss fresh questions: right note 64/178, old version 80/178 (`evals/proof/results.json`). Idea: when no "Asked as" phrase fits, fall back on the old text search and hand over that note's summary. Score it on newly written questions, not on these.
 - [B-12] The four missed messages (three about the 3D cat) — left alone so the score is not tuned to its own test.

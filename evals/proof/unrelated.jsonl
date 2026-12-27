@@ -1,0 +1,60 @@
+{"message": "why does my python script say ModuleNotFoundError when I can literally see the package in pip list"}
+{"message": "Can you explain the difference between git merge and git rebase like I'm tired and it's 2am"}
+{"message": "I have a CSV with about 40k rows of sales data. Some dates are formatted MM/DD/YYYY and some are YYYY-MM-DD. Write me a pandas snippet that normalizes them all to ISO format and flags any it can't parse."}
+{"message": "regex to match a US phone number with optional parentheses and dashes?"}
+{"message": "My landlord wants a written notice that I'm moving out in 60 days. Can you help me draft something polite but firm? Lease ends March 31."}
+{"message": "what's a good way to structure a flask app once it gets past one file"}
+{"message": "Write a bash one-liner that finds all files over 500MB in my home directory and sorts them by size."}
+{"message": "Is it bad practice to catch Exception in Python or is that fine for a top-level handler?"}
+{"message": "I keep getting merge conflicts in package-lock.json every time my teammate and I both install something. How do people normally deal with this?"}
+{"message": "Explain big O of a hash map lookup and why it's 'average' O(1) and not guaranteed"}
+{"message": "help me write a cover letter for a part-time library assistant job, I have retail experience and I like organizing things"}
+{"message": "convert this for loop into a list comprehension: result = []; for x in nums: if x % 2 == 0: result.append(x * x)"}
+{"message": "My laptop fan runs constantly even when I'm just in a text editor. Windows 11. Where should I start looking?"}
+{"message": "What's the actual difference between a process and a thread? I always mix them up in interviews."}
+{"message": "Can you review this SQL? SELECT * FROM orders o JOIN customers c ON o.customer_id = c.id WHERE c.created_at > '2024-01-01' ORDER BY o.total DESC; it's slow on a table with 2 million rows"}
+{"message": "quick: how do I undo my last commit but keep the changes"}
+{"message": "I'm trying to budget for the month. Rent is 1100, car insurance 140, phone 55, groceries around 300. I make about 2200 after tax. Can you put this in a simple spreadsheet layout with formulas?"}
+{"message": "Write unit tests with pytest for a function that validates email addresses. Cover edge cases like plus signs, subdomains, and missing TLDs."}
+{"message": "whats the point of docker if I can just use a venv"}
+{"message": "My Java program throws ConcurrentModificationException when I remove items from an ArrayList inside a for-each loop. Why, and what's the right fix?"}
+{"message": "Proofread this paragraph for grammar and make it flow better without changing the meaning: 'The project was finished on time, however there was alot of issues that came up during testing which we had to fix quickly and it caused some stress for the team.'"}
+{"message": "How do environment variables work on Windows vs Linux? I set one in PowerShell and it disappeared when I opened a new window."}
+{"message": "Write a Python function that takes a folder path and renames every photo in it to the date it was taken, using EXIF data. Skip files without EXIF."}
+{"message": "is it worth learning rust if I mostly write python"}
+{"message": "Explain what a race condition is with a simple bank-account example in code."}
+{"message": "I need to tell my manager I can't cover the Saturday shift this week. Help me word a short text that doesn't sound flaky."}
+{"message": "what does 'git stash pop' do if there's a conflict"}
+{"message": "Can you help me set up a GitHub Actions workflow that runs pytest on every push and only on Python 3.11 and 3.12?"}
+{"message": "My recursive fibonacci is super slow for n=40. Show me memoization and an iterative version and explain why they're faster."}
+{"message": "what's the best way to back up my files on windows without paying for anything"}
+{"message": "Write a short, friendly README intro for a command-line tool that converts Markdown notes into a single PDF."}
+{"message": "Difference between == and is in python, with an example where they give different answers"}
+{"message": "I got a 'CORS policy' error calling my own API from my frontend on localhost:3000 to localhost:5000. What's going on and how do I fix it on an Express backend?"}
+{"message": "how do I make a cron job that runs every weekday at 7am"}
+{"message": "Explain JWTs vs session cookies for auth. Which one should a small hobby web app use?"}
+{"message": "Turn these meeting notes into a clean bullet list of action items with owners: 'Sam will look at the login bug, we still need someone on the invoice export, Priya said she'd update the docs by Friday, and we agreed to push the release to next Tuesday.'"}
+{"message": "My SSD is almost full. What's safe to delete on Windows and what should I absolutely not touch?"}
+{"message": "Write a Python script that watches a folder and prints a message whenever a new file appears."}
+{"message": "what's a decorator in python, in plain english"}
+{"message": "I'm learning Java and confused about interfaces vs abstract classes. When would I pick one over the other?"}
+{"message": "How do I write a good commit message? Mine are all like 'fixed stuff'."}
+{"message": "Help me plan a weekly study schedule. I work 25 hours a week at irregular times and want to fit in about 8 hours of learning data structures."}
+{"message": "Can you explain how HTTPS actually keeps data private, step by step, without too much math?"}
+{"message": "sort a list of dicts by two keys in python, one ascending one descending"}
+{"message": "My Spring Boot app starts fine locally but crashes on startup in the container with 'Failed to configure a DataSource'. What should I check?"}
+{"message": "Write a polite email asking a professor if their intro statistics course has any open seats for spring."}
+{"message": "What's the difference between TCP and UDP and when would you actually choose UDP?"}
+{"message": "Refactor this function to be more readable: def f(a,b,c): return a if a>b and a>c else b if b>c else c"}
+{"message": "How do I find which process is using port 8080 on Windows and kill it?"}
+{"message": "Explain what 'idempotent' means for REST APIs and why PUT is supposed to be idempotent but POST isn't."}
+{"message": "I want to start running in the mornings but I always hit snooze. Any practical tricks that actually work?"}
+{"message": "Write a SQL query to find the second highest salary in an employees table, and handle the case where there isn't one."}
+{"message": "why is my git repo 2GB when the code is like 5MB"}
+{"message": "Give me a simple explanation of how garbage collection works in Java, including what generations are."}
+{"message": "Can you help me write a Python CLI with argparse that takes an input file, an optional output file, and a --verbose flag?"}
+{"message": "what are some good habits for keeping a codebase from turning into a mess as it grows"}
+{"message": "My unit tests pass individually but fail when I run the whole suite. What usually causes that?"}
+{"message": "Summarize the pros and cons of SQLite vs Postgres for a personal project that might grow later."}
+{"message": "How do I make my resume sound less generic? Every bullet starts with 'Responsible for'."}
+{"message": "Write a function that checks if a string is a valid palindrome, ignoring punctuation, spaces, and case. Then tell me its time and space complexity."}

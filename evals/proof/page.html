@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JERRY's Memory: Test Results</title>
+<meta name="claude:search" content="Test report on JERRY's memory, a set of research notes that Claude can use. Bar and dot charts compare answers with no memory, the old memory and the new memory: facts right, cost, time and how often the right note is found. A benchmark report with a verdict table and the method.">
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#191919,#efefef));--soft:var(--muted-foreground,light-dark(#666,#9c9c9c));--line:var(--border,light-dark(#e7e7e7,#303030));--none:light-dark(#9a9a9a,#7d7d7d);--old:light-dark(#f47230,#e76624);--new:light-dark(#257de0,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;font:15px/1.5 var(--font-sans,system-ui,"Segoe UI",sans-serif);color:var(--ink)}
+main{max-width:760px;margin:auto;padding:8px 12px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px;text-wrap:balance}h2{font-size:17px;margin:36px 0 2px;text-wrap:balance}
+p{margin:4px 0 12px}.soft{color:var(--soft);font-size:13.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--soft);margin:8px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.bar{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{display:flex;align-items:center;gap:8px}.fill{height:22px;border-radius:0 4px 4px 0;min-width:2px}
+.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.none{background:var(--none)}.old{background:var(--old)}.new{background:var(--new)}
+.group{margin:14px 0}.group>b{font-size:14px}.group .bar{margin:3px 0}.group .fill{height:16px}
+.row{display:grid;grid-template-columns:minmax(120px,250px) 1fr;gap:12px;align-items:center;font-size:13px;height:24px}
+.row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plot{position:relative;height:24px;margin:0 8px}.plot:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:1px solid var(--line)}
+.plot u{position:absolute;top:11px;height:2px;background:var(--soft);opacity:.55}
+.dot{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.ring{background:none!important;border:3px solid var(--none);box-sizing:border-box;width:16px;height:16px;margin-left:-8px;top:4px}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:12px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}
+td.v{white-space:nowrap;font-weight:600}td.num{font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-size:14px;margin-top:8px}
+</style></head><body><main>
+<h1>With the memory, Claude gets 90% of the key facts right. Without it, 54%.</h1>
+<p class="soft">120 real Claude runs: 20 random questions, three versions, two runs each. Another Claude marked the answers without being told which version wrote them.</p>
+<div id="facts"></div>
+<p class="soft">Statements that contradicted the notes, in 40 answers each: 15 without the memory, 1 with the old one, 3 with the new one. The small gap between old and new could be chance.</p>
+
+<h2>What is proven, and what is not</h2>
+<div class="wrap"><table><tr><th>Claim</th><th>Result</th><th>Numbers</th></tr>
+<tr><td>The memory gives better answers than no memory</td><td class="v">✓ Proven</td><td>1.4 more facts right out of 4 (95% range: 0.8 to 2.0)</td></tr>
+<tr><td>The new memory gives better answers than the old one</td><td class="v">– Not shown</td><td>0.2 more facts out of 4 (range: −0.2 to 0.7)</td></tr>
+<tr><td>The new memory is cheaper or faster than the old one</td><td class="v">– Not shown</td><td>$0.121 against $0.124 and 11.3 s against 11.9 s per answer</td></tr>
+<tr><td>The new memory finds the right note more often</td><td class="v">✕ No</td><td>64 of 178 fresh questions, against 80 with the old one</td></tr></table></div>
+
+<h2>The gain, question by question</h2>
+<p class="soft">Average number of facts right out of 4. The new memory did better than no memory on 13 questions, the same on 6 and worse on 1.</p>
+<div class="key"><span><i class="none"></i>No memory (ring)</span><span><i class="new"></i>New memory (dot)</span></div>
+<div id="dots"></div>
+<div class="row" style="height:auto"><span></span><div class="axis" style="margin:0 2px"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+
+<h2>Does the right note come up by itself?</h2>
+<p class="soft">Fresh questions that neither version had seen. Here the upgrade went backwards, except at staying quiet.</p>
+<div class="key"><span><i class="old"></i>Old memory</span><span><i class="new"></i>New memory</span></div>
+<div id="found"></div>
+<p class="soft">On 40 of the owner's real past messages the new version finds 36 and the old one 15. That score is too kind to the new version: its search phrases were written after those messages existed. Claude can still open the notes when nothing comes up, which is probably why the answers did not get worse.</p>
+
+<h2>Cost and time per answer</h2>
+<div class="wrap"><table><tr><th></th><th>No memory</th><th>Old memory</th><th>New memory</th></tr><tbody id="cost"></tbody></table></div>
+<p class="soft">None of the cost or time differences is large enough to be sure of. With the memory, Claude reads more text, because it opens notes.</p>
+
+<h2>How it was tested</h2>
+<p>The rules were written down and saved before the first run. A separate Claude wrote the questions and facts from the old text of each note. Each version ran apart, with its own copy of the notes. No question was dropped.</p>
+<p><b>Limits.</b> Answers were marked against the notes, so "no memory" starts at a disadvantage. Every question had an answer in the notes, while in real work many do not. It was one model with short questions, not whole projects.</p>
+<details><summary>All 20 questions as a table</summary><div class="wrap"><table><tr><th>Note</th><th>No memory</th><th>Old</th><th>New</th></tr><tbody id="all"></tbody></table></div></details>
+</main><script>
+const D={"mean": {"before": {"facts": 3.375, "cost": 0.1236, "seconds": 11.915, "tokens": 72172.25, "steps": 3.3, "searches": 0.25}, "after": {"facts": 3.6, "cost": 0.121, "seconds": 11.3, "tokens": 82661.8, "steps": 3.725, "searches": 0.05}, "none": {"facts": 2.175, "cost": 0.1076, "seconds": 10.7275, "tokens": 50134.625, "steps": 2.1, "searches": 0.45}}, "found": {"precise": {"questions": 89, "before": 53, "after": 45, "gained": 10, "lost": 18, "p": 0.1849333420395851}, "everyday": {"questions": 89, "before": 27, "after": 19, "gained": 4, "lost": 12, "p": 0.076812744140625}, "unrelated": {"questions": 60, "before": 57, "after": 60, "gained": 3, "lost": 0, "p": 0.25}, "ms_before": 23.7, "ms_after": 17.75}, "rows": [{"name": "AI Prompts Data", "before": 4.0, "after": 4.0, "none": 4.0}, {"name": "AI Prompts Motion", "before": 4.0, "after": 4.0, "none": 1.0}, {"name": "AI Prompts Practice", "before": 3.0, "after": 4.0, "none": 1.0}, {"name": "AI Prompts Software", "before": 2.0, "after": 2.0, "none": 2.0}, {"name": "ASCII Animation in Python", "before": 4.0, "after": 3.5, "none": 3.0}, {"name": "Agent Skills Shortlist", "before": 3.0, "after": 3.0, "none": 1.5}, {"name": "Automotive CGI and Ferrari F40 Lighting", "before": 4.0, "after": 4.0, "none": 2.0}, {"name": "BMW G82 G80 M4 Specs Lighting Details", "before": 4.0, "after": 2.0, "none": 2.0}, {"name": "Blender Effects and Prompting Workflows", "before": 3.0, "after": 3.0, "none": 3.0}, {"name": "Blender Model QA and Polish Prompting", "before": 1.0, "after": 4.0, "none": 1.0}, {"name": "Game Design Prompting", "before": 3.5, "after": 4.0, "none": 2.5}, {"name": "Game Engine for a 1v1 Movement Shooter", "before": 4.0, "after": 4.0, "none": 4.0}, {"name": "Game Prompts Movement", "before": 2.0, "after": 4.0, "none": 1.0}, {"name": "Game Prompts Testing", "before": 2.5, "after": 4.0, "none": 1.0}, {"name": "Kia Soul SK3 GT Line Specs Lighting Details", "before": 4.0, "after": 4.0, "none": 3.0}, {"name": "MCP Tool Design and Query Formulation", "before": 4.0, "after": 4.0, "none": 4.0}, {"name": "Map Small Details and Prop Placement", "before": 4.0, "after": 4.0, "none": 0.0}, {"name": "RAG Abstention and False Hits", "before": 3.5, "after": 3.0, "none": 2.0}, {"name": "Roblox Prompts Live", "before": 4.0, "after": 3.5, "none": 4.0}, {"name": "Token Budgeted Context Packing", "before": 4.0, "after": 4.0, "none": 1.5}]};
+const el=(id,h)=>document.getElementById(id).innerHTML=h,pct=x=>Math.round(x*100)+'%';
+const bar=(name,cls,share,label,tip)=>`<div class="bar" title="${tip}"><span>${name}</span><div class="track"><div class="fill ${cls}" style="width:calc((100% - 90px)*${share})"></div><span class="n">${label}</span></div></div>`;
+const V=[['none','No memory','none'],['before','Old memory','old'],['after','New memory','new']];
+el('facts',V.map(([k,n,c])=>bar(n,c,D.mean[k].facts/4,pct(D.mean[k].facts/4),`${D.mean[k].facts} of 4 facts right on average`)).join(''));
+el('dots',D.rows.map(r=>{const a=r.none*25,b=r.after*25;return `<div class="row" title="${r.name}: no memory ${r.none}, new memory ${r.after} of 4"><span>${r.name}</span><div class="plot"><u style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></u><div class="dot ring" style="left:${a}%"></div><div class="dot new" style="left:${b}%"></div></div></div>`}).join(''));
+el('found',[['precise','Precise questions: right note found'],['everyday','Casual questions: right note found'],['unrelated','Unrelated messages: stayed quiet']].map(([k,t])=>{const f=D.found[k];return `<div class="group"><b>${t}</b> <span class="soft">(out of ${f.questions})</span>`+bar('Old memory','old',f.before/f.questions,f.before,`${pct(f.before/f.questions)}`)+bar('New memory','new',f.after/f.questions,f.after,`${pct(f.after/f.questions)}`)+'</div>'}).join(''));
+el('cost',[['Cost','cost',x=>'$'+x.toFixed(3)],['Time','seconds',x=>x.toFixed(1)+' s'],['Text read and written (tokens)','tokens',x=>Math.round(x/1000)+'K'],['Web searches','searches',x=>x.toFixed(2)]].map(([n,k,f])=>`<tr><td>${n}</td>`+V.map(([v])=>`<td class="num">${f(D.mean[v][k])}</td>`).join('')+'</tr>').join(''));
+el('all',D.rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.none}</td><td class="num">${r.before}</td><td class="num">${r.after}</td></tr>`).join(''));
+</script></body></html>

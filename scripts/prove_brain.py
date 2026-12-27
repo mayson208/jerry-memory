@@ -352,6 +352,22 @@ def report(work: Path) -> None:
             what: compared(means(old, what), means(new, what)) for what in (*NUMBERS, "wrong")
         }
     (PROOF / "results.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    data = {
+        "mean": {
+            v: {k: round(statistics.fmean(means(v, k)), 4) for k in NUMBERS} for v in VERSIONS
+        },
+        "found": out["found"],
+        "rows": [
+            {
+                "name": row["note"].replace("-", " "),
+                **{v: means(v, "facts")[n] for v in VERSIONS},
+            }
+            for n, row in enumerate(sample())
+        ],
+    }
+    page = (PROOF / "page.html").read_text(encoding="utf-8")
+    page = re.sub(r"(?m)^const D=.*$", lambda _: f"const D={json.dumps(data)};", page)
+    (PROOF / "page.html").write_text(page, encoding="utf-8")
     print(json.dumps(out, indent=1))
 
 
