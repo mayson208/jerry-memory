@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for budget review, scenario planning, grant writing, public program reporting.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** budget review · scenario planning · grant writing · financial planning prompt
 
 ---
 

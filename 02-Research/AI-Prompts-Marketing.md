@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for search intent, organic reporting, ad copy, campaign analysis.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** SEO prompt · ad copy · marketing campaign
 
 ---
 

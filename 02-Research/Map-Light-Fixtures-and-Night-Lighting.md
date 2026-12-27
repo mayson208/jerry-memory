@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26
 **Why:** Mason wants different light fixtures in the maps, so the light feels like it belongs to the place
 **Related:** [[Map-Small-Details-and-Prop-Placement]] · [[Deadlock-New-York-Map-Art-and-Layout]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[Occluded-Screen-Spill-and-Volumetric-Monitor-Lighting]]
+**Asked as:** light fixtures · street lamps · night lighting · light the map · neon signs in the map · vending machine light · alley lighting
 
 ## Answer first
 Every pool of light needs a **fixture you can see**, and each kind of fixture needs its own color, height, shape and wear. Use cold white street lamps as the base, warm light where people are, and one rare accent (red, at our bar). Model the fixture in Blender, but **make the actual lights in Unity**: a glowing material alone does not light a moving fighter.

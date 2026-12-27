@@ -4,9 +4,10 @@
 **Researched:** YYYY-MM-DD
 **Why:** what prompted it
 **Related:** [[Another-Note]] · [[One-More]]
+**Asked as:** how someone would ask for this · another way · a name that means only this
 
 ## Answer first
-Two or three sentences someone can act on.
+Two or three sentences someone can act on, about 500 characters. Other chats are handed exactly this text.
 
 ## Findings
 Numbers with units and versions. Say what was measured and what is a guess.

@@ -4,6 +4,7 @@
 **Researched:** 2026-12-23
 **Why:** Documenting the mathematical pipeline behind ultra-sharp structural character matching — from Jan Hubička's `AAlib` and Xu & Wong's SIGGRAPH 2010 *Structure-based ASCII Art* to Alex Harri's 6D staggered shape vectors, external directional contrast crunch, and single-fetch GPU LUTs.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
+**Asked as:** sharper ASCII letters · ASCII looks blurry · pick the right character · letters follow the shape
 
 ---
 

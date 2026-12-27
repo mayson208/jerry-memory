@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26
 **Why:** Find the skills xQc uses on the December 2026 coding streams and decide which to rebuild for our own work.
 **Related:** [[Game-and-3D-Agent-Skills]] · [[Agent-Skills-Shortlist]] · [[Game-Design-Prompting]]
+**Asked as:** xQc skills · what xQc uses · vibe coding stream · skills streamers use · hill climb loop
 
 ## Answer first
 xQc dictated a personal set of skills on stream on 2026-12-21 (Twitch VOD 2965387318, 02:06 to 02:18) and reused them on Dec 22 and 24. The one worth copying is **yoink**: match a reference, have a fresh agent look for differences, fix, repeat. **observe** (watch a video) feeds it. No official download was found; the public repos are fan rebuilds.

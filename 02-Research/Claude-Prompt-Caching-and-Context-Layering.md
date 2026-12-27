@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** Understanding how Claude caches prompt prefixes and how context degrades over long coding/assistant sessions directly lowers API spend in Mason's Claude API apps and daily AI workflows (`TOKEN_EFFICIENCY.md`).
 **Related:** [[MCP-Tool-Design-and-Query-Formulation]] · [[Token-Budgeted-Context-Packing]]
+**Asked as:** prompt caching · cache cost · cheaper Claude API · cached tokens
 
 ---
 

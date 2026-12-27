@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26 · **Checked with:** Unity 6000.7.1f1
 **Why:** How to build a movement system that is easy to tune, test and later put online.
 **Related:** [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Game-Prompts-Testing]]
+**Asked as:** character controller · input buffering · movement tests · gray room · tune the movement · fixed ticks · lag test · hit rewind
 
 ## Answer first
 Write movement as one plain function: **state + input = next state**, at a fixed 60 ticks a second. Keep looks, camera and keys outside it. That makes it testable without playing, the same at any frame rate, and suited to online play that re-runs ticks. The online part is planned, not tested yet.

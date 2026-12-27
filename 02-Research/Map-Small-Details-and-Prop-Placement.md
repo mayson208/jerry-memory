@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26
 **Why:** Mason wants very small details in the maps, with items that look naturally placed, so the whole place flows and makes sense
 **Related:** [[Map-Light-Fixtures-and-Night-Lighting]] · [[Deadlock-New-York-Map-Art-and-Layout]] · [[Blender-Model-Design-Fundamentals]] · [[Game-Prompts-Levels]]
+**Asked as:** small details in the map · naturally placed items · make the map feel real · prop placement · set dressing · clutter in the alley · map looks empty · dystopian Tokyo
 
 ## Answer first
 A map feels real when **every object has a cause**: someone put it there, or water, wind or gravity did. So place props as small scenes with an owner, not as an even sprinkle. Build each scene from one big thing, a few medium things and many small ones, then leave calm space around it. Our game is a fast 1v1, so put the detail **below 0.3 m and above 2.7 m** and keep the walls and the middle of the street clean.

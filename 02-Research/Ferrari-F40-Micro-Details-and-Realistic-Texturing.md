@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Researching authentic factory-accurate Ferrari F40 micro-geometry and multi-scale procedural PBR surface imperfections (composite weave print-through, clearcoat orange peel, cast magnesium vs. spun alloy, fluted lamp optics, heat-blued TIG exhaust, and AO cavity weathering) to eliminate "smooth CGI plastic" look in Blender `4.2`–`5.0`.
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Asked as:** F40 materials · F40 textures · F40 carbon · F40 details · F40 realistic
 
 ---
 

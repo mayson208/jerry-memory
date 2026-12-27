@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for procurement, merchandising, construction, gis site selection.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** procurement prompt · construction planning prompt · merchandising · site selection
 
 ---
 

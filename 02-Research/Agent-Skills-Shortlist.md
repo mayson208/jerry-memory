@@ -3,6 +3,10 @@
 **Topic:** Agent skills & Claude Code
 **Researched:** 2026-12-23
 **Related:** [[Game-and-3D-Agent-Skills]] · [[xQc-Vibe-Coding-Skills]] · [[Claude-Code-Local-Research-Lookup]]
+**Asked as:** find skills to install · most popular skills · most downloaded skills · research different skills · skills to help our workflow
+
+## Answer first
+Nine public skills were worth installing, and they went in on 2026-12-23: `grill-me` and `grilling`, `blender-asset-qa`, `blender-hardsurface-modeling`, `blender-core`, `threejs-animation`, `threejs-react-three-fiber`, `writing-for-agents` and `diagnosing-bugs`. Skip the most installed ones (browser, video, Azure): they do nothing for this work. Check a skill's audit before installing, because install counts measure downloads, not quality.
 
 Which public agent skills would help with 3D, prompting and coding. The shortlist was installed the same day; see Installed.
 

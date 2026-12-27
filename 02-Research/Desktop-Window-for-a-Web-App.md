@@ -3,8 +3,10 @@
 **Topic:** Windows & desktop apps
 **Researched:** 2026-12-23
 **Related:** [[Windows-11-Bubble-and-Mac-Style-UI]]
+**Asked as:** web app as a desktop app · open it as an application instead of a website · website in its own window · pywebview · Edge app mode · application rather than a website
 
-**Answer: pywebview with WebView2.** It uses the up-to-date browser already in Windows 11 and adds 6 MB.
+## Answer first
+**Use pywebview with WebView2.** It uses the up-to-date browser already in Windows 11 and adds 6 MB.
 Source of the numbers: JERRYBOT `docs/decisions/0040-room-window-pywebview.md`, which has the full tables.
 Tested with JERRY's three.js room, production build, Windows 11, RTX 4070, 240 Hz screen.
 

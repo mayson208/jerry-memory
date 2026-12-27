@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for architecture, interiors, automotive cgi, material look development.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** architecture render prompt · interior design prompt · car CGI prompt
 
 ---
 

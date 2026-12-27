@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Building a structured surface-level foundation in Blender 3D modeling, topology, modifier pipelines, and render engines to support procedural effects and AI-assisted (`bpy` / MCP) 3D workflows.
 **Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[High-Specificity-Prompting-Keywords]]
+**Asked as:** start modeling in Blender · clean topology · modifier order · quads · model for a game
 
 ---
 

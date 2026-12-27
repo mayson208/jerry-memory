@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Finding exact 3D QA vocabulary, edge-smoothing / corner-rounding workflows, and structured audit prompts so Claude systematically detects and fixes neglected modeling, shading, outline, and assembly flaws during final polish instead of only checking one hero camera angle.
 **Related:** [[Blender-Model-Design-Fundamentals]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[High-Specificity-Prompting-Keywords]]
+**Asked as:** clean up the model · model looks smooth and soft · parts glitch · fix z-fighting · flickering surfaces · decals flicker · parts not connecting · polish the model · edges messed up · flipped normals
 
 ---
 

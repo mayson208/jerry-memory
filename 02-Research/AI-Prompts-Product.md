@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for product brief, ux interviews, usability studies, game prototyping.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** product brief · user interview questions · usability study
 
 ---
 

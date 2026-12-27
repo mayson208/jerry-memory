@@ -1,8 +1,8 @@
 # Research Index
 
 > One line for every note in this folder: what it answers, in the words someone would ask it with.
-> The automatic suggestions (`skills/jerry-brain`) match a message against the note's name, its title and this line,
-> so a note without a line is hard to find. A test checks that every note has one.
+> For people, and for adding a note. To look something up, use the `jerry-brain` skill: this page is long.
+> A test checks that every note has a line.
 
 ---
 

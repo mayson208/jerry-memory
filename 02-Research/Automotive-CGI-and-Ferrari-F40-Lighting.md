@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Researching high-end automotive CGI lighting—specifically sculpting clearcoat reflections, body creases, wheels, and engine-bay details *on a Ferrari F40 model itself*, paired with commercial overhead "drop-light" scrim banks, under-chassis/exhaust glow, and wet-asphalt floor reflections in Blender `4.2`–`5.0`.
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Asked as:** realistic car render · realistic car video · super realistic clip of a car · car trailer · car paint looks wrong · paint less sparkly · glossier paint · make the car look realistic · studio lighting for a car · car reflections
 
 ---
 

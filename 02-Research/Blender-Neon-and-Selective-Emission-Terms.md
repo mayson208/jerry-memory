@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Identifying exact 3D model-design, shader, outline, color-keying, and color-management terms to prompt for localized neon effects on specific parts, outlines, or target colors of a 3D model without getting flat pastel paint.
 **Related:** [[Blender-Effects-and-Prompting-Workflows]] · [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]]
+**Asked as:** neon glow · make it glow · neon sign · emission material · bloom on some objects
 
 ---
 

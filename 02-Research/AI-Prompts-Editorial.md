@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for media pitching, copy editing, localization, sports commentary.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** copy editing prompt · translation prompt · media pitch · sports commentary
 
 ---
 

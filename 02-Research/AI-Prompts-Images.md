@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for product photography, portraits, graphic design, image editing.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** product photo prompt · portrait prompt · image generation prompt · image editing prompt
 
 ---
 

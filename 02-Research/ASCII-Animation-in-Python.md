@@ -3,6 +3,10 @@
 **Topic:** ASCII & drawing in code
 **Researched:** 2026-12-23
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
+**Asked as:** ASCII art animation · glowing ASCII · ASCII with a Python script · how is ASCII art made · 3D letters animation
+
+## Answer first
+Cover a 3D shape with thousands of points, rotate them, flatten them to a grid of letter cells, keep the nearest point in each cell, turn its light into a letter from a ramp such as `.:-=+*%#@`, then add glow. Start from the runnable lessons in `C:\Users\Rachel\Desktop\Coding\ascii-lab`.
 
 How the TikTok ASCII art Mason saved is made, and how to learn it. Runnable lessons: `C:\Users\Rachel\Desktop\Coding\ascii-lab` (private repo `mayson208/ascii-lab`).
 

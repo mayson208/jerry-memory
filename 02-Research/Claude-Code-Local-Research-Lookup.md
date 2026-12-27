@@ -3,28 +3,37 @@
 **Topic:** Agent skills & Claude Code
 **Researched:** 2026-12-22
 **Related:** [[Agent-Skills-Shortlist]] · [[Hybrid-Search-BM25-vs-RRF]]
+**Asked as:** how does Jerry's memory work · Claude reading its brain · jerry-brain hook · brain suggestions · token cost of the memory
 
-Checked 2026-12-22 on Mason's Windows machine.
+## Answer first
+Two hooks and one skill reuse the notes in every project. When a message matches a note, its summary is handed to Claude with the message, so nothing has to be opened. The same happens just before a web search. `/jerry-brain` looks something up on purpose. Everything runs on this PC, stays silent on weak matches, and mentions a note once per chat.
 
-## Automatic suggestions
+## How it works now (2026-12-27)
+| Part | When it runs | What it does |
+|---|---|---|
+| `suggest.py` on `UserPromptSubmit` | every message | hands over at most two summaries, under 350 tokens |
+| `suggest.py` on `PreToolUse` for `WebSearch` | every web search | the same, next to the search result. The search still runs |
+| `remind.py` on `Stop` | after three or more web lookups with no note saved | asks for one, once a chat |
+| `/jerry-brain` | on purpose | the same search with words you choose; weaker matches count too |
 
-[Claude Code skills](https://code.claude.com/docs/en/skills) in the personal skills folder are available across projects. A description gives Claude a choice about when to use a skill. For an automatic check, pair it with the [UserPromptSubmit hook](https://code.claude.com/docs/en/hooks#userpromptsubmit). The hook passes additional context back to Claude when it finds a relevant note.
+- A note matches when the words of one of its "Asked as" phrases stand close together in the message. Or when at least three words, and 40%
+  of a sentence, are in the note's name, title and index line. The long text of a note never counts: nearly every message shares words with it.
+- What is handed over is the note's "Answer first" or "Summary" section, cut at about 500 characters, plus the line numbers of the best
+  section for more. Never the sources, link lists or a bare heading.
+- Messages written by a program are ignored. A chat hears of each note once. Nothing is logged or sent anywhere.
+- Install, undo, switch off: `python scripts/install_brain.py`, `--back`, `--off`. It leaves the hooks of other tools alone.
+- Score it: `python scripts/score_brain.py`. Results are in `docs/ROADMAP.md`.
 
-The installed skill is `~/.claude/skills/jerry-brain`. Its source is `skills/jerry-brain` in this vault. The hook in `~/.claude/settings.json` runs the following command with a five-second timeout. Keep the other hooks in that file when reinstalling or removing this one.
+## Traps
+- Context added before a web search arrives with its result, not before it, so it saves the next searches and not that one
+  ([hooks](https://code.claude.com/docs/en/hooks)).
+- A [skill](https://code.claude.com/docs/en/skills) only offers Claude a choice. A hook runs every time.
+- A hook that fails must end quietly with exit code 0, or it can get in the way of a message.
 
-```text
-C:/Users/Rachel/Desktop/JERRY-MEMORY/.venv/Scripts/python.exe -I -X utf8 C:/Users/Rachel/.claude/skills/jerry-brain/scripts/suggest.py
-```
-
-## Token budget
-
-The local SQLite search uses the existing vault index and updates changed notes. Prompt input arrives on standard input. The helper does not log prompts or call the network. A match adds up to two research filenames and line ranges to Claude's context. Since 2026-12-23 a direct `/jerry-brain` lookup runs the same script with the keywords as its argument, so it follows the same rules and returns locations only. Long messages are searched sentence by sentence, ignoring code, tags and file paths. Suggestions and the lines read from them still count toward the consuming model's context.
-
-Since 2026-12-23 a suggestion needs a match with what a note is about: its name, its title and its line in `_INDEX.md`. At least two topic words must match, making up a quarter of the sentence, and one of them must be shared by four notes or fewer. Words in the text of a note no longer count, because nearly every message shares a few with some long note. Everyday words and messages written by a program are ignored, and a session hears of each note once. On the same 452 recent messages, the old rule gave suggestions for 321 and the new one for 28. A direct lookup accepts weaker matches.
-
-`scripts/remind.py` is an optional `Stop` hook: after three or more web lookups with no note saved, it asks for one, once a session. Mason switched it on in `~/.claude/settings.json` on 2026-12-23. Before it existed, 4 of 12 sessions with that much web research had saved a note.
-
-Before that change, the short query “Blender dramatic lighting” scored 6.8 locally. A minimum score of 8 missed it, so the suggestion helper also accepts 3 or higher when two keywords match the research title. Results are candidates to review, especially for version-sensitive topics.
+## History
+- 2026-12-22: first version, matching on the text of notes. 2026-12-23: on names, titles and index lines only; suggestions on 452 messages fell
+  from 321 to 28. 2026-12-27: summaries instead of line numbers, "Asked as" phrases, and the web search hook.
+- Before `remind.py`, 4 of 12 chats with three or more web lookups had saved a note.
 
 ## Sources
-Tested on Mason's PC, 2026-12-22 and 2026-12-23. Other links are in the text above.
+Tested on Mason's PC, 2026-12-22 to 2026-12-27. Other links are in the text above.

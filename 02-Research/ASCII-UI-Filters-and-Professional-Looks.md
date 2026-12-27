@@ -4,6 +4,7 @@
 **Researched:** 2026-12-24
 **Why:** Designing a studio-grade ASCII filter and look system where every pixel comes strictly from characters (zero painted backdrops), every look translates a real physical or display medium across both grid-rasterized 3D meshes and free-placed procedural glyphs, and minimal Workbench micro-controls give artists real creative agency.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]]
+**Asked as:** ASCII filters · ASCII look presets · CRT look · retro terminal look · Risograph look
 
 ---
 

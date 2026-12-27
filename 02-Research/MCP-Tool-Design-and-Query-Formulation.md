@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** Claude reaches JERRY's vault through `search_memory` and `get_linked_notes` (`docs/MCP.md`), meaning tool schemas and descriptions directly control both retrieval quality and upfront context token cost.
 **Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[Claude-Prompt-Caching-and-Context-Layering]] · [[High-Specificity-Prompting-Keywords]]
+**Asked as:** build an MCP server · MCP tool description · design an MCP tool
 
 ---
 

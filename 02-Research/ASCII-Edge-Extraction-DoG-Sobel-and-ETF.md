@@ -4,6 +4,7 @@
 **Researched:** 2026-12-23
 **Why:** Explaining how veteran real-time ASCII shaders (Garrett Gunnell's `AcerolaFX_ASCII` and Winnemöller/Kang's XDoG + ETF) extract crisp internal and external contour characters (`/ \ | _ -`) where naive depth-thresholding fails.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] · [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]]
+**Asked as:** petals merge · walls vanish · ASCII edges · ASCII outlines · shapes blend together in ASCII
 
 ---
 

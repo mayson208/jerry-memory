@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Full reference dossier (engine/exhaust acoustics, Light-Linked studio & drop-lighting, and semi-hyper-realistic PBR micro-detailing) for Mason's automotive project lineup *(covering the G82 M4 Coupe & shared G80 M3 `S58` architecture colloquially called "G80 M4")*.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] · [[Companion-Traffic-Car-Engine-Sounds]]
+**Asked as:** BMW M4 · BMW M3 · G82 · G80 · Isle of Man green · BMW grille · BMW color
 
 ---
 

@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26
 **Why:** Pick an engine for a hyper-competitive 1v1 shooter with very fast movement and a grungy anime look, built by one developer with an AI agent on a limited token budget.
 **Related:** [[Game-Prompts-Movement]] · [[Game-Prompts-Combat]] · [[Game-and-3D-Agent-Skills]] · [[Next-Project-Options]]
+**Asked as:** which game engine · Unity or Unreal · best engine for a shooter · make a 1v1 shooter · create a movement shooter · Photon Fusion · netcode
 
 ## Answer first
 **Unity 6.7 LTS with Photon Fusion 2.** The hard part is fast movement and hits that feel fair online. Fusion has client prediction and lag compensation built in, and the code is plain C#. It should also use the fewest tokens over the whole game.

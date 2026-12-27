@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for sql modeling, spreadsheet cleanup, business intelligence, visualization.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** SQL prompt · spreadsheet cleanup · data analysis prompt · dashboard prompt
 
 ---
 

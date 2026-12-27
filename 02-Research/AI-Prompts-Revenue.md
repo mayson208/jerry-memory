@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for account planning, pipeline review, customer support, customer retention.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** sales prompt · customer support prompt · customer retention
 
 ---
 

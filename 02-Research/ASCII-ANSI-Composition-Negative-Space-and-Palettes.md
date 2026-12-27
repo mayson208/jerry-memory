@@ -4,6 +4,7 @@
 **Researched:** 2026-12-23
 **Why:** Translating 20+ years of hand-crafted ANSI/ASCII art rules (Roy/SAC, 16colo.rs, Polyducks, *Stone Story RPG*, Kyzrati's *Cogmind*, and Andreas Gysin's `play.core`) into deterministic GPU shader rules.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]]
+**Asked as:** busy scene noisy ASCII · ASCII colors · ANSI art rules · empty space between shapes
 
 ---
 

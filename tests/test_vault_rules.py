@@ -13,8 +13,10 @@ NOTE = """# Wall jumps
 **Topic:** Games
 **Researched:** 2030-01-02
 **Related:** [[Dashes]]
+**Asked as:** how far to jump off a wall · wall jump feels short
 
-Answer.
+## Answer first
+Six meters a second out and eight and a half up, then lock the steering for half a second.
 
 ## Sources
 - https://example.com
@@ -70,6 +72,9 @@ JERRY = "03-People/Jerry.md"
         (WALL, NOTE.replace("** Games", "** Cars"), "**Topic:** Games"),
         (WALL, NOTE.replace("2030-01-02", "last week"), "Researched"),
         (WALL, NOTE.replace("[[Dashes]]", "none"), "Related"),
+        (WALL, NOTE.replace("**Asked as:**", "**Said:**"), "Asked as"),
+        (WALL, NOTE.replace("## Answer first", "## Notes"), "Answer first"),
+        (WALL, NOTE.replace("Six meters", "## Table\nSix meters"), "Answer first"),
         (WALL, NOTE.replace("## Sources", "## More"), "Sources"),
         (INDEX, GOOD[INDEX].replace("| 2 |", "| 3 |"), "table says 3"),
         (INDEX, GOOD[INDEX].replace("how far a wall jump goes", "jumps"), "say what it answers"),

@@ -3,6 +3,10 @@
 **Topic:** Vehicles: general
 **Researched:** 2026-12-22
 **Related:** [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+**Asked as:** car engine sounds · exhaust sound recordings · free engine audio · traffic car sounds
+
+## Answer first
+No free recording with a clear license was found for the Ferrari, Lamborghini or Mustang. For sound made in code, the pitch is rpm / 60 x cylinders / 2, and the table gives each car's engine, top rpm and character. YouTube audio is for listening only, never for the app.
 
 For the JERRY Desk Companion `rarri` drive. Text sources only: no audio was listened to or analysed.
 

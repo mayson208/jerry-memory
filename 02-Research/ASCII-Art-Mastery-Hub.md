@@ -4,6 +4,10 @@
 **Researched:** 2026-12-23
 **Why:** Synthesizing 25+ years of veteran ASCII, ANSI, demoscene, and real-time GPU shader techniques — with runnable GLSL `#version 330` and Python recipes — to elevate procedural 3D ASCII engines from "blurry downsampled text" to crisp, museum-grade moving art.
 **Related:** [[ASCII-Animation-in-Python]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
+**Asked as:** ASCII art quality · professional ASCII art · better textmode art · ASCII art looks bad · ASCII veterans
+
+## Answer first
+Amateur 3D letter art looks blurry because it shrinks a picture and swaps brightness for letters. Do five things instead: take edges from depth and surface direction, match letters by shape, leave one black cell between overlapping shapes, draw letters from distance fields with glow that keeps black black, and carry letters along with the motion. Each has its own note, linked below.
 
 ---
 

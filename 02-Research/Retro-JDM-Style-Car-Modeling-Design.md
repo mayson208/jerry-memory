@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Permanent master design bible in JERRY's memory backing up everything from Mason's retro-JDM / Ferrari F40-style 3D car modeling project: exact visual style specs, the `/car-model-creation` skill & headless Blender 5.3 QA test suite, best-selling vs. viral social media specs for all 9 cars, acoustics, drop-lighting, and semi-hyper-realistic PBR texturing references.
 **Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]]
+**Asked as:** retro JDM · JDM style car · cel-shaded car · cyan outline car · 90s Japanese car look
 
 ---
 

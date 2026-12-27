@@ -3,6 +3,10 @@
 **Topic:** Ideas researched
 **Researched:** 2026-12-23
 **Related:** [[Game-and-3D-Agent-Skills]] · [[Game-Design-Prompting]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+**Asked as:** what should I build next · next project ideas · project we should do next · new project idea
+
+## Answer first
+Recommended then: a Godot racing game whose drivers learn by reinforcement learning, using Mason's ten finished cars. Mason chose the 1v1 movement shooter instead on 2026-12-26, so these are ideas for later. Status of every project: `01-Projects/_INDEX.md`.
 
 What to build after JERRY's room: bigger, with more 3D. **Status: Mason started a different game on 2026-12-26, a 1v1 movement shooter ([[Game-Engine-for-a-1v1-Movement-Shooter]]). These stay as ideas for later.**
 

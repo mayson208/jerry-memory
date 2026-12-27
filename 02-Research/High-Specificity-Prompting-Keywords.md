@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** Expanding `07-Reference/Prompting-Cheat-Sheet.md` with precise CS/engineering vocabulary that produces sharper code, deeper reviews, and lower output-token waste.
 **Related:** [[Prompting-Cheat-Sheet]] · [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]]
+**Asked as:** precise terms for prompts · sharper prompt wording · prompt keywords
 
 ---
 

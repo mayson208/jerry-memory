@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** `docs/ENGINE.md`, `ADR-0012`, and `ADR-0013` show a `1.0` false-hit rate (`0.50` dev / `0.83` test with the BM25 floor of 8) on unanswerable questions — especially *"topic present in vault, specific fact missing"*.
 **Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[Token-Budgeted-Context-Packing]] · [[High-Specificity-Prompting-Keywords]]
+**Asked as:** chatbot makes things up · hallucination · say I don't know · answer not in the notes · RAG wrong answers
 
 ---
 

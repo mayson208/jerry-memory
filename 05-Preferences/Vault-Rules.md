@@ -33,12 +33,16 @@
   - `**Topic:**` a heading of `02-Research/_INDEX.md`, word for word
   - `**Researched:** YYYY-MM-DD`
   - `**Related:**` links to at least one other note
-- Answer first, details after. Give units and versions. Say what was measured and what is a guess.
+  - `**Asked as:**` three to six everyday ways to ask for it, split by ` · `. The automatic suggestions match on these, when the words
+    of one stand close together in a message. Two words or more, or one name that means only this (`F40`)
+- Then `## Answer first` ✔: the answer in two or three sentences, about 500 characters. **Other chats are handed exactly this text**, so it
+  must be useful without the rest of the note.
+- Details after. Give units and versions. Say what was measured and what is a guess.
 - End with `## Sources` ✔: links, or "Measured on Mason's PC". If a source is missing, say so. Never make one up.
 
 ## 4. Connect it
 - Every note has a line in its folder's `_INDEX.md`, or in `00-HOME.md` if the folder has none ✔.
-- That line uses the words someone would ask with. The automatic suggestions match on it.
+- That line says what the note answers. It is for people and for adding notes: lookups use the search, not the index.
 - The counts in the table at the top of the research index are right ✔.
 - Links are `[[Note-Name]]` and lead somewhere ✔. Never `file:///` links ✔: they only work on one PC. Write a path outside the vault as `code`.
 

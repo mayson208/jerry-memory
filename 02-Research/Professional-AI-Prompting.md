@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Retrieve practical wording from experienced AI users without pasting a whole prompt library.
 **Related:** [[Game-Design-Prompting]] · [[Roblox-Design-Prompting]] · [[AI-Prompts-Software]] · [[AI-Prompts-Agents]]
+**Asked as:** write a better prompt · professional prompt · expert prompt wording · prompt library
 
 ---
 

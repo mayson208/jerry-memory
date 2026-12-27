@@ -170,6 +170,18 @@ def check_research(vault: Vault, notes: list[str]) -> list[tuple[str, str]]:
             problems.append((path, "needs '**Researched:** YYYY-MM-DD' under the title"))
         if not re.search(r"^\*\*Related:\*\* .*\[\[", head, flags=re.M):
             problems.append((path, "needs '**Related:**' with a link under the title"))
+        asked = re.search(r"^\*\*Asked as:\*\* (.+)$", head, flags=re.M)
+        if not asked or len(asked[1].split()) < 2:
+            problems.append(
+                (path, "needs '**Asked as:**' with everyday ways to ask, split by ' · '")
+            )
+        answer = re.search(
+            r"^## (?:Answer first|Summary)$\n(.*?)(?=^## |\Z)", text, flags=re.M | re.S
+        )
+        if not answer or len(answer[1].split()) < 15:
+            problems.append(
+                (path, "needs '## Answer first' with the answer in two or three sentences")
+            )
         if not re.search(r"^## Sources$", text, flags=re.M):
             problems.append((path, "needs a '## Sources' section"))
     return problems

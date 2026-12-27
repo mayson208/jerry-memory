@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for rag search, context budget, model evaluation, agent testing.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** agent testing prompt · RAG prompt · model evaluation prompt
 
 ---
 

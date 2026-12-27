@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for requirements, architecture, regression testing, code review.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** code review prompt · architecture prompt · regression test prompt · requirements prompt
 
 ---
 

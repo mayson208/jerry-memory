@@ -4,6 +4,7 @@
 **Researched:** 2026-12-23
 **Why:** Solving blurry small/rotated ASCII glyphs and muddy gray bloom haze using Viktor Chlumský's Multi-channel Signed Distance Fields (MSDF) and dual-zone HDR bloom with black-floor preservation.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[ASCII-Shape-Vectors-and-Directional-Crunch]] · [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]]
+**Asked as:** crisp small letters · glow on pure black · rotated letters blurry · font atlas
 
 ---
 

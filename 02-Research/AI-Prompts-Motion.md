@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for camera direction, focus pulling, character animation, atmospheric loops.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** video generation prompt · camera movement prompt · cinematic prompt · focus pull
 
 ---
 

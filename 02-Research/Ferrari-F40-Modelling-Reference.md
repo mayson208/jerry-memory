@@ -3,6 +3,10 @@
 **Topic:** Vehicles: one car each
 **Researched:** 2026-12-22
 **Related:** [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Asked as:** model the F40 · research on the F40 · F40 size · F40 dimensions · F40 blueprint · Ferrari F40
+
+## Answer first
+The road car is 4358 mm long, 1970 wide and 1124 high, with a 2450 mm wheelbase, 1594 / 1606 mm track, and 245/40 R17 front and 335/35 R17 rear tires. Build the wedge nose, NACA ducts, tall wing and louvred engine cover from the shape checklist. Check against the four-view drawing before adding detail.
 
 Gathered to build `tools/blender/build_f40.py` in JERRYBOT (branch `feat/companion-animations`).
 

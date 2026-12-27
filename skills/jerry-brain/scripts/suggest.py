@@ -1,14 +1,18 @@
-"""Claude Code UserPromptSubmit. Return research references only, with no network or prompt log."""
+"""Hands a research note's summary to Claude when a message needs it. No network, no prompt log.
 
+Run by Claude Code with a message (UserPromptSubmit) or a web search (PreToolUse) on standard input,
+or by the skill with search words as arguments. Says nothing when unsure.
+"""
+
+import contextlib
 import json
+import math
 import re
 import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
-
-from jerry_memory.config import Config
-from jerry_memory.search import Searcher
+from typing import NamedTuple
 
 VAULT = Path.home() / "Desktop" / "JERRY-MEMORY"
 # Everyday words, and words in nearly every message to an agent. They never say which note is meant.
@@ -26,38 +30,78 @@ STOP = frozenset(
     well what when where which who why will with word work worth would write yes you your zero
     """.split()  # noqa: SIM905 (easier to read than 200 quoted words)
 )
-
+FILLER = frozenset("a an and are be for in is it my of on our or so that the this to with".split())  # noqa: SIM905
 
 # Written by a program or another agent, not by Mason: whoever sent it has its own context already.
 AUTOMATIC = re.compile(
     r"\[T3 Code|\[SYSTEM|\[Orca|<|\W*From: |From the coordinating thread|Update on pull request"
     r"|The thread you launched|This session is being continued|\[Your memory/|Context handoff"
-    r"|Note: the T3 server restarted|Continue where you left off"
+    r"|Note: the T3 server restarted|Continue where you left off|You are in a side chat"
+    r"|Delegated task node:|You are working inside Orca"
 )
-SHARE = 0.25  # of the words in a sentence, how many must be about the note
+LEAST = 3  # words about the note a sentence needs if it matches no phrase, or all of a shorter one
+SHARE = 0.4  # of the words in that sentence, how many must be about the note
 DISTINCT = 4  # a topic word shared by more notes than this does not say which one is meant
+SLACK = 5  # other words allowed between the words of an "Asked as" phrase
+CLOSE = 0.5  # a second note this much weaker than the best one is left out
+LONGEST = 500  # characters of one summary: two of them stay under 350 tokens
+SKIPPED = re.compile(r"\b(sources?|related|links|references|reading|summary|answer first)\b", re.I)
+INTRO = "From JERRY's saved research. Skip it if it does not fit the task."
+
+
+class Section(NamedTuple):
+    heading: str
+    first: int  # line numbers in the file
+    last: int
+    text: str
+
+
+class Note(NamedTuple):
+    path: str
+    about: frozenset[str]  # words of its name, title and index line
+    asked: list[list[str]]  # the everyday phrases of its "Asked as" line
+    text: str
+
+
+def stem(word: str) -> str:
+    """So that "modeling" finds "models" and "hallucinations" finds "hallucination"."""
+    word = re.sub(r"(?<=\w{2}[^\Ws])s$", "", word.lower())
+    short = re.sub(r"(?:ing|ed)$", "", word)
+    if len(short) >= 4 and short != word:
+        word = re.sub(r"([^\Wlsz])\1$", r"\1", short)
+    return re.sub(r"(?<=\w{3})e$", "", re.sub(r"ll$", "l", word))
 
 
 def words(text: str) -> list[str]:
-    """Lower case, and without a plural s, so that "hallucinations" finds "hallucination"."""
-    found = re.findall(r"[^\W_]{3,32}\b", text)
-    return [re.sub(r"(?<=\w{2}[^\Ws])s$", "", w.lower()) for w in found]
+    return [stem(word) for word in re.findall(r"[^\W_]{3,32}\b", text)]
 
 
-def queries(prompt: str, names: frozenset[str], least: int = 2) -> list[list[str]]:
+def spoken(text: str) -> list[str]:
+    """Every word but the filler, for phrases: "M4" and "how many" count here."""
+    found = re.findall(r"[^\W_]+", text.replace("'", "").replace("\u2019", ""))
+    return [stem(word) for word in found if word.lower() not in FILLER]
+
+
+STOPPED = frozenset(map(stem, STOP)) | STOP
+
+
+def plain(prompt: str) -> str:
+    """The message without code, tags, addresses and paths."""
+    code = r"```.*?(```|$)|`[^`\n]*`|<[^<>\n]*>|https?://\S+"
+    text = re.sub(code, " ", prompt[:16384], flags=re.S)
+    return re.sub(r"\b[A-Za-z]:[\\/]\S*|\S*[\\/]\S*[\\/]\S*", " ", text)
+
+
+def queries(text: str, names: frozenset[str], least: int = 2) -> list[list[str]]:
     """Search terms for each sentence, so a long message cannot bury the real question.
 
     Three letters are enough for an abbreviation (RAG, MCP) and for a word in the name of a note.
     """
-    text = re.sub(
-        r"```.*?(```|$)|`[^`\n]*`|<[^<>\n]*>|https?://\S+", " ", prompt[:16384], flags=re.S
-    )
-    text = re.sub(r"\b[A-Za-z]:[\\/]\S*|\S*[\\/]\S*[\\/]\S*", " ", text)
     short = names | {w.lower() for w in re.findall(r"\b[A-Z]{3}\b", text)}
 
     def terms(part: str) -> list[str]:
         kept = [w for w in dict.fromkeys(words(part)) if len(w) > 3 or w in short]
-        return [w for w in kept if w not in STOP and not w.isdecimal()][:40]
+        return [w for w in kept if w not in STOPPED and not w.isdecimal()][:40]
 
     everything = terms(text)
     # A short message is one topic, even when it is spread over two sentences.
@@ -65,65 +109,148 @@ def queries(prompt: str, names: frozenset[str], least: int = 2) -> list[list[str
     return [part for part in parts if len(part) >= least][:40]
 
 
-def topics(root: Path) -> dict[str, set[str]]:
-    """What each research note is about: the words of its name, its title and its line in the index.
-
-    Not the words of its text: nearly every message shares a few words with some long note.
-    """
+def read_notes(root: Path) -> list[Note]:
+    """Every research note. Its long text is not matched: any message shares words with it."""
     folder = root / "02-Research"
     index = folder / "_INDEX.md"
     lines = index.read_text(encoding="utf-8", errors="ignore") if index.exists() else ""
-    about = dict(re.findall(r"^- \[\[([^\]|]+)[^\]]*\]\](.*)$", lines, flags=re.M))
-    notes = {}
-    for path in folder.glob("*.md"):
+    listed = dict(re.findall(r"^- \[\[([^\]|]+)[^\]]*\]\](.*)$", lines, flags=re.M))
+    notes = []
+    for path in sorted(folder.glob("*.md")):
         if path.stem != "_INDEX":
-            text = path.read_text(encoding="utf-8", errors="ignore")
+            text = path.read_text(encoding="utf-8-sig", errors="ignore")
             title = re.search(r"^# (.+)$", text, flags=re.M)
-            said = f"{path.stem} {title[1] if title else ''} {about.get(path.stem, '')}"
-            notes[f"02-Research/{path.stem}"] = set(words(said))
+            asked = re.search(r"^\*\*Asked as:\*\* (.+)$", text, flags=re.M)
+            phrases = asked[1].split("\u00b7") if asked else []
+            said = f"{path.stem} {title[1] if title else ''} {listed.get(path.stem, '')}"
+            notes.append(
+                Note(
+                    f"02-Research/{path.name}",
+                    frozenset(words(said)),
+                    [phrase for phrase in map(spoken, phrases) if phrase],
+                    text,
+                )
+            )
     return notes
+
+
+def said_in(phrase: list[str], message: list[str], places: dict[str, list[int]]) -> bool:
+    """Whether the words of a phrase stand close together in the message, in any order."""
+    if any(word not in places for word in phrase):
+        return False
+    reach = len(phrase) + (SLACK if len(phrase) > 1 else 0)
+    rarest = min(phrase, key=lambda word: len(places[word]))
+    return any(
+        set(phrase) <= set(message[start : start + reach])
+        for at in places[rarest]
+        for start in range(max(0, at - reach + 1), at + 1)
+    )
+
+
+def rank(prompt: str, notes: list[Note], asked: bool = False) -> list[tuple[float, Note]]:
+    """The notes a message is about, best first. `asked`: a weaker match is worth showing too."""
+    text = plain(prompt)
+    count = Counter(word for note in notes for word in note.about)
+    searches = queries(text, frozenset(count), 1 if asked else 2)
+    message = spoken(text)
+    places: dict[str, list[int]] = {}
+    for at, word in enumerate(message):
+        places.setdefault(word, []).append(at)
+    found = []
+    for note in notes:
+        score = 0.0
+        for terms in searches:
+            match = note.about.intersection(terms)
+            telling = [word for word in match if count[word] <= DISTINCT]
+            if asked or (telling and len(match) >= max(min(LEAST, len(terms)), SHARE * len(terms))):
+                score = max(score, sum(1 / count[word] + 0.5 for word in match))
+        # Someone wrote these phrases down as ways to ask for this very note, so they weigh more.
+        # A single word is only written down when it names the subject, such as "F40".
+        hits = [phrase for phrase in note.asked if said_in(phrase, message, places)]
+        score += sum(1 + max(1.5, 0.5 * len(phrase)) for phrase in hits)
+        if score:
+            found.append((score, note))
+    return sorted(found, key=lambda pair: -pair[0])
+
+
+def sections(text: str) -> list[Section]:
+    lines = re.sub(r"```.*?(```|\Z)", lambda m: "\n" * m[0].count("\n"), text, flags=re.S)
+    starts = [
+        (n, line.lstrip("# ").strip())
+        for n, line in enumerate(lines.split("\n"), start=1)
+        if re.match(r"#{2,3} \S", line)
+    ]
+    whole = text.split("\n")
+    ends = [*(n - 1 for n, _ in starts[1:]), len(whole)][: len(starts)]
+    return [
+        Section(name, first, last, "\n".join(whole[first:last]))
+        for (first, name), last in zip(starts, ends, strict=True)
+    ]
+
+
+def summary(note: Note) -> str:
+    """The note's own summary as one short paragraph, cut at the end of a sentence."""
+    parts = sections(note.text)
+    chosen = [
+        part.text for part in parts if re.match(r"(answer first|summary)\b", part.heading, re.I)
+    ]
+    body = (
+        chosen[0] if chosen else re.sub(r"^(#|\*\*[A-Z][\w ]+:\*\*).*$", "", note.text, flags=re.M)
+    )
+    kept = [line.strip() for line in body.split("\n") if not re.match(r"\s*(\||---|```|#)", line)]
+    text = re.sub(r"\s+", " ", " ".join(kept)).replace("**", "").strip()
+    if len(text) <= LONGEST:
+        return text
+    cut = text[:LONGEST]
+    end = max(cut.rfind(mark) for mark in (". ", "; ", ") "))
+    return cut[: end + 1].rstrip("; ") if end > LONGEST // 3 else cut.rsplit(" ", 1)[0] + " ..."
+
+
+def best_section(note: Note, prompt: str) -> Section | None:
+    """Where the rest of the answer is. Never the sources, links or a bare heading."""
+    terms = {word for word in words(plain(prompt)) if word not in STOPPED}
+    best, most = None, 0.0
+    for part in sections(note.text):
+        if SKIPPED.search(part.heading) or len(words(part.text)) < 15:
+            continue
+        inside = Counter(words(part.text))
+        score = 3 * len(terms.intersection(words(part.heading)))
+        score += sum(math.log1p(inside[word]) for word in terms) / math.log(20 + len(inside))
+        if score > most:
+            best, most = part, score
+    return best
+
+
+def by_text(prompt: str, notes: list[Note]) -> list[tuple[float, Note]]:
+    """For a direct lookup: notes that hold every search word somewhere in their text."""
+    terms = {word for word in words(prompt) if word not in STOPPED}
+    found = []
+    for note in notes:
+        inside = Counter(words(note.text))
+        if terms and all(inside[word] for word in terms):
+            found.append((sum(math.log1p(inside[word]) for word in terms), note))
+    return sorted(found, key=lambda pair: -pair[0])
 
 
 def suggest(
     prompt: str, root: Path, shown: frozenset[str] = frozenset(), asked: bool = False
 ) -> str:
-    """At most two places to read, or nothing.
+    """At most two summaries, each with the place to read more, or nothing.
 
-    `shown`: notes this session was pointed to before. `asked`: someone is looking something up, so
-    a weaker match is still worth showing.
+    `shown`: notes this session was given before. `asked`: someone is looking something up.
     """
     if not root.is_dir() or prompt.lstrip().startswith("/") or AUTOMATIC.match(prompt.lstrip()):
         return ""
-    notes = topics(root)
-    searches = queries(prompt, frozenset().union(*notes.values()), 1 if asked else 2)
-    if not searches:
-        return ""
-    count = Counter(word for about in notes.values() for word in about)
-    best = {}
-    with Searcher(Config.for_vault(root), min_fts_score=3) as engine:
-        for terms in searches:
-            matched = {note: about.intersection(terms) for note, about in notes.items()}
-            result = engine.search(
-                " ".join(terms), mode="fts", k=30, token_budget=12000, max_per_note=2
-            )
-            for hit in result.hits:
-                about = matched.get(hit.note_id, set())
-                if hit.note_id not in notes or hit.note_id in shown:
-                    continue
-                telling = [word for word in about if count[word] <= DISTINCT]
-                enough = max(2, SHARE * len(terms))
-                if not asked and (len(about) < enough or not telling):
-                    continue
-                if asked and not about and not set(terms) <= set(words(hit.text)):
-                    continue
-                score = sum(1 / count[word] for word in about) + len(about) + hit.score / 100
-                if hit.note_id not in best or score > best[hit.note_id][0]:
-                    best[hit.note_id] = (score, hit)
-    top = [hit for _, hit in sorted(best.values(), key=lambda pair: -pair[0])[:2]]
-    if not top:
-        return ""
-    refs = [f"{h.citation.note_path} L{h.citation.start_line}-{h.citation.end_line}" for h in top]
-    return "Local /jerry-brain research candidates. Use only if relevant.\n" + "\n".join(refs)
+    notes = read_notes(root)
+    ranked = rank(prompt, notes, asked) or (by_text(prompt, notes) if asked else [])
+    top = [note for score, note in ranked[:2] if score >= CLOSE * ranked[0][0]]
+    parts = []
+    for note in top:
+        if note.path not in shown and (text := summary(note)):
+            more = best_section(note, prompt)
+            place = f'\nMore: "{more.heading[:80]}", lines {more.first}-{more.last}' if more else ""
+            parts.append(f"[{note.path}] {text}{place}")
+    return "\n".join([INTRO, *parts]) if parts else ""
 
 
 def once(prompt: str, session: str, root: Path) -> str:
@@ -133,28 +260,26 @@ def once(prompt: str, session: str, root: Path) -> str:
     shown = memo.read_text(encoding="utf-8").split("\n") if name and memo.exists() else []
     text = suggest(prompt, root, frozenset(shown))
     if text and name:
-        new = re.findall(r"^(.+)\.md L\d", text, flags=re.M)
+        new = re.findall(r"^\[(02-Research/[^\]]+)\]", text, flags=re.M)
         memo.write_text("\n".join([*shown, *new]), encoding="utf-8")
     return text
 
 
-if __name__ == "__main__" and len(sys.argv) > 1:  # direct lookup from the skill
-    print(suggest(" ".join(sys.argv[1:]), VAULT, asked=True) or "No saved research found.")
-elif __name__ == "__main__":
-    try:
-        message = json.load(sys.stdin)
-        text = once(message["prompt"], message.get("session_id", ""), VAULT)
-        if text:
-            print(
-                json.dumps(
-                    {
-                        "hookSpecificOutput": {
-                            "hookEventName": "UserPromptSubmit",
-                            "additionalContext": text,
-                        }
-                    }
-                )
-            )
-    except Exception:
-        # A locked index or malformed input must not block the user's prompt.
-        pass
+def answer(message: dict, root: Path) -> str:
+    """What a hook prints for a message, or for a web search about to run."""
+    event = message.get("hook_event_name", "UserPromptSubmit")
+    prompt = message["prompt"] if "prompt" in message else message["tool_input"]["query"]
+    text = once(prompt, message.get("session_id", ""), root)
+    if not text:
+        return ""
+    return json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}})
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) > 1:  # direct lookup from the skill
+        print(suggest(" ".join(sys.argv[1:]), VAULT, asked=True) or "No saved research found.")
+    else:
+        # A missing note or malformed input must not block the message.
+        with contextlib.suppress(Exception):
+            print(answer(json.load(sys.stdin), VAULT), end="")

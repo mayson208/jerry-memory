@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26 · **Last tested:** 2026-12-26
 **Why:** Reusable moves, rules and starting numbers for any movement-heavy game, so nothing is worked out twice.
 **Related:** [[Movement-Code-and-Testing]] · [[Game-Prompts-Movement]] · [[Game-Prompts-Combat]] · [[Game-Engine-for-a-1v1-Movement-Shooter]]
+**Asked as:** dash down · air dash · wall bounce · wall run · wall jump · carry momentum · changes to the movement · movement feels · movement shooter · GunZ · guard and slash
 
 ## Answer first
 Start from the table below, put every number on a slider, and let Mason tune by playing. The numbers suit a fast third-person game with a 1.8 m character. They are JERRY's starting guesses that played well, not values measured from GunZ or any other game.

@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for mock interviews, language learning, ux microcopy, it knowledge base.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** mock interview · learn a language prompt · UX microcopy · IT knowledge base
 
 ---
 

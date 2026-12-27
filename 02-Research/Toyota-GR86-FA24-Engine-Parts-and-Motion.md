@@ -4,6 +4,7 @@
 **Researched:** 2026-12-27
 **Why:** Mason asked for every working part inside the 2026 GR86 engine, for our own 3D model of the car
 **Related:** [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Asked as:** GR86 · GR86 engine · FA24 · boxer engine · how an engine moves · pistons and crank · Subaru BRZ · model an engine
 
 ## Answer first
 The 2026 GR86 uses Subaru's FA24D: a 2.4 L flat four, no turbo, 228 hp. Two pairs of pistons lie flat and punch

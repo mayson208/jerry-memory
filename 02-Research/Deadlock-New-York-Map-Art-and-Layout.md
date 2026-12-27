@@ -4,6 +4,7 @@
 **Researched:** 2026-12-26
 **Why:** Mason likes this map and wants its lessons for the movement shooter's first arena
 **Related:** [[Game-Prompts-Levels]] · [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Blender-Dramatic-Character-and-Drop-Lighting]]
+**Asked as:** Deadlock map · Deadlock art style · Cursed Apple · Deadlock New York
 
 ## Answer first
 Deadlock's map ("The Cursed Apple") is a 1950s occult Manhattan at night. The look comes from four things: **real early-1900s New York buildings with simple, chunky shapes; a dark, dull base; one strong light color per area; and warm windows against a cold blue sky.** It plays well because almost every spot has three or four ways in, at different heights.

@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
 **Related:** [[Game-Prompts-Core]] · [[Game-Prompts-Movement]] · [[Game-Prompts-Levels]] · [[Game-Prompts-Combat]]
+**Asked as:** game design prompts · prompts for making a game · write a game design prompt
 
 ---
 

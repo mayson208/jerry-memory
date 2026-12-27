@@ -4,6 +4,7 @@
 **Researched:** 2026-12-23
 **Why:** Eliminating character boiling and the NPR "shower-door effect" in moving 3D ASCII art, placing surface-attached streamline letters on living creatures, and architecting the video-to-ASCII pipeline for high-speed 60s anime fight clips.
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] · [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] · [[ASCII-Animation-in-Python]]
+**Asked as:** anime fight clip · turn a video into ASCII · ASCII flicker · letters swim · optical flow · letters stick to the surface
 
 ---
 

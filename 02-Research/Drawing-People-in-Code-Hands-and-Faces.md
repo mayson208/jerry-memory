@@ -3,6 +3,10 @@
 **Topic:** ASCII & drawing in code
 **Researched:** 2026-12-24
 **Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Animation-in-Python]]
+**Asked as:** draw a hand · draw a face · face and hand · anime face in code · fingers look wrong
+
+## Answer first
+Build a hand from capsules around the bones, melted together, with knuckles on an arc and each finger bending around parallel axes. From the side, an eye is a wedge with a round front, not an almond. Two tones, a warm dark line, a bright rim and a cool light from below do more than extra detail.
 
 2026-12-24, for Asciimuse. Search summaries read, not the full tutorials. What was built from it was checked by eye at full size.
 

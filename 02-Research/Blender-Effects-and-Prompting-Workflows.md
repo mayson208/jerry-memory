@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Mapping how visual effects are built across Blender's four procedural subsystems and how to prompt LLMs (`bpy` scripts or Blender MCP) using exact node/socket vocabulary without version-drift hallucinations.
 **Related:** [[Blender-Model-Design-Fundamentals]] · [[High-Specificity-Prompting-Keywords]] · [[MCP-Tool-Design-and-Query-Formulation]]
+**Asked as:** particle effects in Blender · geometry nodes · water splash effect · come out of the water · VFX in Blender · smoke and fire · puddle effect
 
 ---
 

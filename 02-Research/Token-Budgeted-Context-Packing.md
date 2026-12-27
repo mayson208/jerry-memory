@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** JERRY packs retrieved heading-chunks into a 1,500-approx-token budget (`chars/4`, max 2 chunks per note, `ADR-0005` & `ADR-0007`), directly affecting how much noise enters Claude's context window and where key facts land.
 **Related:** [[Hybrid-Search-BM25-vs-RRF]] · [[RAG-Abstention-and-False-Hits]] · [[Claude-Prompt-Caching-and-Context-Layering]]
+**Asked as:** token efficiency · use fewer tokens · reduce token usage · Claude usage too high · fit more in context · save tokens
 
 ---
 

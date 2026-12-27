@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Building technical and acoustic reference context on the Ferrari F40's twin-turbo flat-plane V8 and signature triple-pipe wastegate exhaust sound for future project work (procedural audio/DSP, 3D visual/exhaust effects, or high-specificity prompting).
 **Related:** [[Ferrari-F40-Modelling-Reference]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Car-Model-Creation-Skill-and-QA-Checklist]]
+**Asked as:** engine inside the F40 · F40 engine · F40 sound · F40 exhaust
 
 ---
 

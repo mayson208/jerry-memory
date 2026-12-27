@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Retrieve professional game design vocabulary and testable AI prompts by task.
 **Related:** [[Game-Design-Prompting]]
+**Asked as:** playtest plan · playtest questions · difficulty diagnosis
 
 ---
 

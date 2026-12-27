@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Building a clean surface-level foundation on how 3D character/model animation works in Blender, which animation method fits each body part, Blender 4.4–5.0 breaking Python API traps, and how to prompt Claude for natural looping animations.
 **Related:** [[Blender-Model-Design-Fundamentals]] · [[Blender-Effects-and-Prompting-Workflows]] · [[Blender-Model-QA-and-Polish-Prompting]]
+**Asked as:** animate the character · make an animation · start on animations · animation state · rig the model · walk cycle · idle loop · keyframes · legs move wrong
 
 ---
 

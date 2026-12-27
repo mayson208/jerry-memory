@@ -4,6 +4,7 @@
 **Researched:** 2026-12-22
 **Why:** Mason needs exact cinematography/3D terminology and high-specificity prompts to make light visibly project off the front of a computer monitor (or phone/screen prop) when the camera only sees the dark back of the monitor.
 **Related:** [[Blender-Neon-and-Selective-Emission-Terms]] · [[Blender-Dramatic-Character-and-Drop-Lighting]]
+**Asked as:** light from a monitor · screen glow on the face · computer screen light · light from a phone screen
 
 ---
 

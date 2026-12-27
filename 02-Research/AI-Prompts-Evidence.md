@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for data journalism, literature review, legal document analysis, healthcare documentation.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** literature review · legal document analysis · data journalism · healthcare documentation
 
 ---
 

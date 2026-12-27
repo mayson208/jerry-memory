@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
 **Related:** [[Roblox-Prompts-Studio]] · [[Roblox-Prompts-Genres]] · [[Roblox-Prompts-Progression]] · [[Roblox-Prompts-Onboarding]]
+**Asked as:** Roblox prompts · Roblox game design
 
 ---
 

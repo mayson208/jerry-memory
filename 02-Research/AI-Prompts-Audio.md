@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for music composition, foley, ambience, voice direction.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** music prompt · sound design prompt · foley prompt · voice direction
 
 ---
 

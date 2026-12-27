@@ -4,6 +4,7 @@
 **Researched:** 2026-12-21
 **Why:** Baseline evals in `docs/ENGINE.md` showed SQLite FTS5 keyword search (`MRR@10 0.82`) outperforming un-reranked RRF hybrid search (`0.75` with `fastembed`, `0.60` with `hashing`).
 **Related:** [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]] · [[Token-Budgeted-Context-Packing]]
+**Asked as:** keyword search or embeddings · vector search · hybrid search · rerank results · search quality
 
 ---
 

@@ -4,6 +4,7 @@
 **Researched:** 2026-12-25
 **Why:** Find precise language for tutoring, lesson planning, coaching, employee onboarding.
 **Related:** [[Professional-AI-Prompting]]
+**Asked as:** tutoring prompt · lesson plan · employee onboarding · coaching prompt
 
 ---
 
