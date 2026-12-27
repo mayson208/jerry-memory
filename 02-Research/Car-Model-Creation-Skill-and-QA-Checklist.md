@@ -9,7 +9,7 @@
 ---
 
 ## Answer first
-Use the `/car-model-creation` skill: build the stock car first, then add mods on top. Before any picture, run `verify_car_pre_render.py` with the factory length, width, height and wheelbase, and a side photo if there is one. It checks shape, wheels and textures in about 1 second and prints text. Render only when every `[FAIL]` is gone.
+Use the `/car-model-creation` skill: build the stock car first, then add mods on top. Before any picture, run `verify_car_pre_render.py` with the factory length, width, height and wheelbase, and a side photo if there is one. It checks shape, wheels and textures in about 1 second and prints text. Then `check_tire_fit.py` for the tires ([[Car-Tire-and-Rim-Fit]]). Render only when every `[FAIL]` is gone.
 
 ## What the check looks at
 | Part | Passes when | Catches |

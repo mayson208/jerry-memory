@@ -12,6 +12,7 @@ Counted from saved chats on 2026-12-27. The older counts are Claude's reading of
 | Cars, engines | Shape and proportions do not match the real one: nose, grille, body lines, length | Measured against the real thing, as exact as possible | 6 | `realistic-mechanical-models`, `car-model-creation` |
 | Cars | Lamps look flat or fake | Depth behind a clear cover, accurate to that car | 4 | `car-model-creation` |
 | Models | Parts float, do not join, or glitch where they meet | Everything connected and clean from every side | 4 | `realistic-mechanical-models` |
+| Cars | The tire does not take up the full rim: a gap at the lip | Rubber tight against the rim on both sides, right the first time, on every model with a tire | 1 | `car-model-creation` |
 | Cars | Paint looks like grains of sand, or flat and hazy | Smooth, deep and glossy, like a wet photo | 2 | |
 | Cars | One more red car | A color not used yet | 1 | |
 | Cat | Stiff or lumpy shapes (tail, ears, chin, arms) | Soft, round and flowing | 4 | |

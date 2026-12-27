@@ -12,7 +12,7 @@
 | [[#Movement shooter: engine, moves & maps]] | 6 | Which engine, moves with numbers, how to code and test them, map design, props and lights |
 | [[#Roblox]] | 1 | Limits, saves, sales, cheaters, and asking Studio Assistant |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
-| [[#Vehicles: general]] | 4 | Car workflow, styles, paint, engine sounds |
+| [[#Vehicles: general]] | 5 | Car workflow, tires, styles, paint, engine sounds |
 | [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
 | [[#ASCII & drawing in code]] | 8 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
@@ -49,6 +49,7 @@
 
 ## Vehicles: general
 - [[Car-Model-Creation-Skill-and-QA-Checklist]] — the car modeling workflow and its script that checks size, outline, wheels and materials before any render
+- [[Car-Tire-and-Rim-Fit]] — make a tire fill its rim: no gap or black ring at the lip, rim width in mm, stretched tires, and the check that measures every wheel
 - [[Retro-JDM-Style-Car-Modeling-Design]] — our cartoon car style (navy sheet, cyan outlines), the list of finished cars with sizes, and known mods, widebody kits and wheels for each
 - [[Automotive-CGI-and-Ferrari-F40-Lighting]] — realistic car renders: paint that looks like plastic, glitter or stucco, clear coat values, studio light panels, wet floor
 - [[Companion-Traffic-Car-Engine-Sounds]] — free engine sound recordings and licenses for the cars driving past JERRY's window
