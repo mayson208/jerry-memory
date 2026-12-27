@@ -12,8 +12,8 @@
 | [[#Movement shooter: engine, moves & maps]] | 6 | Which engine, moves with numbers, how to code and test them, map design, props and lights |
 | [[#Roblox]] | 1 | Limits, saves, sales, cheaters, and asking Studio Assistant |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
-| [[#Vehicles: general]] | 5 | Car workflow, styles, paint, engine sounds |
-| [[#Vehicles: one car each]] | 14 | Sizes, lamps, sound and details per car |
+| [[#Vehicles: general]] | 4 | Car workflow, styles, paint, engine sounds |
+| [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
 | [[#ASCII & drawing in code]] | 9 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
@@ -48,27 +48,25 @@
 - [[Occluded-Screen-Spill-and-Volumetric-Monitor-Lighting]] — light from a computer monitor or phone screen seen from behind: screen spill, volumetric light cone, bezel glow, in Blender and Three.js
 
 ## Vehicles: general
-- [[Car-Model-Creation-Skill-and-QA-Checklist]] — the two-part car modeling workflow and its headless checks before any render
-- [[Car-Specs-Best-Selling-vs-Social-Media-Builds]] — factory specs against viral builds for nine cars: stance, wheels, widebody
-- [[Retro-JDM-Style-Car-Modeling-Design]] — retro JDM look: cel-shaded cyan outline, widebody proportions, period wheels
-- [[Automotive-CGI-and-Ferrari-F40-Lighting]] — studio car renders: softbox, drop lighting, paint reflections
+- [[Car-Model-Creation-Skill-and-QA-Checklist]] — the car modeling workflow and its script that checks size, outline, wheels and materials before any render
+- [[Retro-JDM-Style-Car-Modeling-Design]] — our cartoon car style (navy sheet, cyan outlines), the list of finished cars with sizes, and known mods, widebody kits and wheels for each
+- [[Automotive-CGI-and-Ferrari-F40-Lighting]] — realistic car renders: paint that looks like plastic, glitter or stucco, clear coat values, studio light panels, wet floor
 - [[Companion-Traffic-Car-Engine-Sounds]] — free engine sound recordings and licenses for the cars driving past JERRY's window
 
 ## Vehicles: one car each
-- [[Aston-Martin-DB12-Specs-Lighting-Details]] — DB12 sizes, sound, lamps and small details
-- [[BMW-G82-G80-M4-Specs-Lighting-Details]] — BMW M4 and M3 sizes, sound, lamps and small details
+- [[Aston-Martin-DB12-Specs-Lighting-Details]] — DB12 sizes, engine sound, carbon ceramic brakes, paint and details
+- [[BMW-G82-G80-M4-Specs-Lighting-Details]] — BMW M4 and M3 sizes, engine sound and rasp, CSL tail lights and details
 - [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] — F40 twin-turbo V8 and triple exhaust sound
-- [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] — F40 materials, carbon weave, vents and PBR textures
-- [[Ferrari-F40-Modelling-Reference]] — published sizes, shape checklist, brakes and sources for the F40 build
-- [[Ford-Mustang-Shelby-GT500-S550-Specs-Lighting-Details]] — Mustang GT500 sizes, sound, lamps and small details
-- [[Kia-Soul-SK3-GT-Line-Specs-Lighting-Details]] — Kia Soul sizes, sound, lamps and small details
-- [[Nissan-350Z-Z33-Specs-Lighting-Details]] — Nissan 350Z sizes, sound, lamps and small details
-- [[Nissan-GTR-R35-Specs-Lighting-Details]] — Nissan GTR R35 sizes, sound, lamps and small details
+- [[Ferrari-F40-Modelling-Reference]] — F40 sizes, shape checklist, brakes, materials, carbon weave and small details for the build
+- [[Ford-Mustang-Shelby-GT500-S550-Specs-Lighting-Details]] — Mustang GT500 sizes, engine sound (firing order, main note, supercharger whine) and details
+- [[Kia-Soul-SK3-GT-Line-Specs-Lighting-Details]] — Kia Soul sizes, engine sound, and how to light a boxy car
+- [[Nissan-350Z-Z33-Specs-Lighting-Details]] — Nissan 350Z sizes, DE against HR engine, sound, hood and details
+- [[Nissan-GTR-R35-Specs-Lighting-Details]] — Nissan GT-R R35 sizes, engine sound, round tail lights and details
 - [[Porsche-911-GT3-RS-992-Specs-Shape-and-Story]] — Porsche 911 GT3 RS 992: dimensions, measured body points, aero parts, wing and DRS, headlights, engine, lap time
-- [[Toyota-GR-Supra-A90-Specs-Lighting-Details]] — Toyota Supra A90 sizes, sound, lamps and small details
+- [[Toyota-GR-Supra-A90-Specs-Lighting-Details]] — Toyota Supra A90 sizes, engine sound, fake vents and details
 - [[Toyota-GR86-FA24-Engine-Parts-and-Motion]] — Toyota GR86 and Subaru BRZ engine (FA24, FA20 boxer): every moving part, crank, pistons, rods, valves, cams, timing chain, sizes, firing order, how to animate it
 - [[Toyota-GR86-Interior-and-Recaro-Seat-Sizes]] — Toyota GR86 cabin, screen and steering wheel sizes, Recaro Pole Position seat dimensions, what was not found
-- [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] — Toyota MR2 sizes, sound, lamps and small details
+- [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] — Toyota MR2 sizes, differences between revisions, engine sound and details
 
 ## ASCII & drawing in code
 - [[ASCII-Art-Mastery-Hub]] — how veteran ASCII, ANSI, demoscene and shader masters build crisp 3D textmode art; 5-pillar architecture and GPU upgrade playbook

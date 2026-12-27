@@ -1,83 +1,54 @@
-# Retro JDM Style Car Modeling & Design Hub
+# Our cartoon car style, and the cars built in it
 
 **Topic:** Vehicles: general
-**Researched:** 2026-12-22
-**Why:** Permanent master design bible in JERRY's memory backing up everything from Mason's retro-JDM / Ferrari F40-style 3D car modeling project: exact visual style specs, the `/car-model-creation` skill & headless Blender 5.3 QA test suite, best-selling vs. viral social media specs for all 9 cars, acoustics, drop-lighting, and semi-hyper-realistic PBR texturing references.
-**Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Ferrari-F40-Engine-and-Exhaust-Acoustics]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]]
-**Asked as:** retro JDM · JDM style car · cel-shaded car · cyan outline car · 90s Japanese car look
+**Researched:** 2026-12-27
+**Why:** One place for the look of the car sheets, every car's status and size, and ideas for mods.
+**Related:** [[Car-Model-Creation-Skill-and-QA-Checklist]] · [[Automotive-CGI-and-Ferrari-F40-Lighting]] · [[Companion-Traffic-Car-Engine-Sounds]]
+**Asked as:** retro JDM · JDM style car · cel-shaded car · cyan outline car · 90s Japanese car look · mod the car · lowered on coilovers · widebody build · car stance · aftermarket wheels · popular car builds · real builds on social media · car list · which cars are finished
 
 ---
 
-## Summary
-This hub consolidates the complete visual, geometric, acoustic, and QA architecture for Mason's 9-car lineup (**Ferrari F40** baseline + **8 cars** from `01-Projects/Car-Aero-Project-List.md`). Every car follows the **exact Ferrari F40 retro-JDM cel-shaded + electric-cyan-outline aesthetic** (`carkit.py` + `make_sheet.py`) by default, backed by a **zero-token headless Blender 5.3 pre-render QA suite (`verify_car_pre_render.py`)** that mathematically validates chassis proportions, side-silhouette IoU, wheel rotation, stationary brake calipers, and rotation-locked textures *before* any image is rendered.
+## Answer first
+A dark navy sheet with six views, flat cartoon colors and bright cyan outlines. Colors: background `#0c0e1b`, outer line `#109cff` at 4.2 px, inner lines `#097ad6` at 1.6 px. Give each car its own strong color, not red and not black: black disappears on the navy. Build it with `/car-model-creation`, then draw the sheet with `make_sheet.py` in JERRY's repo.
 
----
+## The sheet
+- 3000 x 1400 px, six cells of 1000 x 700. Top: front three-quarter, front, side. Bottom: rear three-quarter, rear, top.
+- Inner lines are drawn where a part ends or the depth jumps by more than 12 mm, but not on wheel spokes.
+- Dark blue glass, amber headlights, red tail lights.
+- Glow under the car, if any: 34 px soft pool with an 11 px core, 30 to 40 mm inside the sills.
 
-## Key Findings
+## The cars
+All are in JERRY's repo under `tools/blender/`: the F40 in `build_f40.py`, the others in `cars/`. They also drive past JERRY's window as `.glb` files.
 
-### 1. Locked Retro-JDM / Ferrari F40 Graphic Style Spec (Default Pipeline)
-- **Pipeline:** `C:\Users\Rachel\Desktop\Coding\jerry\tools\blender\cars\carkit.py` + `make_sheet.py` (Blender `5.3+`, Pillow, NumPy) and `export_f40.py` for companion `.glb` toon exports.
-- **Turnaround Sheet Format:** `3000 × 1400` PNG (`3 × 2` grid of `1000 × 700` cells) in exact order:
-  - Top row: `Front three-quarter` (`front34`), `Front` (`front`), `Side` (`side`)
-  - Bottom row: `Rear three-quarter` (`rear34`), `Rear` (`rear`), `Top` (`top`)
-  - Clean small top-left view label (`+26, +14`) per cell.
-- **Exact Color & Edge-Line Standards:**
-  - **Background:** Solid dark navy **`#0c0e1b`** (`RGB 12, 14, 27`).
-  - **Outer Silhouette Rim:** Electric cyan **`#109cff`** (`RGB 16, 156, 255`, `4.2 px` dilated silhouette border).
-  - **Interior Crease / Panel Lines:** Deep electric blue **`#097ad6`** (`RGB 9, 122, 214`, `1.6 px` drawn from part-ID transitions & depth jumps `> 12 mm`; suppressed inside wheel spokes/rivets via `id == 4095` so fine rims stay readable).
-  - **Shading & Underglow:** Flat/stepped cel-shaded toon colors, dark-blue tinted glass, warm amber-yellow headlights, red taillights, and optional JDM road underglow (`underglow` hex soft-blurred `34 px` wide pool + `11 px` bright core screened onto the background under the car, tucked `30–40 mm` inboard of rockers so tire contact stays grounded).
+| Car | Length / width / height, wheelbase in mm | Built version |
+|---|---|---|
+| [[Ferrari-F40-Modelling-Reference\|Ferrari F40]] | 4358 / 1970 / 1124, 2450 | stock, Rosso Corsa `#C80808` |
+| [[Ford-Mustang-Shelby-GT500-S550-Specs-Lighting-Details\|Shelby GT500]] | 4818 / 1950 / 1372, 2720 | Twister Orange |
+| [[Aston-Martin-DB12-Specs-Lighting-Details\|Aston Martin DB12]] | 4725 / 1980 / 1295, 2805 | Silver Birch, "exactly on point" |
+| [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details\|Toyota MR2]] | 4170 / 1695 / 1240, 2400 | Super Bright Yellow |
+| [[BMW-G82-G80-M4-Specs-Lighting-Details\|BMW M4]] | 4794 / 1887 / 1393, 2857 | Isle of Man Green, chrome 20s |
+| [[Nissan-350Z-Z33-Specs-Lighting-Details\|Nissan 350Z]] | 4314 / 1816 / 1324, 2649 | slammed, 2JZ engine |
+| [[Toyota-GR-Supra-A90-Specs-Lighting-Details\|Toyota Supra A90]] | 4379 / 1854 / 1292, 2470 | lowered, wing in body color |
+| [[Nissan-GTR-R35-Specs-Lighting-Details\|Nissan GT-R]] | 4670 / 1895 / 1370, 2780 | pearl white, carbon, TE37 |
+| [[Kia-Soul-SK3-GT-Line-Specs-Lighting-Details\|Kia Soul]] | 4195 / 1800 / 1600, 2600 | stock |
+| Lamborghini Aventador SVJ | 4943 / 2098 / 1136, 2700 | yellow |
 
-### 2. Automated Pre-Render QA Skill (Zero-Token Verification Before Rendering)
-- **Live Global Skill:** `C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md` (`/car-model-creation`)
-- **Executable Headless Test Runner:** `C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py`
-- **Full QA Design Note:** [[Car-Model-Creation-Skill-and-QA-Checklist]]
-- **5 Blocking Pre-Render Suites (`~1.1s`, ~15 lines of plain text, 0 vision tokens):**
-  1. **Chassis Dimensions & 19-Station BVH Scan:** `Length`, `Body Width (excl. mirrors)`, `Roof Height`, `Wheelbase` (`±2%` / `±20 mm`), closed bodywork continuity, `< 8 mm` bilateral left/right symmetry, and optional `--profile-json` station accuracy.
-  2. **`15ms` BVH Side-Silhouette IoU (`--ref-side-image`):** Projects 3D car onto an orthographic BVH ray grid and scores `IoU >= 0.88` across `front_third`, `cabin_mid`, and `rear_third` against any side reference photo.
-  3. **Grounding & Circularity:** 4 tires at `Z = 0.0 m ± 3.5 mm`, circularity `< 8 mm`, chassis clearance `35–300 mm`.
-  4. **Live `37°` & `90°` Wheel Spin + Stationary Calipers (`--require-rotatable-wheels`):** Hub origin within `2.0 mm` of radial center (`transform_apply(location=False, ...)`!), radial wobble `< 4.5 mm`, local vertex drift `< 0.05 mm`, and **`0.0 mm` caliper movement**.
-  5. **Anti-Swimming Texture & Shader Audit:** Applied `(1, 1, 1)` scale, valid `Material Output`, clamped paint micro-bumps (`<= 0.065`), wheel-locked `TexCoord` (no `Camera`/`Window` or chassis-pinned `Object`), and axle-aligned brake-rotor `Wave Rings` (`X`/`Y`, never `Z`).
+## Mods that people know
+From car communities, not from sales figures.
 
-### 3. Complete 9-Car Master Roster (Factory Best-Seller vs. Viral Social Media Build)
-
-| # | Car | Best-Selling Factory Spec | Viral Social Media / Enthusiast Build | Recommended F40-Style Turnaround Spec | Dedicated Vault Dossier |
-|---|---|---|---|---|---|
-| **0** | **Ferrari F40** *(Baseline)* | **Rosso Corsa (`#C80808`)**, 17" silver 5-spoke Speedline center-locks, stock integrated wing | **F40 LM / Liberty Walk F40:** fixed clear Perspex lamps, deep front splitter + canards, oversized adjustable wing | **Rosso Corsa (`#C80808`)** lowered flush stance + red Brembos *(anchor baseline)* | [[Ferrari-F40-Engine-and-Exhaust-Acoustics]], [[Automotive-CGI-and-Ferrari-F40-Lighting]], [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]] |
-| **1** | **2022 S550 Shelby GT500** | **Brittany Blue (`EB`)** w/ white stripes (`~1,249` units), Shadow Black (`398`), Oxford White (`395`); CFTP carbon wheels/GT4 wing | **Code Orange** / **Eruption Green** / **Brittany Blue** on brushed-bronze **HRE / BC Forged** 20s, GT4 carbon wing + splitter wickers | **Code Orange (`#E04618`)** or **Brittany Blue w/ White Stripes**, carbon GT4 wing & bronze/carbon 20s | [[Ford-Mustang-Shelby-GT500-S550-Specs-Lighting-Details]] |
-| **2** | **Aston Martin DB12** | **Aston Martin Racing Green / Iridescent Emerald**, Aluminite Silver; 21" forged Y-spokes, titanium vaned grille | **Mansory / Q-Bespoke:** **AMR Green** or **Satin Liquid Mercury**, forged-carbon aero pack (splitter/skirts/lip), 22" gloss-black/bronze forged wheels | **Iridescent Emerald (`#0E5A42`)** + satin-bronze forged Y-spokes + bronze CCB calipers + subtle carbon lip | [[Aston-Martin-DB12-Specs-Lighting-Details]] |
-| **3** | **Toyota MR2 Turbo (`SW20`)** | **Super Red II (`3E5`)**, Black (`202`), Super White II (`040`); Rev 3+ Kouki tails, hoop wing | **90s JDM `TRD 2000GT` / `Bomex` + `Border`:** Super Red II / Tropical Blue, Bomex front bumper & skirts, TRD widebody/wing, sleepy pop-ups, **Work Meister S1** or **bronze TE37s** | **Super Red II** or **Tropical Blue**, Bomex aero + Rev 3 Kouki tails + deep-dish Work Meister S1 / bronze TE37s | [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] |
-| **4** | **BMW M4 Competition (`G82`/`G80`)** | **Brooklyn Grey** (volume) & **Isle of Man Green** (hero); stock vertical kidneys, CFRP roof, 826M bi-color wheels | **Isle of Man Green** or **Brooklyn Grey** w/ **Adro bumper** or **Vorsteiner carbon grille**, **Yellow CSL DRLs**, CSL laser tails, bronze forged multi-spokes | **Isle of Man Green (`#0E5B45`)** (or São Paulo Yellow) + Vorsteiner/CSL grille + Yellow DRLs + bronze forged wheels | [[BMW-G82-G80-M4-Specs-Lighting-Details]] |
-| **5** | **Nissan 350Z (`Z33`)** | **Silverstone**, Super Black, Pearl White; **Le Mans Sunset** copper-orange hero paint | **Pandem / Rocket Bunny** widebody + ducktail **OR Nismo V3** OEM+ in Pearl White / Nardo Grey / Copper, slammed on **deep-dish Work Meister S1** or **TE37s** + single burnt-Ti exit | **Le Mans Sunset Copper (`#D95B1A`)** or **Pearl White**, Nismo V3 / Pandem ducktail + deep-dish Work Meister S1s + gold Brembos | [[Nissan-350Z-Z33-Specs-Lighting-Details]] |
-| **6** | **Toyota GR Supra (`A90`)** | **Absolute Zero White** (top seller), Nocturnal Black, Renaissance Red 2.0; stock 19" forged wheels | **Absolute Zero White**, **Phantom Matte Gray**, or **Nocturnal Black** w/ **StreetHunter** notched carbon duckbill/wing or **Adro** aero, **Work Meister S1 3P (silver/polished lip)** or **Work VS-XX (black mesh/bronze lip)**, burnt-Ti dual tips, `#a63cff` purple underglow | **Phantom Matte Gray** or **Absolute Zero White** + notched carbon duckbill + Work Meister S1 / bronze-lip VS-XX + `#a63cff` purple underglow | [[Toyota-GR-Supra-A90-Specs-Lighting-Details]] |
-| **7** | **Nissan GT-R (`R35`)** | **Super Black (`KH3`)**, Ultimate Metal Silver (`KAB`), Dark Metal Gray (`KAD`), Pearl White (`QX1`) | **Bayside Blue**, **Millennium Jade**, or Pearl White w/ **Liberty Walk `LB-Silhouette Works`** or **Varis `Kamikaze-R` / NISMO** carbon aero, TE37 Ultra / 3-piece wheels, orange Brembos, burnt-Ti quad tips | **Bayside Blue (`#1552B8`)** or **Millennium Jade**, NISMO/Varis carbon aero + 4-ring afterburner tails + orange Brembos + burnt-Ti quad tips | [[Nissan-GTR-R35-Specs-Lighting-Details]] |
-| **8** | **Kia Soul (`SK3 GT-Line`)** | **Snow White Pearl** & **Gravity Gray**; signature **Two-Tone Surf Blue or Inferno Red + Fusion Black Roof** (`GT-Line`) | **Ironic Viral "Bagged VIP / Street Box":** **Alien Green (`#78C832`)** or **Two-Tone Surf Blue + Black Roof**, slammed on air w/ deep-dish chrome/bronze VIP multi-spokes, GT-Line red sill blades, center dual exhaust, neon underglow | **Two-Tone Surf Blue** (or **Alien Green**) + **Fusion Black Floating Roof**, GT-Line center dual exhaust + Boomerang LEDs + slammed VIP bronze/silver multi-spokes | [[Kia-Soul-SK3-GT-Line-Specs-Lighting-Details]] |
-
-### 4. Supporting Reference Guides in `02-Research/`
-- **Best-Seller vs. Viral Social Media Full Breakdown:** [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
-- **Optional Photoreal PBR & Automotive Drop-Lighting Rig:** [[Automotive-CGI-and-Ferrari-F40-Lighting]]
-- **Optional Semi-Hyper-Realistic PBR Micro-Detailing:** [[Ferrari-F40-Micro-Details-and-Realistic-Texturing]]
-- **General Blender QA, Edge Smoothing, Neon & Animation:** [[Blender-Model-QA-and-Polish-Prompting]], [[Blender-Neon-and-Selective-Emission-Terms]], [[Blender-Animation-Fundamentals-and-Prompting]]
-
-### 5. Master Copy-Paste Prompt (For Any Future Car in This Project)
-> *"Use `/car-model-creation` to build/revamp the **[Car Name]** in the **exact Ferrari F40 retro-JDM turnaround graphic style** (`make_sheet.py`: `3000×1400` 6-view sheet, `#0c0e1b` dark navy, `#109cff` outer / `#097ad6` inner cyan-blue outlines). Apply the **[Factory Best-Seller / Viral Social Media]** spec from `Retro-JDM-Style-Car-Modeling-Design.md` (color, body kit/wing, multi-piece wheels, brake calipers, and optional tucked JDM underglow). Before running `make_sheet.py`, run `verify_car_pre_render.py` in headless Blender 5.3 with published `--length`, `--width`, `--height`, `--wheelbase` (plus `--ref-side-image` / `--require-rotatable-wheels` as applicable) and fix every `[FAIL]` in plain text until `exit code 0`."*
-
----
-
-## Important Details / Gotchas
-- **Keep Dark Navy Contrast High:** Avoid gloss-black body paint as the primary hue on `#0c0e1b` turnaround sheets unless paired with strong contrasting aero/lip/wheel colors or JDM road underglow—vibrant jewel tones (`Code Orange`, `Brittany Blue`, `Iridescent Emerald`, `Isle of Man Green`, `Le Mans Sunset`, `Bayside Blue`, `Surf Blue` / `Alien Green`, `Absolute Zero White` / `Phantom Matte Gray`) pop cleanly against the `#109cff` cyan outlines.
-- **Zero-Token Discipline:** Always iterate on chassis curves, wheel pivots, and material node graphs via `verify_car_pre_render.py` (`~1.1s` plain text) before burning tokens inspecting `3000×1400` sheet renders.
-
----
+| Car | Known parts |
+|---|---|
+| F40 | LM race look: fixed clear lamps, small blades in front, big adjustable wing |
+| GT500 | GT4 carbon wing, bronze 20-inch wheels |
+| DB12 | Forged carbon lip and skirts, 22-inch wheels. Restraint suits it better |
+| MR2 | Bomex bumper and skirts, TRD 2000GT wide body, Work Meister S1 or bronze TE37 |
+| M4 | Vorsteiner or CSL grille, yellow running lights, bronze forged wheels |
+| 350Z | Pandem or Rocket Bunny wide body with ducktail, or the clean Nismo look; Work Meister S1 |
+| Supra | StreetHunter wing or duckbill, Work Meister S1 or VS-XX, purple glow `#a63cff` |
+| GT-R | Liberty Walk or Varis wide body, TE37, orange Brembos, blue pipes |
+| Kia Soul | Lowered to the ground on air, deep VIP wheels, black roof |
 
 ## Sources
-No links were saved when this note was written. Check a number elsewhere before relying on it. Related files:
-
-- [[Car-Aero-Project-List]]
-- `C:/Users/Rachel/.claude/skills/car-model-creation/SKILL.md`
-- `C:/Users/Rachel/.claude/skills/car-model-creation/scripts/verify_car_pre_render.py`
-- `C:/Users/Rachel/Desktop/Coding/jerry/tools/blender/cars/make_sheet.py`
-
----
-
-## How This Applies to Mason's Projects
-- Serves as the permanent single-entry index in JERRY's memory for Mason's retro-JDM car-modeling, turnaround-sheet, companion `.glb`, and future aerodynamics visualization projects.
+- Style and built cars: `carkit.py`, `make_sheet.py` and `README.md` in `tools/blender/cars/` of JERRY's repo. Mason's color rules: said on 2026-12-22
+- Sizes: see each car's note. The SVJ's come from its model file
+- Mods: from our first research, 2026-12-22, no source kept

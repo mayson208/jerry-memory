@@ -25,5 +25,5 @@
 
 ## Material
 
-- [[Car-Aero-Project-List]] — cars Mason wants to use in later projects
+- [[Retro-JDM-Style-Car-Modeling-Design]] — the car list: which cars are built, with sizes and mods
 - `car-sheets/` — turnaround sheets for the DB12, M4, GT500 and MR2, and the scripts that made them
