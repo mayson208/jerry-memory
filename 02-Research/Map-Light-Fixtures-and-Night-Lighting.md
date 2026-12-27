@@ -1,6 +1,6 @@
 # Light fixtures for game maps: street lamps, lanterns, signs and night lighting
 
-**Topic:** Blender: models, animation & light
+**Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26
 **Why:** Mason wants different light fixtures in the maps, so the light feels like it belongs to the place
 **Related:** [[Map-Small-Details-and-Prop-Placement]] · [[Deadlock-New-York-Map-Art-and-Layout]] · [[Blender-Neon-and-Selective-Emission-Terms]] · [[Occluded-Screen-Spill-and-Volumetric-Monitor-Lighting]]

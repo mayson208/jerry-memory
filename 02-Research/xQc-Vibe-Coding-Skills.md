@@ -3,7 +3,7 @@
 **Topic:** Agent skills & Claude Code
 **Researched:** 2026-12-26
 **Why:** Find the skills xQc uses on the December 2026 coding streams and decide which to rebuild for our own work.
-**Related:** [[Game-and-3D-Agent-Skills]] · [[Agent-Skills-Shortlist]] · [[Game-Design-Prompting]]
+**Related:** [[Game-and-3D-Agent-Skills]] · [[Agent-Skills-Shortlist]]
 **Asked as:** xQc skills · what xQc uses · vibe coding stream · skills streamers use · hill climb loop
 
 ## Answer first

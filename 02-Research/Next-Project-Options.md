@@ -2,7 +2,7 @@
 
 **Topic:** Ideas researched
 **Researched:** 2026-12-23
-**Related:** [[Game-and-3D-Agent-Skills]] · [[Game-Design-Prompting]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
+**Related:** [[Game-and-3D-Agent-Skills]] · [[Car-Specs-Best-Selling-vs-Social-Media-Builds]]
 **Asked as:** what should I build next · next project ideas · project we should do next · new project idea
 
 ## Answer first

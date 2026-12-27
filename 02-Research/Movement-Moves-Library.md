@@ -1,9 +1,9 @@
 # Movement moves library
 
-**Topic:** Game movement
+**Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26 · **Last tested:** 2026-12-26
 **Why:** Reusable moves, rules and starting numbers for any movement-heavy game, so nothing is worked out twice.
-**Related:** [[Movement-Code-and-Testing]] · [[Game-Prompts-Movement]] · [[Game-Prompts-Combat]] · [[Game-Engine-for-a-1v1-Movement-Shooter]]
+**Related:** [[Movement-Code-and-Testing]] · [[Game-Engine-for-a-1v1-Movement-Shooter]]
 **Asked as:** dash down · air dash · wall bounce · wall run · wall jump · carry momentum · changes to the movement · movement feels · movement shooter · GunZ · guard and slash
 
 ## Answer first

@@ -1,55 +1,55 @@
-# High-Specificity Prompting Keywords & Engineering Signifiers
+# Professional prompting: exact words that change the result
 
 **Topic:** Professional AI prompts
-**Researched:** 2026-12-21
-**Why:** Expanding `07-Reference/Prompting-Cheat-Sheet.md` with precise CS/engineering vocabulary that produces sharper code, deeper reviews, and lower output-token waste.
-**Related:** [[Prompting-Cheat-Sheet]] · [[RAG-Abstention-and-False-Hits]] · [[MCP-Tool-Design-and-Query-Formulation]]
-**Asked as:** precise terms for prompts · sharper prompt wording · prompt keywords
+**Researched:** 2026-12-27
+**Why:** Better answers from fewer words, without keeping a library of ready-made prompts.
+**Related:** [[Prompting-Cheat-Sheet]] · [[Agent-Skills-Shortlist]]
+**Asked as:** write a better prompt · professional prompt · expert prompt wording · prompt keywords · sharper prompt wording · master prompt for another chat
 
 ---
 
-## Summary
-Precise software-engineering keywords outperform multi-sentence conversational instructions because they act as **task signifiers** that steer an LLM into the training distribution of senior PR reviews, RFCs, and formal specifications. Replacing vague requests (*"make sure it's solid"*, *"handle errors"*) with exact contract terms (*"state the invariants"*, *"fail-fast, no silent fallbacks"*) simultaneously cuts input prompt tokens and eliminates bloated, over-engineered output.
+## Answer first
 
-## Key Findings
+Use one limit on scope, one exact quality word and one shape for the answer: "Read only: try to prove this theory wrong, cite `file:line`, max 8 bullets." An exact term such as "state the invariants" does more than "make sure it's solid". Add a check that shows when it is done. More than three such demands start to fight each other. The everyday phrases are in [[Prompting-Cheat-Sheet]]; this note has the ones that are not on it.
 
-### 1. Why Single Keywords Shift Output Quality
-- **Task signifiers / distribution steering:** Reynolds & McDonell (2021, *"Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm"*) describe how compact "memetic proxies" or domain signifiers activate specific reasoning registers more reliably than verbose natural-language explanations.
-- **Directness over hedging:** Anthropic's prompt engineering documentation similarly notes that frontier instruction-tuned models follow explicit constraints, output contracts, and domain terms more faithfully than polite conversational prose.
+These words are chosen from published workflows. No before/after test has been run on this PC, so treat the effect as unconfirmed.
 
-### 2. High-Leverage Keywords by Engineering Goal
-*(Curated to complement — without duplicating — `07-Reference/Prompting-Cheat-Sheet.md`)*
+## Words that are not on the cheat sheet
 
-#### A. Code Contracts & Correctness
-- **"State the invariants"**: Forces explicit conditions that must hold true before and after execution (e.g., `packed_tokens <= budget`, `0 <= rank`, non-overlapping line spans).
-- **"Degenerate and boundary cases"**: Far sharper than *"edge cases"*; specifically triggers empty collections, `None`, `0` budgets, single-element inputs, CRLF vs. LF, and Unicode multi-byte offsets.
-- **"Fail-fast, no silent fallbacks"**: Prevents defensive `except Exception: return []` blocks that swallow real bugs and return misleading empty data.
-- **"Characterization test"** *(Feathers, 2004)*: Locks down the exact *current* behavior of existing/legacy code before a refactor so unintended behavior changes are caught immediately.
+| Say | Instead of | What you get |
+|---|---|---|
+| "State the invariants" | "make sure it's solid" | What must always be true, such as `packed_tokens <= budget` |
+| "Degenerate and boundary cases" | "edge cases" | Empty lists, 0, one item, line endings, odd characters |
+| "Fail fast, no silent fallbacks" | "handle errors" | No `except: return []` that hides the bug |
+| "Characterization test" | "add tests first" | Locks what old code does now, before you change it |
+| "Assert the behavior, not the mock" | "write unit tests" | Tests that really fail when the feature breaks |
+| "Falsify this hypothesis" | "is this the bug?" | It looks for evidence against your theory |
+| "Pre-mortem: it failed in 3 months, top 3 causes" | "any risks?" | Concrete ways it breaks |
+| "Separate what you read from what you infer" | "are you sure?" | Guesses are marked as guesses |
+| "Delta only" | "show me the new version" | Only what changed |
+| "Offline-deterministic" | "reliable tests" | No network, clock or random numbers |
 
-#### B. Epistemic Honesty & Architecture Audits
-- **"Separate verified fact from inference"**: Forces the model to distinguish what it directly read in files/docs from what it deduced or guessed.
-- **"Falsify this hypothesis"**: Counteracts LLM sycophancy/confirmation bias during debugging by making the model hunt for code or log evidence that *disproves* your theory.
-- **"Pre-mortem"** *(Klein, 2007)*: *"Assume this design failed in production 3 months from now — list the top 3 root causes."* Surfaces concurrency bugs, SQLite write locks, and quota blowups early.
-- **"Abstain if unverified"**: Tells the model to explicitly say `"unknown / not in context"` rather than interpolating plausible defaults.
+## Ways of working from people who publish theirs
 
-#### C. Stack-Specific (Python, SQLite, PyQt5, RAG)
-- **"Non-blocking UI thread"**: Crucial for PyQt5; prevents synchronous HTTP requests, ONNX embedding calls, or heavy SQLite queries inside Qt main-thread slots (steers toward `QThread` / worker signals).
-- **"Parameterized / injection-safe"**: Enforces `?` placeholders in `sqlite3` and safe FTS5 token quoting instead of f-string SQL assembly.
-- **"Offline-deterministic"**: Blocks hidden first-run model/vocab downloads, live network calls, wall-clock dependence, or unseeded randomness in tests.
+- **Let it interview you.** Harper Reed: "Ask me one question at a time", until the spec is clear. Good when each answer changes the next question.
+- **Spec first, then code in small steps.** Addy Osmani keeps the two apart.
+- **"Use red/green TDD."** Simon Willison: the test must be seen failing before the fix. A broken import is not that failure.
+- **Load evidence just in time.** Anthropic: give an agent file names and searches, not whole files.
+- **Test an AI judge against a person.** Hamel Husain: an expert marks answers pass or fail with a reason, and the judge must agree with them before you trust it.
 
-#### D. Output Shape & Token Compression
-- **"Delta only"**: Returns strictly what changed relative to the prior version or baseline — zero restatement of unchanged sections.
-- **"ADR format"**: Structures architectural answers into *Status → Decision → Why → Consequences* in under 30 lines (matching `docs/decisions/`).
-- **"Minimal Reproducible Example (MRE)"**: Strips class/UI boilerplate down to the smallest standalone script that reproduces a bug.
+## A master prompt for another chat
 
-## Important Details / Gotchas
-- **Don't stack conflicting signifiers:** Asking for *"exhaustive pre-mortem + degenerate cases + max 5 lines"* forces a tradeoff where either depth or brevity breaks. Pair **1 scope constraint** + **1 quality keyword** + **1 output-shape constraint** (e.g., *"Read-only pass: falsify this hypothesis, cite exact `file:line`, max 8 bullets"*).
-- **Vacuous test trap:** As noted in `TOKEN_EFFICIENCY.md` §6, asking for *"unit tests"* alone can yield tests that pass even when the feature is broken. Pairing **"write a failing regression test first"** or **"assert the invariant, not the mock"** prevents false-green suites.
+The form Mason approved on 2026-12-27:
+
+1. The goal, and what "done" means in things you can check.
+2. What is already decided, so it is not asked again.
+3. Phases, each with its own check, and a measurement before anything changes.
+4. Which decisions stay with Mason, asked as one numbered list.
+5. Limits: what not to touch, cost, privacy.
 
 ## Sources
-- Primary references: Reynolds & McDonell (2021), *"Prompt Programming for Large Language Models"* (CHI Extended Abstracts, `arXiv:2102.07350`); Michael Feathers (2004), *Working Effectively with Legacy Code*; Gary Klein (2007), *"Performing a Project Premortem"* (Harvard Business Review); Anthropic Docs, *"Be clear and direct"*.
-- Related vault references: [[07-Reference/Prompting-Cheat-Sheet|Prompting-Cheat-Sheet]], [[02-Research/RAG-Abstention-and-False-Hits|RAG-Abstention-and-False-Hits]], [[02-Research/MCP-Tool-Design-and-Query-Formulation|MCP-Tool-Design-and-Query-Formulation]].
 
-## How This Applies to Mason's Projects
-- **Ready for `07-Reference/Prompting-Cheat-Sheet.md`:** Once your main `feat/memory-engine` branch work wraps up, copy your favorite 6–8 rows from Section 2 above into Section 6 (*Custom Additions*) of your cheat sheet and sync `Prompting-Cheat-Sheet.txt`.
-- **Searchable via JERRY MCP:** Because these notes live in `02-Research/` with clean `H2`/`H3` headings, JERRY's heading chunker (`ADR-0003`) will index each category as its own retrievable chunk when you ask Claude *"what prompting keywords should I use for PyQt or debugging?"*.
+- Reynolds & McDonell, [Prompt Programming for Large Language Models](https://arxiv.org/abs/2102.07350) (2021): a short task name can beat worked examples
+- Anthropic: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [context engineering for agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Harper Reed's workflow](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/) · [Addy Osmani's workflow](https://addyosmani.com/blog/ai-coding-workflow/) · [Simon Willison on red/green TDD](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) · [Hamel Husain on AI judges](https://hamel.dev/blog/posts/llm-judge/)
+- Books and papers: Michael Feathers, *Working Effectively with Legacy Code* (2004), for characterization tests · Gary Klein, "Performing a Project Premortem", Harvard Business Review (2007)

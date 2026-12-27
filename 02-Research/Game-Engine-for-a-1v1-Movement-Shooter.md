@@ -1,9 +1,9 @@
 # Game engine for a 1v1 movement shooter
 
-**Topic:** Game design
+**Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26
 **Why:** Pick an engine for a hyper-competitive 1v1 shooter with very fast movement and a grungy anime look, built by one developer with an AI agent on a limited token budget.
-**Related:** [[Game-Prompts-Movement]] · [[Game-Prompts-Combat]] · [[Game-and-3D-Agent-Skills]] · [[Next-Project-Options]]
+**Related:** [[Movement-Moves-Library]] · [[Movement-Code-and-Testing]] · [[Game-and-3D-Agent-Skills]] · [[Next-Project-Options]]
 **Asked as:** which game engine · Unity or Unreal · best engine for a shooter · make a 1v1 shooter · create a movement shooter · Photon Fusion · netcode
 
 ## Answer first

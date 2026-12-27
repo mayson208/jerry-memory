@@ -1,49 +1,86 @@
-# Roblox game design — professional AI prompting
+# Roblox: limits, traps and how to ask Studio Assistant
 
 **Topic:** Roblox
-**Researched:** 2026-12-25
-**Why:** Retrieve professional roblox game design vocabulary and testable AI prompts by task.
-**Related:** [[Roblox-Prompts-Studio]] · [[Roblox-Prompts-Genres]] · [[Roblox-Prompts-Progression]] · [[Roblox-Prompts-Onboarding]]
-**Asked as:** Roblox prompts · Roblox game design
+**Researched:** 2026-12-27
+**Why:** One place for the Roblox facts that are easy to get wrong, so a prompt or a script starts from the real limits.
+**Related:** [[High-Specificity-Prompting-Keywords]] · [[Movement-Code-and-Testing]]
+**Asked as:** Roblox game design · make a Roblox game · Roblox prompts for Studio Assistant · save player data in Roblox · Roblox tycoon or obby · sell game passes and developer products · stop exploiters in Roblox · Roblox game on phones
 
 ---
 
-## Summary
+## Answer first
 
-32 original prompts across eight topics. Select one task and its check. Source fragments are marked and linked. A specialist design term may come from a talk or manual rather than a published AI prompt.
+Let the server decide everything: money, purchases, damage and distance. Save with `UpdateAsync`, and treat a failed read as "unknown", never as a new player. Grant a paid product once per receipt in `ProcessReceipt`. Analytics events only arrive from the server of a **published** game, so Studio tests show nothing. Ask Assistant for one reversible change at a time, with exact object names and distances in studs, and use `/plan` for anything big.
 
-## Key Findings
+No Roblox game has been built from this note yet. The facts come from Roblox's own docs, read on 2026-12-27.
 
-- [[Roblox-Prompts-Studio|Studio Assistant and Luau]] — Explorer inspection, Luau feature brief, Procedural building, Assistant revision.
-- [[Roblox-Prompts-Genres|Obby racing and multiplayer genres]] — Obby, Racing, Round survival, Roleplay.
-- [[Roblox-Prompts-Progression|Tycoon simulator and economy]] — Tycoon, Simulator, Currency balance, Economy instrumentation.
-- [[Roblox-Prompts-Onboarding|First session analytics and discovery]] — FTUE, Funnel events, Retention, Discovery.
-- [[Roblox-Prompts-Controls|Mobile UI and interaction]] — Cross-platform input, Responsive HUD, Contextual interaction, Controller navigation.
-- [[Roblox-Prompts-Multiplayer|Social systems and server rules]] — Cooperative play, Matchmaking, Remote events, Studio playtest.
-- [[Roblox-Prompts-World|Streaming NPCs and performance]] — Open world streaming, NPC pathfinding, Performance profiling, Device coverage.
-- [[Roblox-Prompts-Live|Persistence monetization and LiveOps]] — Player saves, Pass design, Developer products, Live events.
+## Saving players
 
-### Studio workflow
+- Load once when the player joins, change a copy on the server, then save on a timer, on leaving, on shutdown and right after a purchase.
+- `UpdateAsync` reads the newest value before it writes. `SetAsync` overwrites blindly, so two servers can lose each other's work. The function you give `UpdateAsync` may not wait or yield.
+- One key holds up to 4,194,304 characters.
+- One server gets `60 + players × 40` normal reads per minute, and the same for writes. Ordered stores (leaderboards) only get `30 + players × 5` writes.
+- One key takes 25 MB of reads and 4 MB of writes per minute.
+- **Trade trap:** a player trades an item away, their save then fails because of bad data, and they rejoin with the item still there. Check both players' data before changing either.
 
-- [Roblox’s Assistant examples](https://create.roblox.com/docs/assistant/prompt-engineering) use concrete spatial constraints such as “within 30 studs” and selection scope such as “each of the selected parts”. Couple both with an observable outcome.
-- [Roblox staff demonstrated](https://devforum.roblox.com/t/check-out-the-generative-ai-stream-and-let-us-know-your-best-prompts/3215844) separate passes for textures, materials and scene effects with Slim_Fandango and beastoftheeast0. Keep those passes independently reversible.
-- [Creator Hub’s funnel guide](https://create.roblox.com/docs/production/analytics/funnel-events) distinguishes LogOnboardingFunnelStepEvent from LogFunnelStepEvent. Choose the player journey before naming the event.
+## Selling things
 
-### Worked example — garage tycoon
+| | Game pass | Developer product |
+|---|---|---|
+| Bought | once, kept forever | as often as they like |
+| Check with | `UserOwnsGamePassAsync` | `ProcessReceipt` |
+| Good for | a permanent perk | coins, a repair, a revive |
 
-> Inspect the selected garage plot without editing. Identify who owns each vehicle lift. Plan one free repair that pays for a tool upgrade. Show exactly when the server awards currency, what the owner sees on touch and what a visiting player sees. Test simultaneous claims, a departing owner and a rejoin. List assumptions separately.
+- Set `ProcessReceipt` **once**, in one server script, for all products.
+- Return `PurchaseGranted` only after the item is saved. The same receipt can arrive again, even on two servers at once, so store its `PurchaseId` and skip it the second time.
+- After `NotProcessedYet`, Roblox does not try again on a timer. It tries again when the player buys something else or rejoins.
+- With no `ProcessReceipt` at all, purchases are marked as done and cannot be fetched again.
+- Never grant from `PromptProductPurchaseFinished`. A cheater can fake it.
 
-Combine [[Roblox-Prompts-Progression#Tycoon]], [[Roblox-Prompts-Multiplayer#Remote events]] and [[Roblox-Prompts-Live#Player saves]].
+## Keeping cheaters out
 
-## Important Details / Gotchas
+- Check every value a player's device sends: its type, its range, and whether this player may do this now.
+- **NaN trap:** `NaN` counts as a number and passes checks like `x < 0 or x > max`. Test `x ~= x` first and refuse it.
+- **Buttons in the world are not safe either.** A cheater can change `MaxActivationDistance`, `HoldDuration` and `Enabled` on a `ProximityPrompt`. Only its `Triggered` event has a distance check on the server.
+- A `ClickDetector` has no server checks at all. Check distance, state and speed yourself.
+- Anchor the part a prompt sits on. A cheater can drag a loose part to themselves.
 
-No example has been validated in a playable project here. Treat suggested parameters as experiments. Never report simulated outcomes as observed player behavior.
+## Big maps
+
+- Streaming is on by default for new places. Default radius: 64 studs minimum, 1024 studs target.
+- Parts far away do not exist on the player's device. Keep quest progress on the server, not in a model.
+- Set a model to `Persistent` when a local script must always find it, or `Atomic` when it must arrive whole.
+- Paths for characters: at most 3,000 studs in a straight line and about 20,000 nodes. Listen to `Path.Blocked` and compute again, because a tree can stream in on the route.
+
+## Phones, screens and speed
+
+- Read `UserInputService.PreferredInput` (`Touch`, `KeyboardAndMouse` or `Gamepad`) and change the button hints when it changes. Do not guess from the device.
+- Keep one layout usable with `UISizeConstraint` (smallest and largest size), `UITextSizeConstraint` (readable text) and `UIAspectRatioConstraint` (shape).
+- 60 frames per second leaves 16.67 ms per frame. Open the MicroProfiler with Ctrl+F6. Test on the weakest phone you want to support, since a fast PC hides the problem.
+
+## Measuring players
+
+- `LogOnboardingFunnelStepEvent` is for the first session, once per player. `LogFunnelStepEvent` is for things that repeat, like a shop, and needs a session ID per try.
+- Skipping a step marks the earlier ones as done, so log the steps in order or the numbers lie.
+- Limits: 10 funnels, 100 steps each, 10 currencies, 3 custom fields, `120 + 20 × players online` events per minute.
+
+## Asking Studio Assistant
+
+- Give distances and scope: "within 30 studs", "each of the selected parts", and the exact name from the Explorer.
+- Ask for look, materials and effects in separate passes, so each can be undone alone.
+- `/plan` writes a plan that you can edit. Nothing runs until you press **Build**.
+- Test with a server and two clients, not only solo: two players claim the same plot, one leaves in the middle, one rejoins.
+
+Example:
+
+> Inspect the selected garage plot without editing. Say who owns each lift. Plan one free repair that pays for a tool upgrade. Show when the server gives the money, what the owner sees on touch, and what a visitor sees. Test two claims at once, an owner who leaves, and a rejoin.
 
 ## Sources
 
-- [[Game-Design-Prompting]]
-- [[Professional-AI-Prompting]]
-
-## How This Applies to Mason's Projects
-
-For a small first pass, provide the current mechanic, one player problem and one constraint. Ask for one reversible change and one test before investing in production art.
+- Saves: [limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits) · [best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)
+- Sales: [ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) · [developer products](https://create.roblox.com/docs/production/monetization/developer-products) · [passes](https://create.roblox.com/docs/production/monetization/passes)
+- [Security between client and server](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+- Worlds: [streaming](https://create.roblox.com/docs/workspace/streaming) · [paths](https://create.roblox.com/docs/characters/pathfinding)
+- Devices: [input](https://create.roblox.com/docs/input) · [size modifiers](https://create.roblox.com/docs/ui/size-modifiers) · [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
+- Numbers: [funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) · [event limits](https://create.roblox.com/docs/production/analytics/event-types)
+- Studio: [Assistant](https://create.roblox.com/docs/assistant/guide) · [writing prompts for it](https://create.roblox.com/docs/assistant/prompt-engineering) · [testing modes](https://create.roblox.com/docs/studio/testing-modes)

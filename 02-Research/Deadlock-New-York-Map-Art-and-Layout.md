@@ -1,9 +1,9 @@
 # Deadlock's New York map: art style, layout and architecture
 
-**Topic:** Game design
+**Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26
 **Why:** Mason likes this map and wants its lessons for the movement shooter's first arena
-**Related:** [[Game-Prompts-Levels]] · [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Blender-Dramatic-Character-and-Drop-Lighting]]
+**Related:** [[Map-Small-Details-and-Prop-Placement]] · [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Blender-Dramatic-Character-and-Drop-Lighting]]
 **Asked as:** Deadlock map · Deadlock art style · Cursed Apple · Deadlock New York
 
 ## Answer first

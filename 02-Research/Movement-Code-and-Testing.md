@@ -1,9 +1,9 @@
 # Movement code and testing
 
-**Topic:** Game movement
+**Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26 · **Checked with:** Unity 6000.7.1f1
 **Why:** How to build a movement system that is easy to tune, test and later put online.
-**Related:** [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]] · [[Game-Prompts-Testing]]
+**Related:** [[Movement-Moves-Library]] · [[Game-Engine-for-a-1v1-Movement-Shooter]]
 **Asked as:** character controller · input buffering · movement tests · gray room · tune the movement · fixed ticks · lag test · hit rewind
 
 ## Answer first
@@ -44,6 +44,13 @@ Private repo `mayson208/movement-shooter`, at `C:\Users\Rachel\Desktop\Coding\mo
 - No move can leave the player stuck.
 
 Then press simulated keys in the running game, and look at one picture. Tests missed that the room was drawn inside out; the picture showed it.
+
+## Checks for later stages
+Not used yet.
+- **Attacks:** play with the sound off. The tell alone must be enough to react in time.
+- **Weapons:** compare them at two distances with misses and reloads counted. Each one needs a case where it wins.
+- **Map:** swap sides and time both players to first contact. Neither start may win every approach.
+- **Playtests:** never name the button or the route. Write down what happened apart from what you think it means.
 
 ## Putting it online (Photon Fusion 2.1.4, host mode)
 Measured on Mason's PC, 2026-12-26, with two copies and bots:
