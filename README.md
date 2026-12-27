@@ -13,7 +13,7 @@
 
 *Long-term cognitive memory for **JERRY** and Claude Code — structured as an Obsidian knowledge graph and automatically synced to GitHub.*
 
-[Vault Home](00-HOME.md) · [Architecture](#architecture) · [Vault Map](#vault-map) · [Active Project](#active-project) · [Standards](#engineering-standards--templates) · [Automation](#automation)
+[Vault Home](00-HOME.md) · [Patch Notes](docs/PATCH-NOTES.md) · [Architecture](#architecture) · [Vault Map](#vault-map) · [Active Project](#active-project) · [Standards](#engineering-standards--templates) · [Automation](#automation)
 
 </div>
 
