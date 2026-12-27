@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JERRY's Memory: What v0.2.0 Does Better</title>
+<meta name="claude:search" content="Showcase page for JERRY's memory v0.2.0, saved research notes that Claude can use. Shows what got better: fewer missed facts, more complete answers, the right note found twice as often, and one real question answered before and after. A before and after product update page with bar charts.">
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#191919,#efefef));--soft:var(--muted-foreground,light-dark(#666,#9c9c9c));--line:var(--border,light-dark(#e7e7e7,#303030));--none:light-dark(#9a9a9a,#7d7d7d);--old:light-dark(#f47230,#e76624);--new:light-dark(#257de0,#338ced);--panel:light-dark(#f5f6f8,#1b1d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;font:15px/1.5 var(--font-sans,system-ui,"Segoe UI",sans-serif);color:var(--ink)}
+main{max-width:860px;margin:auto;padding:8px 12px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}h2{font-size:19px;margin:40px 0 4px;text-wrap:balance}
+p{margin:4px 0 14px}.soft{color:var(--soft);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:20px 0}
+.tile{background:var(--panel);border-radius:10px;padding:16px}.tile b{display:block;font-size:36px;line-height:1.1;font-weight:650}.tile span{display:block;margin-top:6px}.tile small{color:var(--soft);font-size:13px}
+.bar{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;margin:8px 0}
+.track{display:flex;align-items:center;gap:8px}.fill{height:22px;border-radius:0 4px 4px 0}.n{font-weight:600;white-space:nowrap}
+.none{background:var(--none)}.old{background:var(--old)}.new{background:var(--new)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border-radius:10px;padding:16px}.card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card h3 i{width:10px;height:10px;border-radius:3px}.card h3 em{margin-left:auto;font-style:normal;font-weight:500;color:var(--soft);font-size:13px}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}.q{border-left:3px solid var(--line);padding-left:12px}
+</style></head><body><main>
+<h1>JERRY's memory now misses 63% fewer facts</h1>
+<p class="soft">v0.2.0, the Memory Update. Claude gets the research that was already done, right when it is needed.</p>
+<div class="tiles">
+<div class="tile"><b>92%</b><span>of key facts right</span><small>was 78%</small></div>
+<div class="tile"><b>3 in 4</b><span>answers had every key fact</span><small>was about 1 in 2</small></div>
+<div class="tile"><b>2.2×</b><span>as often, the right note comes up</span><small>111 of 178 questions, was 51</small></div>
+<div class="tile"><b>60 of 60</b><span>unrelated messages left alone</span><small>it stays quiet when it has nothing to add</small></div>
+</div>
+<p>All of that at the same cost per answer.</p>
+
+<h2>The same question, before and after</h2>
+<p class="q">"I'm modeling a 2022 Shelby GT500 with the Carbon Fiber Track Pack. […] what carbon weave pattern should they have? Also, how big are the front brake rotors and how many pistons do the front calipers have?"</p>
+<div class="pair">
+<div class="card"><h3><i class="old"></i>Old memory<em>1 of 4 key facts</em></h3>
+<p>"<b>I couldn't confirm the exact pattern from sources.</b> A 2×2 twill is the usual look for visible carbon and a reasonable choice, but check it against close-up photos of the real wheel."</p>
+<p>"<b>Brakes (from memory, not looked up):</b> 16.5-inch two-piece front rotors with Brembo 6-piston fixed calipers."</p></div>
+<div class="card"><h3><i class="new"></i>v0.2.0<em>3 of 4 key facts</em></h3>
+<p>"<b>Use 2×2 twill</b>, the diagonal pattern you see on carbon wheels and aero parts."</p>
+<p>"<b>Rotors: 420 mm (16.5-inch)</b> two-piece rotors with aluminum hats. <b>Calipers:</b> red Brembo, 6 pistons."</p>
+<p>"These figures come from your saved research notes, and they match the published GT500 specs."</p></div>
+</div>
+<p class="soft" style="margin-top:8px">Shortened from two real test answers. One stops at a guess, the other knows because the work was already done.</p>
+
+<h2>Better answers</h2>
+<p class="soft">Key facts right, 60 answers per version</p>
+<div class="bar"><span>Old memory</span><div class="track"><div class="fill old" style="width:calc((100% - 60px)*.775)"></div><span class="n">78%</span></div></div>
+<div class="bar"><span>v0.2.0</span><div class="track"><div class="fill new" style="width:calc((100% - 60px)*.917)"></div><span class="n">92%</span></div></div>
+
+<h2>And far better than no memory at all</h2>
+<p class="soft">Key facts right, from an earlier round with other questions, 40 answers each</p>
+<div class="bar"><span>No memory</span><div class="track"><div class="fill none" style="width:calc((100% - 60px)*.544)"></div><span class="n">54%</span></div></div>
+<div class="bar"><span>With memory</span><div class="track"><div class="fill new" style="width:calc((100% - 60px)*.9)"></div><span class="n">90%</span></div></div>
+
+<h2>How we know</h2>
+<p>240 real Claude runs in two rounds, with the rules saved before any question was written. Another Claude marked the answers without being told which version wrote them. The questions and facts come from the saved notes, so this measures how well Claude uses research that exists. <a href="https://github.com/mayson208/jerry-memory/tree/master/evals/proof">Every question, answer and result, including what did not change</a></p>
+</main></body></html>

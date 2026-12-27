@@ -19,6 +19,14 @@
 
 ---
 
+## What It Does for Claude
+
+<img src="assets/memory-update.png" alt="In tests: 92% of key facts right, was 78%. The right note comes up 2.2 times as often. 3 in 4 answers had every key fact, was about 1 in 2." />
+
+Against no memory at all: **54%** of key facts right without it, **90%** with it. [Patch notes](docs/PATCH-NOTES.md) · [How it was tested](evals/proof)
+
+---
+
 ## Architecture
 
 **JERRY-MEMORY** bridges ephemeral AI coding sessions and persistent human knowledge. Context is restored on session start, captured via a `Stop` hook on exit, and browsed locally as an [Obsidian](https://obsidian.md) graph.
