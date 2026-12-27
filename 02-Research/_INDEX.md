@@ -14,7 +14,7 @@
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 4 | Car workflow, styles, paint, engine sounds |
 | [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
-| [[#ASCII & drawing in code]] | 9 | Letter art, edges, glow, motion, people |
+| [[#ASCII & drawing in code]] | 8 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
 | [[#Windows & desktop apps]] | 2 | Changing how Windows looks, web pages as apps |
@@ -69,15 +69,14 @@
 - [[Toyota-MR2-SW20-Turbo-Specs-Lighting-Details]] — Toyota MR2 sizes, differences between revisions, engine sound and details
 
 ## ASCII & drawing in code
-- [[ASCII-Art-Mastery-Hub]] — how veteran ASCII, ANSI, demoscene and shader masters build crisp 3D textmode art; 5-pillar architecture and GPU upgrade playbook
+- [[ASCII-Art-Mastery-Hub]] — letter art start page: how glowing 3D letters are made, what worked and what did not in Asciimuse, which note to read
 - [[Drawing-People-in-Code-Hands-and-Faces]] — how to draw people, hands and faces in code
-- [[ASCII-Animation-in-Python]] — how glowing 3D ASCII art is made, reference breakdown, learning order, starter lessons
-- [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] — why petals merge and dark walls vanish in ASCII shaders: multi-buffer depth Laplacian, normal creases, XDoG, Acerola Sobel voting and Edge Tangent Flow
-- [[ASCII-Shape-Vectors-and-Directional-Crunch]] — sharp sub-cell ASCII character matching: Alex Harri 6D shape vectors, max-normalized internal and external neighbor contrast crunch, O(1) 512x512 GPU LUT
-- [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — classic ANSI and textmode art rules: 1-cell subtractive black moats between overlapping shapes, 3-stop value grouping, semantic per-material character ramps
-- [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — crisp rotated or tiny ASCII letters and neon glow on pure black: NumPy Euclidean SDF/MSDF font atlases, fwidth AA, white-hot core desaturation and black-floor bloom
-- [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — stop ASCII flicker and the shower-door effect: 3D prev_vp motion reprojection, Ghibli wind streamlines, optical-flow anime fight video and Yutapon impact frames
-- [[ASCII-UI-Filters-and-Professional-Looks]] — studio-grade ASCII UI filters, look presets and micro-controls: dual-ink neon, P31 CRT phosphor, Rutt-Etra oscilloscope trace, structural code-weave typography, and two-tone Risograph ink print with zero backdrop pixels
+- [[ASCII-Edge-Extraction-DoG-Sobel-and-ETF]] — outlines and folds in letter art: why petals merge and walls vanish, and which slash to draw, with tuned values
+- [[ASCII-Shape-Vectors-and-Directional-Crunch]] — choose letters by shape for sharp pictures: six circles, contrast inside and against neighbours
+- [[ASCII-ANSI-Composition-Negative-Space-and-Palettes]] — calm a noisy letter picture: dark gap behind shapes, five steps of light, letter sets per material
+- [[ASCII-MSDF-Glyphs-and-Black-Floor-Bloom]] — sharp turned or small letters and glow that keeps black black, with tuned values
+- [[ASCII-Temporal-Coherence-Surface-Flow-and-Anime-VFX]] — letter art in motion: stop flicker, letters along a body, plan for video and fight clips
+- [[ASCII-UI-Filters-and-Professional-Looks]] — looks for letter art: neon, code, terminal, words, ink on paper, with the values Asciimuse uses
 
 ## Retrieval, memory & tokens
 - [[Hybrid-Search-BM25-vs-RRF]] — keyword search against embeddings and hybrid search, measured on this vault; reranking, false answers and saying "I don't know", saving tokens

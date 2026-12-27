@@ -2,7 +2,7 @@
 
 **Topic:** ASCII & drawing in code
 **Researched:** 2026-12-24
-**Related:** [[ASCII-Art-Mastery-Hub]] · [[ASCII-Animation-in-Python]]
+**Related:** [[ASCII-Art-Mastery-Hub]]
 **Asked as:** draw a hand · draw a face · face and hand · anime face in code · fingers look wrong
 
 ## Answer first
