@@ -101,25 +101,35 @@ intake, and an oil cooler. The rods go on the crank first, and the piston pins g
 - **Valve spring recall:** some sites say 2022 and 2023 cars were recalled (22V-879). The US recall database does not list it
   for the 2022 to 2024 GR86. The real one, 18V-772, covers 2013 cars. The database gave no answer for 2025 and 2026.
 
-## Our 3D engine against this (`car-trailer`, `scripts/car/engine.py`, version 1)
-Right: bore, stroke, rod length, five mains, crank pin order, piston layout, one chain per side. To fix:
-1. **Too long.** Main bearings are 85 mm apart, so cylinders on one side are 170 mm apart. Real: 56.5 and 113 mm.
-2. **No rocker arms.** Cams push the valves through round tappets. Real: roller rocker, pivot and shim for each valve.
-3. **Cam lobe angles** step 1-2-3-4. They must follow 1-3-2-4, or the wrong valves open when animated.
-4. **Small sizes:** exhaust valves should be shorter than intake; cam lobe 34 mm round, 40.9 at the tip (now 31 and 40.5).
-5. **Missing:** tensioners and slippers, oil pump rotors, fuel pump and its lobes, pickup. The pulled-apart view also
-   leaves out the block halves and heads.
+## Measured later, for the model
+Sizes from Tomei's FA20 teardown and valvetrain data, unless marked. The FA24 may differ slightly.
+
+| | Intake | Exhaust |
+|---|---|---|
+| Valve head | 35 mm | 29 mm |
+| Valve lift | 10.75 mm | 10.47 mm |
+| Cam lobe lift | 6.87 mm | 6.77 mm |
+
+- Rocker ratio 1.5866. Valves stay open 255 crank degrees. Piston rings 1.2 and 1.0 mm, plus a three-piece oil ring. Head gasket 0.5 mm.
+- Cam timing gears have 36 teeth (counted on a photo), so the crank sprocket has 18. With 8 mm links [guess] both chains close at 126 links.
+- The two camshafts on one side are about 100 mm apart. The front cover is about 809 mm wide. Both measured on a straight-on photo.
+- The high-pressure fuel pump sits over the **left intake** camshaft, near the front, seen on the FA20 top photo. Its lobe count is still unknown.
+- Bank 1 (right) has its curved chain slipper on the lower run. Bank 2 (left) has it on the upper run [20, manual].
+
+## Our 3D engine (`car-trailer`)
+Version 2 (2026-12-27) was rebuilt from this note. It fixed the version 1 faults: cylinder spacing, missing rocker arms, cam angles,
+valve sizes, and the missing tensioners, oil pump and fuel pump. Turned through two crank turns, no moving pair it checks hits another.
+The sizes live in `scripts/car/fa24.py` there. What is still a guess is in that repo's `docs/STATE.md`.
 
 ## Not found
-FA24 valve head sizes, valve lift and opening time, chain link and sprocket tooth counts, exact piston crown shape, and which
-left camshaft drives the fuel pump (sources disagree). Measure these from photos and mark them as guesses.
+Exact FA24 valve sizes and lift, fuel pump lobe count, oil pump rotor shape, chain link size, piston crown shape and overall engine length.
 
 ## Sources
 - Toyota 86 / BRZ engine repair manual, FA20, 142 pages: https://www.ft86club.com/files/BRZengine.pdf (read through web.archive.org)
 - FA24D design: https://www.motorreviewer.com/engine.php?engine_id=213 · https://autoprove.net/japanese-car/toyota/toyota86/200484/
 - Bore, stroke, output (search summary): https://autoexpert.com.au/s/GTP_006514-GR86_Spec-Table_SEPTEMBER-2022.pdf · BRZ: https://www.repairerdrivennews.com/wp-content/uploads/2021/08/22MY_BRZ_-_AAG_-FINAL.pdf
 - 2026 model (search summary): https://pressroom.toyota.com/toyota-brightens-the-city-streets-with-new-gr86-yuzu-edition/
-- FA20 teardowns: https://dsportmag.com/the-tech/tomei-powered-dissects-the-fa20-flat-four/ · https://ichitaka05.wordpress.com/2015/01/01/break-down-of-fa204u-gse/
+- FA20 teardowns: https://dsportmag.com/the-tech/tomei-powered-dissects-the-fa20-flat-four/ (also the photos measured above) · https://ichitaka05.wordpress.com/2015/01/01/break-down-of-fa204u-gse/
 - Part sizes (search summaries, pages blocked): bearings https://www.extremepsi.com/acl-race-tri-metal-rod-bearing-set-subaru-fa20-fa24-and-0010-025mm-oversize.html · pistons https://www.flatironstuning.com/sc7411 · rods https://www.boostlineproducts.com/product/connecting-rod-kits/connecting-rod-kits-sport-compact/subaru-fa-series-129-00-mm-length-connecting-rod-set-2/
 - Rockers and shims (search summary): https://denstoj.com.au/pages/faq-fa-fb-denstoj-rocker-retainer-kit · Oil pressure (search summary): https://www.hagerty.com/media/news/fa24-engine-failures-dont-daunt-the-brz-and-gr86-faithful/
 - Recalls: api.nhtsa.gov, read 2026-12-27
