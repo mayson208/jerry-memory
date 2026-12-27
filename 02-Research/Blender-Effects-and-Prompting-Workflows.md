@@ -60,7 +60,18 @@ LLMs trained heavily on pre-2024 Blender 3.x code routinely fail on four modern 
 3. **Node Group Sockets (`Blender 4.0+`):** `node_group.inputs.new(...)` was removed. Scripts must use `node_group.interface.new_socket(name=..., in_out='INPUT', socket_type=...)`.
 4. **Compositor Node Tree Decoupled from Scene (`Blender 5.0+`):** In Blender `≤ 4.5`, scripts enabled compositing via `scene.use_nodes = True` and `scene.node_tree`. In **Blender 5.0+**, `scene.node_tree` was removed in favor of creating a `CompositorNodeTree` data-block in `bpy.data.node_groups.new(..., type="CompositorNodeTree")` and assigning it to `scene.compositing_node_group` (Blender 5.0 Python API Release Notes). Always check which major version you have installed (`4.x` vs. `5.x`) and state it in line 1 of your prompt.
 
+### Painted models from Blender 5.3 to Unity 6.7 (measured 2026-12-26)
+Worked for a whole shop corner, built and baked by one script in about 80 seconds.
+- **Painted look without outlines:** bend the position with noise, feed it to a smooth Voronoi, and mix three close colors by cell. Add light edges from the `Bevel` node and dirt from `Ambient Occlusion`.
+- **Baking:** route each value through an Emission shader and bake `EMIT`. A normal color bake loses the color of metal parts.
+- **Boolean cutters need a material**, or the result gets an empty slot that breaks baking.
+- **Turned around:** FBX with forward `-Z`, up `Y` and `bake_space_transform` arrives in Unity turned 180 degrees. Turn the object back.
+- **Glow switches itself off in Unity 6.7:** set `globalIlluminationFlags` to `RealtimeDirectEmission` before enabling `_EMISSION`. `None` and `BakedEmissive` both lose it.
+- **Wet streets:** Unity 6.7's URP has built-in Screen Space Reflection: a renderer feature plus a volume setting. Cut-out paint works on it; see-through paint showed its rectangle.
+- **Pillow 9.5 on Mason's PC crashes when it measures text.** Run with `uv run --with pillow==13.0.0`.
+
 ## Sources
+- Blender to Unity section: measured on Mason's PC, 2026-12-26, in the movement shooter repo.
 - Primary references:
   - Blender Python API Docs (`docs.blender.org/api/current/`) — `bpy.types.NodeTreeInterface`, `bpy.types.ShaderNodeBsdfPrincipled`, `bpy.types.CompositorNodeGlare`.
   - Blender Release Notes (`developer.blender.org/docs/release_notes/`) — *4.0 Python API & Shading (Principled BSDF v2, Node Tree Interface)*, *4.2 EEVEE Next & Viewport Compositor*, *5.0 Python API (`compositing_node_group` removal of `Scene.node_tree`)*.
