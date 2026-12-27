@@ -80,6 +80,14 @@ All [idea]; judge on screen, not by number. Unity's URP numbers are not lumens.
 
 Real lamp spacing (14 m or more) leaves big dark gaps with our short ranges. Fill them with machines, windows and signs, not with extra poles.
 
+### Tried in the game, 2026-12-26 [tested]
+Values now in the shooter, waiting for Mason's verdict:
+- **Street lamp:** spot 128°, power 60, range 11 m, 4.5 m up, tipped a little away from the wall, plus a glow (0.5, 2 m) and a bounce light (1.5, 10 m). An old greenish one runs at 34.
+- **Lantern row:** one light, power 5, range 5.5 m. **Awning bulb:** 2.8, range 6 m, with shadows. **Machine front:** 2.6, range 5 m.
+- 51 lights, 15 with shadows, in one 4096 shadow picture: 5.0 to 5.7 ms a frame at 2560 × 1440 on Mason's PC.
+- **Lavender puddles** came from Unity's default daytime sky in the reflections. A plain dark cubemap as the custom reflection fixed it.
+- **Rippled puddles** came from asphalt grain over the water. A detail mask that leaves puddles out fixed it.
+
 ## Prompt to copy
 > Build one light fixture: [type]. Model it at real size with its mount, cable, cover and one sign of age. Keep the glowing part as its own material. Add an empty at the bulb named LIGHT_[name], pointing the way the light goes. In Unity make a prefab: spot light for the pool, small point light for the glow, same color as the glow material, short range, shadows only on the spot. Show it lit and unlit, with a 1.8 m fighter under it.
 
