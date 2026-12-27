@@ -12,6 +12,7 @@ import re
 import sys
 import tempfile
 from collections import Counter
+from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -40,6 +41,12 @@ AUTOMATIC = re.compile(
     r"|Note: the T3 server restarted|Continue where you left off|You are in a side chat"
     r"|Delegated task node:|You are working inside Orca"
 )
+# A note's text fits when it is strong, covers the message, and stands out from the third best note.
+STRONG = 12.0
+COVERED = 0.55  # of the weight of the message's words, a rare word weighing more than a common one
+AHEAD = 3.0
+SIMILAR = 0.8  # a second note that fits less than this share of the best one is left out
+# Nothing found that way: its name, title or index line may still say what the message is about.
 LEAST = 3  # words about the note a sentence needs if it matches no phrase, or all of a shorter one
 SHARE = 0.4  # of the words in that sentence, how many must be about the note
 DISTINCT = 4  # a topic word shared by more notes than this does not say which one is meant
@@ -65,8 +72,10 @@ class Note(NamedTuple):
     about: frozenset[str]  # words of its name, title and index line
     asked: list[list[str]]  # the everyday phrases of its "Asked as" line
     text: str
+    count: Counter[str]  # how often each word is in it
 
 
+@cache  # the notes repeat the same few thousand words
 def stem(word: str) -> str:
     """So that "modeling" finds "models" and "hallucinations" finds "hallucination"."""
     word = re.sub(r"(?<=\w{2}[^\Ws])s$", "", word.lower())
@@ -115,7 +124,6 @@ def queries(text: str, names: frozenset[str], least: int = 2) -> list[list[str]]
 
 
 def read_notes(root: Path) -> list[Note]:
-    """Every research note. Its long text is not matched: any message shares words with it."""
     folder = root / "02-Research"
     index = folder / "_INDEX.md"
     lines = index.read_text(encoding="utf-8", errors="ignore") if index.exists() else ""
@@ -134,6 +142,7 @@ def read_notes(root: Path) -> list[Note]:
                     frozenset(words(said)),
                     [phrase for phrase in map(spoken, phrases) if phrase],
                     text,
+                    Counter(words(f"{path.stem} {text}")),
                 )
             )
     return notes
@@ -152,15 +161,58 @@ def said_in(phrase: list[str], message: list[str], places: dict[str, list[int]])
     )
 
 
-def rank(prompt: str, notes: list[Note], asked: bool = False) -> list[tuple[float, Note]]:
-    """The notes a message is about, best first. `asked`: a weaker match is worth showing too."""
-    text = plain(prompt)
-    count = Counter(word for note in notes for word in note.about)
-    searches = queries(text, frozenset(count), 1 if asked else 2)
-    message = spoken(text)
+def by_phrase(prompt: str, notes: list[Note]) -> list[Note]:
+    """The notes whose "Asked as" phrases are in the message, best first.
+
+    Someone wrote these down as ways to ask for this very note, so one phrase is enough.
+    """
+    message = spoken(plain(prompt))
     places: dict[str, list[int]] = {}
     for at, word in enumerate(message):
         places.setdefault(word, []).append(at)
+    found = []
+    for note in notes:
+        hits = [phrase for phrase in note.asked if said_in(phrase, message, places)]
+        if hits:
+            found.append((sum(1 + max(1.5, 0.5 * len(phrase)) for phrase in hits), note))
+    return [note for _, note in sorted(found, key=lambda pair: -pair[0])]
+
+
+def by_fit(prompt: str, notes: list[Note]) -> list[Note]:
+    """The notes whose text fits the message best (BM25), at most two, or none when unsure."""
+    terms = [w for w in dict.fromkeys(words(plain(prompt))) if w not in STOPPED]
+    terms = [word for word in terms if not word.isdecimal()]
+    holding = {word: sum(word in note.count for note in notes) for word in terms}
+    weight = {w: math.log(1 + (len(notes) - n + 0.5) / (n + 0.5)) for w, n in holding.items()}
+    sizes = [note.count.total() for note in notes]
+    usual = sum(sizes) / max(len(notes), 1)
+    found = []
+    for note, size in zip(notes, sizes, strict=True):
+        length = 1.2 * (0.25 + 0.75 * size / max(usual, 1))
+        score = sum(
+            weight[word] * 2.2 * note.count[word] / (note.count[word] + length)
+            for word in terms
+            if word in note.count
+        )
+        if score:
+            found.append((score, note))
+    found.sort(key=lambda pair: -pair[0])
+    if not found:
+        return []
+    best = found[0][0]
+    third = found[2][0] if len(found) > 2 else 0
+    sure = best >= max(STRONG, COVERED * sum(weight.values())) and best - third >= AHEAD
+    return [note for score, note in found[:2] if score >= SIMILAR * best] if sure else []
+
+
+def rank(prompt: str, notes: list[Note], asked: bool = False) -> list[tuple[float, Note]]:
+    """The notes whose name, title or index line a message is about, best first.
+
+    `asked`: a weaker match is worth showing too.
+    """
+    text = plain(prompt)
+    count = Counter(word for note in notes for word in note.about)
+    searches = queries(text, frozenset(count), 1 if asked else 2)
     found = []
     for note in notes:
         score = 0.0
@@ -169,10 +221,6 @@ def rank(prompt: str, notes: list[Note], asked: bool = False) -> list[tuple[floa
             telling = [word for word in match if count[word] <= DISTINCT]
             if asked or (telling and len(match) >= max(min(LEAST, len(terms)), SHARE * len(terms))):
                 score = max(score, sum(1 / count[word] + 0.5 for word in match))
-        # Someone wrote these phrases down as ways to ask for this very note, so they weigh more.
-        # A single word is only written down when it names the subject, such as "F40".
-        hits = [phrase for phrase in note.asked if said_in(phrase, message, places)]
-        score += sum(1 + max(1.5, 0.5 * len(phrase)) for phrase in hits)
         if score:
             found.append((score, note))
     return sorted(found, key=lambda pair: -pair[0])
@@ -247,8 +295,12 @@ def suggest(
     if not root.is_dir() or prompt.lstrip().startswith("/") or AUTOMATIC.match(prompt.lstrip()):
         return ""
     notes = read_notes(root)
-    ranked = rank(prompt, notes, asked) or (by_text(prompt, notes) if asked else [])
-    top = [note for score, note in ranked[:2] if score >= CLOSE * ranked[0][0]]
+    phrased = by_phrase(prompt, notes)
+    top = [*phrased[:1], *by_fit(prompt, notes), *phrased[1:]]
+    top = list({note.path: note for note in top}.values())[:2]
+    if not top:
+        ranked = rank(prompt, notes, asked) or (by_text(prompt, notes) if asked else [])
+        top = [note for score, note in ranked[:2] if score >= CLOSE * ranked[0][0]]
     parts = []
     for note in top:
         if note.path not in shown and (text := summary(note)):

@@ -146,6 +146,22 @@ def test_words_in_the_text_alone_suggest_nothing(tmp_path):
     assert not suggest("sofa pancakes", vault, asked=True)
 
 
+def test_a_note_is_found_by_its_text_when_no_phrase_or_title_says_it(tmp_path):
+    suggest = runpy.run_path(str(SCRIPT))["suggest"]
+    vault = small_vault(tmp_path)
+    (vault / "02-Research/Studio.md").write_text(
+        "# Studio\n**Asked as:** car looks fake\n\n## Summary\nReflect big panels.\n\n"
+        "## Paint\nMetallic flakes turn grainy when the noise scale is tiny; raise the roughness."
+    )
+    # Real notes are long. Among notes of five words, this one would count as rambling.
+    (vault / "02-Research/Roses.md").write_text("# Roses\n" + "Prune them in early spring. " * 200)
+    grainy = "why do metallic flakes turn grainy, should I raise the roughness or the noise scale?"
+    assert "Studio.md" in suggest(grainy, vault)
+    # The same words, but most of the message is about something else.
+    other = "the grainy scale of our kitchen shows wrong grams for flour, sugar, butter and yeast"
+    assert not suggest(other, vault)
+
+
 def test_messages_written_by_a_program_are_ignored(tmp_path):
     suggest = runpy.run_path(str(SCRIPT))["suggest"]
     vault = small_vault(tmp_path)
