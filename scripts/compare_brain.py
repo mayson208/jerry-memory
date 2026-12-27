@@ -1,6 +1,7 @@
 """The same small tasks with the brain on and off, in separate Claude runs. Uses allowance.
 
 Usage: python scripts/compare_brain.py OUTPUT_FOLDER [task[:on|off] ...]
+       python scripts/compare_brain.py OUTPUT_FOLDER skills       each skill, read and not read
 
 The runs share one empty folder and may only look things up, not change files. "Off" silences the
 hooks and closes the skill and the vault. Answers and token counts are saved in OUTPUT_FOLDER.
@@ -31,17 +32,27 @@ TASKS = {
     "paint": "The metallic car paint in my Blender render looks like grains of sand. How do I make "
     "it less sparkly and glossier? Give me the shader values.",
 }
+SKILL_TASKS = {
+    "realistic-mechanical-models": "I want to model the Honda S2000 engine (F20C) in Blender with "
+    "moving parts. Give me the plan, and every number I need before I start.",
+    "lived-in-game-maps": "Dress the back door of the red bar in my Tokyo back street map, for a "
+    "fast 1v1 with wall running. Which props go where, why, and what light?",
+    "movement-that-feels-good": "Add a new move to my movement shooter: jump right after a dash "
+    "down lands and you bounce back up. Give me the rule, the numbers and the tests.",
+}
 VAULT = "//c/Users/Rachel/Desktop/JERRY-MEMORY/**"
 TOOLS = "Read,Grep,Glob,Skill,WebSearch,WebFetch"
 
 
-def ask(prompt: str, brain: str, saved: Path) -> dict:
+def ask(prompt: str, brain: str, saved: Path, closed: str = "") -> dict:
     place = saved.parent / "empty"  # the same for all, or each run pays to fill the cache again
     place.mkdir(parents=True, exist_ok=True)
     command = ["claude", "-p", "--output-format", "json", "--strict-mcp-config", "--tools", TOOLS]
     command += ["--allowedTools", TOOLS]
     if brain == "off":
-        command += ["--disallowedTools", f"Skill(jerry-brain),Read({VAULT})"]
+        closed = f"Skill(jerry-brain),Read({VAULT})"
+    if closed:
+        command += ["--disallowedTools", closed]
     out = subprocess.run(
         command,
         input=prompt,
@@ -63,6 +74,16 @@ def main() -> None:
         f"{'task':8} {'brain':5} {'turns':>5} {'fresh':>7} "
         f"{'written':>8} {'cached':>8} {'out':>6} {'cost':>7}"
     )
+    if sys.argv[2:] == ["skills"]:
+        for name, prompt in SKILL_TASKS.items():
+            page = Path(__file__).resolve().parent.parent / "skills" / name / "SKILL.md"
+            first = {"with": f" First read {page.as_posix()} and follow it.", "without": ""}
+            for way, more in first.items():
+                closed = f"Skill({name}),Read({VAULT[:-2]}skills/**)" if way == "without" else ""
+                end = END.replace("150", "250")
+                said = ask(prompt + more + end, "on", folder / f"{name}-{way}.json", closed)
+                print(f"{name:28} {way:8} {said['num_turns']:3} {said['total_cost_usd']:.3f}")
+        return
     for wanted in sys.argv[2:] or TASKS:
         task, _, only = wanted.partition(":")
         for brain in (only,) if only else ("on", "off"):

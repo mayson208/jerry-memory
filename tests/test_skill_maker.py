@@ -1,4 +1,5 @@
 import json
+import re
 import runpy
 import subprocess
 import sys
@@ -86,3 +87,79 @@ def test_the_mechanism_check_stops_at_a_missing_or_guessed_overall_size(tmp_path
         )
         assert run.returncode == 1
         assert said in run.stdout
+
+
+def test_the_prop_check_accepts_the_built_corner_and_refuses_what_does_not_belong():
+    script = runpy.run_path(str(ROOT / "skills/lived-in-game-maps/scripts/check_props.py"))
+    good = json.dumps(script["EXAMPLE"])
+    assert script["check"](json.loads(good)) == []
+
+    def wrong(change):
+        sheet = json.loads(good)
+        change(sheet)
+        return " / ".join(script["check"](sheet))
+
+    assert "no cause" in wrong(lambda s: s["props"][0].update(cause=""))
+    assert "a real one is 1.83" in wrong(lambda s: s["props"][0].update(size=[1.16, 2.4, 0.78]))
+    assert "sticks out 0.4 m" in wrong(lambda s: s["props"][4].update(sticks_out=0.4))
+    assert "same angle" in wrong(lambda s: s["props"][3].update(yaw=2))
+    assert "end is loose" in wrong(lambda s: s["lines"][0].update(to="nothing"))
+    assert "nothing above it" in wrong(lambda s: s["marks"][0].update(under="a wall"))
+    assert "no lamp" in wrong(lambda s: s["lights"][0].update(fixture="moon"))
+    assert "0 small props" in wrong(lambda s: s.update(props=s["props"][:5]))
+
+
+TUNING = ROOT / "skills/movement-that-feels-good/scripts/check_tuning.py"
+
+
+def test_the_movement_numbers_are_the_ones_in_the_note():
+    note = (ROOT / "02-Research/Movement-Moves-Library.md").read_text(encoding="utf-8")
+    rows = {r.split("|")[1].strip(): r for r in note.split("\n") if r.startswith("| ")}
+    script = runpy.run_path(str(TUNING))
+    numbers = script["LIKED"] | script["BUILT"]
+    places = {
+        "Run": "runSpeed runAcceleration brake",
+        "Jump": "jumpSpeed gravity coyoteTicks jumpBufferTicks",
+        "Air steering": "airControl airDrag",
+        "Dash": "dashSpeed dashTicks dashCooldown airDashes",
+        "Dash down": "dashDownSpeed",
+        "Slide": "slideBoost slideBoostMaxSpeed slideFriction slideBoostCooldown",
+        "Wall run and climb": "wallRunSpeed wallTicksMax",
+        "Wall jump": "wallJumpOut wallJumpUp",
+        "Momentum": "momentumGain momentumMax",
+    }
+    checked = {"perfectTicks", "perfectWallTicks", "mistimeLoss", "wallBounceAngle"}
+    assert "within 1 tick (" in note
+    assert "Wall jumps get 3." in note
+    assert "costs 35%" in note
+    assert "at least 30 degrees" in note
+    assert tuple(
+        numbers[n] for n in ("perfectTicks", "perfectWallTicks", "mistimeLoss", "wallBounceAngle")
+    ) == (1, 3, 0.35, 30)
+    for row, names in places.items():
+        held = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", rows[row])}
+        for name in names.split():
+            assert numbers[name] in held, f"{name} is not in the row {row}"
+            checked.add(name)
+    assert checked == set(numbers)
+
+
+def test_the_tuning_check_sees_a_saved_slider_that_changes_a_liked_number(tmp_path):
+    code, saved = tmp_path / "Move.cs", tmp_path / "movement.json"
+    code.write_text(
+        "public float dashSpeed = 14f;\npublic int dashTicks = 10;\n"
+        "public Act slash = new Act { windup = 4, active = 6, cancelOpen = 5 };"
+    )
+    saved.write_text(json.dumps({"move": {"dashSpeed": 20, "slash": {"cancelOpen": 4}}}))
+
+    def run(*files):
+        out = subprocess.run(
+            [sys.executable, str(TUNING), *map(str, files)], capture_output=True, text=True
+        )
+        return out.returncode, out.stdout
+
+    assert run(code)[0] == 0
+    failed, said = run(code, saved)
+    assert failed == 1
+    assert "WRONG  dashSpeed: 20, Mason liked 14" in said
+    assert "movement.json overrides 14 with 20" in said

@@ -101,9 +101,9 @@ Each skill is about 100 lines at most and is tried with and without it. **Needs:
 - [x] 7 Index and project lists
 - [x] 8 On/off test
 - [x] 9 Skill-maker
-- [ ] 10 Mechanical models
-- [ ] 11 Lived-in maps
-- [ ] 12 Movement feel
+- [x] 10 Mechanical models
+- [x] 11 Lived-in maps
+- [x] 12 Movement feel
 - [ ] 13 Finish
 
 ## Results
@@ -145,3 +145,20 @@ run per side, 3% is luck, not a saving. What it does show is better answers in t
 - **Tried and removed:** handing over the lines that match the question, on top of the summary. Claude opened the note anyway (wall
   bounce: 77,013 tokens against 77,359). Costs of that rerun cannot be compared, because its runs shared a saved cache.
 - The test used about $3.20 of allowance at list prices, more than twice what was announced.
+
+### The three skills (steps 10 to 12)
+One question each, asked once with the skill and once without, same notes for both. Drafts approved in advance by Mason, 2026-12-27.
+
+| Skill | Cost with | Cost without | Difference in the answer |
+|---|---:|---:|---|
+| Realistic mechanical models | $0.485 | $0.409 | **Better.** It stopped because the cylinder spacing was missing, the mistake that sank the first GR86 engine. Without, the plan went straight to modeling and left the overall size out |
+| Movement that feels good | $0.394 | $0.785 | **Better and cheaper.** It checked which numbers are liked, and listed eight tests against two. Without, it wrote working-looking code but forgot to rerun the chains |
+| Lived-in game maps | $0.530 | $0.342 | **About equal.** Both used the notes well. **On trial:** decide after its first real job, the red bar |
+
+- The checks could not run in these trials (no shell). On their own they work: the engine check refuses the first GR86 numbers (170 mm, cams in
+  cylinder order) and accepts the motion in the new `fa24.py`. The engine's real total length is still not confirmed.
+- The prop check passes the vending corner as built. It flags the AC unit (2.4 m) and the awning (2.3 m) as inside the fight zone; the map's own
+  document already lists both as exceptions.
+- The tuning check found all liked numbers unchanged in the shooter. An old saved slider sets the slash cancel to tick 4 instead of 5; the
+  code refuses it, so it does no harm.
+- The trials used about $3.04 at list prices. About $2 was announced.
