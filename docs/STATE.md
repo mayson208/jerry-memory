@@ -49,6 +49,10 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - Skills (2026-12-27): `realistic-mechanical-models`, `lived-in-game-maps` (on trial), `movement-that-feels-good`, in `skills/`, installed in
   `~/.claude/skills`. Made with `scripts/skill_maker.py`; the rule is section 9 of Vault-Rules, the material `05-Preferences/Corrections.md`.
 
+- Cleanup (2026-12-27, tag `before-cleanup`): 89 research notes became 50 (72,000 words to 35,000). Same questions as the proof test, without the 104 on deleted
+  notes: right note 196 before, 207 after, of 252 (precise questions of round 2 fell from 61 to 57 of 63); unrelated silent 120/120. Real messages 37/40 both times.
+  The questions were seen while fixing, so a gain on new questions is not proven. Quality bar: Vault-Rules section 1, enforced by `check_vault.py`.
+
 ## Unverified / gaps
 - Whether the brain saves money: one run per side on five tasks showed equal cost. More runs would be needed.
 - The skills have not been used on real work yet; the car trailer and Tokyo map chats were asked to report.
@@ -61,6 +65,8 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - none
 
 ## Next task (exact)
+0. Mason's answer on the seven doubtful notes (list: `06-Sessions/2026-12-27.md`). If CT-Civic-Dashboard, Discord-Bot or
+   Jerry-Voice-Clone go, remove their questions from `evals/golden.jsonl`.
 1. After the red bar in the movement shooter: keep or remove `lived-in-game-maps`
    (`python scripts/skill_maker.py remove lived-in-game-maps`).
 2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole

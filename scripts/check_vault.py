@@ -34,6 +34,9 @@ CODE = re.compile(r"```.*?(?:```|\Z)|`[^`\n]*`", re.S)
 WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 DATE = r"20\d\d-\d\d-\d\d"
+LONGEST_ANSWER = 650  # characters; other chats are handed the first 500
+LONGEST_NOTE = 2500  # words; the longest note was 2,373 when this was set
+OWN_WORK = re.compile(r"Mason|`[^`\n]+`")  # tested here, or in a file someone can open
 PRIVATE = {
     "an email address": re.compile(
         r"\b(?!git@|noreply@)[\w.+-]+@(?!example\.|users\.noreply\.)[\w-]+\.[a-z]{2,}\b", re.I
@@ -156,6 +159,7 @@ def check_research(vault: Vault, notes: list[str]) -> list[tuple[str, str]]:
                 (RESEARCH_INDEX, f"table says {said.get(topic)} for '{topic}', not {counts[topic]}")
             )
 
+    first_with: dict[str, str] = {}  # an "Asked as" phrase -> the note that has it
     for path in notes:
         name = PurePosixPath(path).stem
         if not path.startswith("02-Research/") or name == "_INDEX":
@@ -182,8 +186,22 @@ def check_research(vault: Vault, notes: list[str]) -> list[tuple[str, str]]:
             problems.append(
                 (path, "needs '## Answer first' with the answer in two or three sentences")
             )
-        if not re.search(r"^## Sources$", text, flags=re.M):
+        elif len(re.sub(r"\s+", " ", answer[1]).strip()) > LONGEST_ANSWER:
+            problems.append(
+                (path, "the answer is too long: about 500 characters, details below it")
+            )
+        sources = re.search(r"^## Sources$\n(.*)", text, flags=re.M | re.S)
+        if not sources:
             problems.append((path, "needs a '## Sources' section"))
+        elif not re.search(r"https?://", text) and not OWN_WORK.search(sources[1]):
+            problems.append((path, "names no source: a link, a file, or a test on Mason's PC"))
+        if len(text.split()) > LONGEST_NOTE:
+            problems.append((path, f"over {LONGEST_NOTE} words: cut it or split off a subject"))
+        for phrase in {p.strip().lower() for p in asked[1].split("\u00b7")} if asked else ():
+            if phrase in first_with:
+                other = PurePosixPath(first_with[phrase]).stem
+                problems.append((path, f"'{phrase}' is also asked of {other}: merge or reword"))
+            first_with.setdefault(phrase, path)
     return problems
 
 

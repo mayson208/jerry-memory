@@ -29,7 +29,11 @@ GOOD = {
         "- [[Wall-Jumps]] — how far a wall jump goes\n- [[Dashes]] — how fast a dash is\n"
     ),
     "02-Research/Wall-Jumps.md": NOTE,
-    "02-Research/Dashes.md": NOTE.replace("Wall jumps", "Dashes").replace("[[D", "[[Wall-Jumps|D"),
+    "02-Research/Dashes.md": (
+        NOTE.replace("Wall jumps", "Dashes")
+        .replace("[[D", "[[Wall-Jumps|D")
+        .replace("how far to jump off a wall · wall jump feels short", "how fast is a dash")
+    ),
     "06-Sessions/_INDEX.md": "# Log\n| [[2030-01-02]] | Not summarized yet |\n",
     "06-Sessions/2030-01-02.md": "# Session\n",
 }
@@ -76,6 +80,10 @@ JERRY = "03-People/Jerry.md"
         (WALL, NOTE.replace("## Answer first", "## Notes"), "Answer first"),
         (WALL, NOTE.replace("Six meters", "## Table\nSix meters"), "Answer first"),
         (WALL, NOTE.replace("## Sources", "## More"), "Sources"),
+        (WALL, NOTE.replace("- https://example.com", "None saved."), "names no source"),
+        (WALL, NOTE.replace("half a second.", "half a second. " * 60), "answer is too long"),
+        (WALL, NOTE + "more words " * 1300, "over 2500 words"),
+        (WALL, NOTE.replace("wall jump feels short", "How fast is a dash"), "also asked of"),
         (INDEX, GOOD[INDEX].replace("| 2 |", "| 3 |"), "table says 3"),
         (INDEX, GOOD[INDEX].replace("how far a wall jump goes", "jumps"), "say what it answers"),
         (

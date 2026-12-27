@@ -11,7 +11,8 @@ Deadlock's map ("The Cursed Apple") is a 1950s occult Manhattan at night. The lo
 
 For our 1v1 arena, copy the **recipe**, not the size or the buildings: one place, one light color, one huge landmark, three heights, and several ways out of every spot.
 
-Labels: **[read]** from a source below. **[seen]** JERRY's own look at 12 wiki screenshots plus concept art. **[idea]** a suggestion for our game, untested. Valve has published no breakdown of this map that JERRY could find.
+## What the labels mean
+**[read]** from a source below. **[seen]** JERRY's own look at 12 wiki screenshots plus concept art. **[idea]** a suggestion for our game, untested. Valve has published no breakdown of this map that JERRY could find.
 
 ## Which version
 - The map was rebuilt in the **City Never Sleeps** update, 2026-09-29 [read]. Older screenshots, videos and guides show a different, plainer map.

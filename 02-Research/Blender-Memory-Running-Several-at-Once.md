@@ -7,7 +7,10 @@
 
 ## Answer first
 **Two is safe, one is the rule.** Going to two at once needs Mason's OK (global rule 6).
-Measured with JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run each, so read them as rough.
+A second Blender takes about 3 GB more RAM and 1.6 GB more graphics memory, and is hardly faster: two pictures took 70 s together, against 39 s each. A startup script makes the second one wait.
+
+## Measured
+JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run each, so read them as rough.
 
 | Blenders | Extra RAM | Extra graphics memory | Time |
 |---|---|---|---|
