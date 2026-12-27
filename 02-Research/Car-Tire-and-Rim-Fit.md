@@ -35,6 +35,8 @@ Every 5 degrees, on both sides of each wheel, at three heights on the flange. It
 
 **Tested on the real GR86 (Blender 5.3):** the old tire fails on all four wheels with 58.8 to 59.2 mm open. The fixed one passes on all four, pressed 0.7 to 1.3 mm into the flange.
 
+**If it fails with a gap that swings from minus to plus round one wheel** (-4 to +7 mm on the GR86), it may have taken the steering wheel's rim for part of a road wheel. Name the parts: `--rim-names "lip|barrel"`. Seen on the GR86, 2026-12-27.
+
 ## Traps
 - Bushings and boots are rubber too. The check picks round, wheel-sized parts by name first, and materials only when there are none.
 - Do not take the axle from the tire: it is flat at the road. Take it from the tops of the two rim flanges. Otherwise good front tires measured 7 mm open.
