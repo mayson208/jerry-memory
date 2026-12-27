@@ -1,0 +1,118 @@
+# Roadmap: JERRY's memory upgrade and first skills
+
+Started 2026-12-27, at Mason's request. Why: `docs/TOKEN-REPORT.md` and `04-Ideas/Skills-From-Research.md`.
+Progress is ticked here. Real numbers go in the "Result" lines, including the bad ones.
+
+**Goal:** when a message needs something JERRY already knows, the answer arrives with it, in a few lines. When it
+does not, JERRY stays quiet. What Mason has corrected twice becomes a skill, so it is not corrected a third time.
+
+## Part 1: the memory
+
+### 1. Scorekeeper, before any change
+- **What:** a script that scores the suggester: dead ends, right note in the top two, silence when unrelated, size.
+  The test set is 40 real past messages with a known right note, and 20 unrelated ones.
+- **Why first:** it was last in the report's list, but without it no other step can be proved.
+- **Private:** this repo is public, so the messages stay on the PC. Only totals are committed.
+- **Proof:** it gives a score for today's version. **Needs:** nothing.
+
+### 2. No more dead ends
+- **What:** pick the note first, then its best section. Never the sources, related links or a bare heading.
+- **Why:** about a third of suggestions lead nowhere useful.
+- **Proof:** under 5% on the replayed messages, and tests. **Needs:** 1.
+
+### 3. Hand over the answer
+- **What:** the note's summary itself, at most two notes and 350 tokens, with the path and the heading to open for
+  more. Summaries for the 10 notes without one.
+- **Why:** following a pointer costs a whole extra request, about 16,000 tokens in a typical chat. A summary costs
+  about 100.
+- **Proof:** a test on the size limit, and every note gives a real summary. **Needs:** 2.
+
+### 4. Match by meaning
+- **What:** an "Asked as" line in each note with everyday ways to ask for it. The vault check requires it from now on.
+- **Why:** "make the car look realistic" finds nothing today, and "ready to move on" finds the movement note.
+- **Proof:** the 40 and 20 messages. Half are kept aside until the end, so the score is not tuned to them.
+  **Needs:** 1 to 3.
+
+### 5. Switch it on
+- **What:** install the new version for every chat. Settings are backed up first, and one command goes back.
+- **Proof:** bad input, a missing vault and a locked index all let the message through. Other tools' hooks are
+  unchanged. **Needs:** 2 to 4.
+
+### 6. Check the brain before the web
+- **What:** just before a web search, JERRY offers a matching summary. The search still runs.
+- **Why:** it helps halfway through a task, where the savings are largest.
+- **Proof:** replayed on past web searches: how often it speaks, and how often it is right. **Needs:** 5.
+
+### 7. Smaller reading, and projects that name their notes
+- **What:** lookups stop reading the big index (about 3,750 tokens). Each active project lists up to five notes and
+  when to read them.
+- **Proof:** the instructions no longer point there, and each listed note exists. **Needs:** 5. The movement shooter
+  and car trailer belong to other chats, so those chats get the list and add it themselves.
+
+### 8. The on/off test
+- **What:** five small real tasks, each done with the brain on and off. Compare tokens and quality.
+- **Proof:** a table of both. If the brain is not cheaper at equal quality, it is cut back.
+- **Needs:** 5 to 7. Mason gets the expected use before it starts.
+
+## Part 2: skills
+
+### 9. The skill-maker and the graduation rule
+- **What:** a list of Mason's work corrections, a rule for when a topic becomes a skill (two of: used twice, corrected
+  twice, costly to get wrong, can be checked), and one command that gathers the notes and drafts a page.
+- **Why:** corrections are the most valuable material, because nobody else has them.
+- **Proof:** a checker refuses a skill that is too long, has no check, or points at a missing note. **Needs:** nothing.
+
+### 10. Skill: realistic mechanical models
+- Real sizes looked up before modeling, stop if they cannot be found. Total length compared before detail. Crank
+  turned two full turns, and the right valves open.
+- **Proof:** a script checks the numbers without Blender. Tried on the GR86 engine through the car trailer chat.
+
+### 11. Skill: game maps that feel lived in
+- Where props go and why, light with a source, small details, and room to fight. **Proof:** a checklist on the Tokyo map.
+
+### 12. Skill: movement that feels good
+- The numbers Mason approved, and how to test them. **Proof:** the numbers match the moves note.
+
+Each skill is about 100 lines at most and is tried with and without it. **Needs:** 9, and Mason's yes.
+
+### 13. Finish
+- Full checks, updated docs and rules, a before and after table, and what did not work.
+
+## What is needed from Mason
+| When | What |
+|---|---|
+| Now to step 9 | Nothing. The changes are approved |
+| Step 8 | Nothing, but it uses some Claude allowance. The amount comes first |
+| Steps 10 to 12 | Read each one-page draft: yes, or what to change. No skill is installed before that |
+| Any time | "Stop" or "go back". One command restores the old version |
+
+## Risks
+- **Too talkative.** A wrong summary costs more than a wrong pointer, so silence wins when unsure.
+- **A broken hook.** It must fail quietly and never hold up a message.
+- **Too many skills.** Each one's description loads in every chat, so only three are planned.
+
+## Progress
+- [x] 1 Scorekeeper
+- [ ] 2 Dead ends
+- [ ] 3 Summaries
+- [ ] 4 Match by meaning
+- [ ] 5 Switched on
+- [ ] 6 Before the web
+- [ ] 7 Index and project lists
+- [ ] 8 On/off test
+- [ ] 9 Skill-maker
+- [ ] 10 Mechanical models
+- [ ] 11 Lived-in maps
+- [ ] 12 Movement feel
+- [ ] 13 Finish
+
+## Results
+
+| | Before (2026-12-27) | Goal |
+|---|---|---|
+| Right note in the top two, 40 messages | 15 (10 of 20 tuning, 5 of 20 kept aside) | 40 |
+| Silent on 20 unrelated messages | 19 | 20 |
+| Dead ends, all 469 messages | 33% | under 5% |
+| Time added to a message | 28 ms, slowest 531 ms | no slower |
+
+The 40 messages were chosen by hand, and only if the message itself says what it is about. The labels are Claude's.
