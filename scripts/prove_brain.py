@@ -1,9 +1,10 @@
-"""The old memory against the new one, by the plan in evals/proof/PLAN.md. Uses allowance.
+"""The old memory against the new one, by the plans in evals/proof/. Uses allowance.
 
-Usage: python scripts/prove_brain.py WORK_FOLDER setup|questions|find|run|grade|report
+Usage: python scripts/prove_brain.py WORK_FOLDER ROUND setup|questions|find|run|grade|report
 
 WORK_FOLDER holds the copies of both versions and every raw answer. What is finished is skipped, so
-each step can be repeated after a stop. Questions, marks and results go to evals/proof/.
+each step can be repeated after a stop. ROUND is 1 (the upgrade) or 2 (after the fix of the search).
+Questions, marks and results go to evals/proof/, those of round 2 to evals/proof/round-2/.
 """
 
 from __future__ import annotations
@@ -25,16 +26,22 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-PROOF = REPO / "evals/proof"
+FIRST = REPO / "evals/proof"
+ROUND = sys.argv[2] if len(sys.argv) > 3 else "1"
+PROOF = FIRST if ROUND == "1" else FIRST / f"round-{ROUND}"
 PYTHON = (REPO / ".venv/Scripts/python.exe").as_posix()
-COMMITS = {"before": "9fbe975", "after": "c751408"}
-VERSIONS = ("before", "after", "none")
+# "first": the upgrade as tested in round 1. Only its search is tested again.
+COMMITS = {
+    "1": {"before": "9fbe975", "after": "c751408"},
+    "2": {"before": "9fbe975", "first": "c751408", "after": "334d97c"},
+}[ROUND]
+VERSIONS = {"1": ("before", "after", "none"), "2": ("before", "after")}[ROUND]
 REAL = "C:/Users/Rachel/Desktop/JERRY-MEMORY"
 INSTALLED = "C:/Users/Rachel/.claude/skills/jerry-brain"
 MODEL = "claude-opus-5-5"
 TOOLS = "Read,Grep,Glob,Skill,WebSearch,WebFetch"
 END = " Look it up if you are not sure. Answer in at most 150 words."
-SAMPLE, RUNS, UNRELATED = 20, 2, 60
+SAMPLE, RUNS, UNRELATED = (20 if ROUND == "1" else 30), 2, 60
 NUMBERS = ("facts", "cost", "seconds", "tokens", "steps", "searches")
 
 WRITER = """You write test questions for a search tool. Below is one research note. Imagine a
@@ -49,6 +56,8 @@ Never mention a note, research or a document in either one.
 STRANGER = """Write {n} different messages a developer could type to a coding assistant, some long,
 some short, some casual, from everyday programming, writing, computer and life subjects. None of
 them may be about a subject in this list:\n"""
+AGAIN = """=== End of the note ===
+These two were asked before. Ask about other parts of the note, in other words:"""
 MARKER = """You mark answers to a question. For each answer and each numbered fact, decide if the
 answer states that fact correctly (the same meaning; rounding and other words are fine). Partly or
 vaguely is not enough. "wrong" counts the statements in the answer that contradict one of the facts.
@@ -100,8 +109,8 @@ def judge(prompt: str, system: str, schema: dict, saved: Path) -> dict:
     return json.loads(saved.read_text(encoding="utf-8"))["structured_output"]
 
 
-def read(name: str) -> list[dict]:
-    text = (PROOF / name).read_text(encoding="utf-8")
+def read(name: str, folder: Path = PROOF) -> list[dict]:
+    text = (folder / name).read_text(encoding="utf-8")
     return [json.loads(line) for line in text.splitlines()]
 
 
@@ -117,7 +126,7 @@ def at_once(work: Callable[..., dict], jobs: list[tuple], workers: int) -> list[
 
 def setup(work: Path) -> None:
     """A copy of each version, and a project folder that uses only that version."""
-    for version in VERSIONS:
+    for version in {**COMMITS, **dict.fromkeys(VERSIONS)}:
         place = work / "projects" / version
         (place / ".claude").mkdir(parents=True, exist_ok=True)
         subprocess.run(
@@ -139,7 +148,10 @@ def setup(work: Path) -> None:
         if version in COMMITS:
             vault = work / "vaults" / version
             packed = subprocess.run(
-                ["git", "archive", COMMITS[version]], cwd=REPO, capture_output=True, check=True
+                ["git", "archive", COMMITS[version], "--", ".", ":!evals"],
+                cwd=REPO,
+                capture_output=True,
+                check=True,
             )
             shutil.rmtree(vault, ignore_errors=True)
             with tarfile.open(fileobj=io.BytesIO(packed.stdout)) as files:
@@ -163,7 +175,7 @@ def setup(work: Path) -> None:
             line = f"{PYTHON} -I -X utf8 {script.as_posix()}"
             hook = {"hooks": [{"type": "command", "command": line, "timeout": 5}]}
             settings["hooks"] = {"UserPromptSubmit": [hook]}
-            if version == "after":  # the old one did not look at web searches
+            if version != "before":  # the old one did not look at web searches
                 settings["hooks"]["PreToolUse"] = [{"matcher": "WebSearch", **hook}]
             index = [PYTHON, "-m", "jerry_memory.cli", "--vault", str(vault), "index"]
             subprocess.run(index, check=True, cwd=REPO)
@@ -174,15 +186,22 @@ def questions(work: Path) -> None:
     notes = sorted((work / "vaults/before/02-Research").glob("*.md"))
     notes = [note for note in notes if note.stem != "_INDEX"]
     form = obj(precise=TEXT, everyday=TEXT, facts=many(TEXT))
+    asked = {} if ROUND == "1" else {row["note"]: row for row in read("questions.jsonl", FIRST)}
 
     def one(note: Path) -> dict:
         text = note.read_text(encoding="utf-8-sig")
         text = re.sub(r"^\*\*(Related|Asked as|Why):\*\*.*\n", "", text, flags=re.M)
-        made = judge(text[:40000], WRITER, form, work / f"questions/{note.stem}.json")
+        if ROUND != "1":
+            old = asked[note.stem]
+            text += f"\n\n{AGAIN}\n- {old['precise']}\n- {old['everyday']}"
+        made = judge(text[-40000:], WRITER, form, work / f"questions/{note.stem}.json")
         return {"note": note.stem, **made}
 
     write("questions.jsonl", at_once(one, [(note,) for note in notes], 6))
     titles = "\n".join(note.stem.replace("-", " ") for note in notes)
+    if ROUND != "1":
+        old_ones = "\n".join(row["message"] for row in read("unrelated.jsonl", FIRST))
+        titles += f"\n\nThese were written before. Write none that are like them:\n{old_ones}"
     made = judge(
         titles,
         STRANGER.format(n=UNRELATED),
@@ -226,7 +245,7 @@ def find(work: Path) -> None:
 
 def sample() -> list[dict]:
     rows = read("questions.jsonl")
-    return sorted(random.Random(1).sample(rows, SAMPLE), key=lambda row: row["note"])
+    return sorted(random.Random(int(ROUND)).sample(rows, SAMPLE), key=lambda row: row["note"])
 
 
 def ask(work: Path, question: str, version: str) -> dict:
@@ -330,11 +349,13 @@ def report(work: Path) -> None:
         lost = sum(r["before"]["right"] and not r["after"]["right"] for r in mine)
         out["found"][kind] = {
             "questions": len(mine),
-            **{version: sum(r[version]["right"] for r in mine) for version in COMMITS},
+            **{v: sum(r[v]["right"] for r in mine) for v in ("before", "after")},
             "gained": gained,
             "lost": lost,
             "p": mcnemar(gained, lost),
         }
+        if ROUND != "1":
+            out["found"][kind]["first"] = sum(r["first"]["right"] for r in mine)
     for version in COMMITS:
         out["found"][f"ms_{version}"] = statistics.median(r[version]["ms"] for r in rows)
     answers = read("answers.jsonl")
@@ -347,11 +368,15 @@ def report(work: Path) -> None:
             for row in sample()
         ]
 
-    for old, new in (("before", "after"), ("none", "after"), ("none", "before")):
+    pairs = (("before", "after"), ("none", "after"), ("none", "before"))
+    for old, new in pairs if "none" in VERSIONS else pairs[:1]:
         out["answers"][f"{old} -> {new}"] = {
             what: compared(means(old, what), means(new, what)) for what in (*NUMBERS, "wrong")
         }
     (PROOF / "results.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    if ROUND != "1":
+        print(json.dumps(out, indent=1))
+        return
     data = {
         "mean": {
             v: {k: round(statistics.fmean(means(v, k)), 4) for k in NUMBERS} for v in VERSIONS
@@ -373,4 +398,5 @@ def report(work: Path) -> None:
 
 if __name__ == "__main__":
     STEPS = {s.__name__: s for s in (setup, questions, find, run, grade, report)}
-    STEPS[sys.argv[2]](Path(sys.argv[1]).resolve())
+    PROOF.mkdir(exist_ok=True)
+    STEPS[sys.argv[3]](Path(sys.argv[1]).resolve())
