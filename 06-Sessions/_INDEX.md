@@ -6,7 +6,7 @@
 
 | Date | Summary |
 |------|---------|
-| [[2026-12-27\|2026-12-27]] | Car trailer project started, car skill packed for a friend |
+| [[2026-12-27\|2026-12-27]] | Memory upgrade and three skills, car trailer project started, car skill packed for a friend |
 | [[2026-12-26\|2026-12-26]] | xQc's skills, game and 3D skills, movement shooter started, Obsidian theme and graph lines, vault rules |
 | [[2026-12-25\|2026-12-25]] | Prompt libraries: [[2026-12-25-Professional-AI-Prompting\|professional]] · [[2026-12-25-Game-Design-Prompts\|game design and Roblox]] |
 | [[2026-12-24\|2026-12-24]] | JERRY goes public · [[2026-12-24-asciimuse\|Asciimuse version 1]] · Windows look research |

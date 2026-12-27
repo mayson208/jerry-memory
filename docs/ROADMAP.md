@@ -104,7 +104,7 @@ Each skill is about 100 lines at most and is tried with and without it. **Needs:
 - [x] 10 Mechanical models
 - [x] 11 Lived-in maps
 - [x] 12 Movement feel
-- [ ] 13 Finish
+- [x] 13 Finish
 
 ## Results
 

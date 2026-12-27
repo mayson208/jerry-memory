@@ -57,6 +57,8 @@ Summaries break even if they save one request about 1 time in 6 in a typical cha
 So they must stay short and stay silent when unsure. For facts Claude already knows, no lookup is cheapest.
 
 ## Changes, in order
+**All seven were built on 2026-12-27.** Results, including what did not work: `docs/ROADMAP.md`.
+
 1. **Hand over the summary, not the line numbers.** At most two notes, 350 tokens together, each with its path and
    the heading to open for more. Add summaries to the 10 notes without one.
 2. **Never point at sources, related links or bare headings.** Rank the note first, then pick its best section.

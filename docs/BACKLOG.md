@@ -10,4 +10,6 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-07] Exclude `08-Templates/` from search — placeholder text may crowd results; one line in `.memoryignore` if the evals show it.
 - [B-08] Done 2026-12-26: dangling links are repaired, and `scripts/check_vault.py` refuses new ones.
 - [B-09] Make `memory_loader.py` use the engine — it must not change for now.
-- [B-10] Make lookups hand over summaries instead of line numbers, and the six changes after it — waits for Mason's OK. Measurements and order: `docs/TOKEN-REPORT.md`.
+- [B-10] Done 2026-12-27: lookups hand over summaries, and the six changes after it. Results: `docs/ROADMAP.md`.
+- [B-11] Repeat the on/off comparison with several runs per task — one run cannot show a saving; costs allowance.
+- [B-12] The four missed messages (three about the 3D cat) — left alone so the score is not tuned to its own test.

@@ -1,7 +1,7 @@
 # STATE (operational, ~100 lines max — history goes in ADRs)
 
 ## Current task
-None open. Phases 1 and 2 and the brain suggestions are merged (PR #1, #2, #3).
+None open. The memory upgrade and three skills are finished (2026-12-27): `docs/ROADMAP.md`. Phases 1 and 2 and the brain suggestions are merged (PR #1, #2, #3).
 Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre-commit hook, tests, CI) since 2026-12-26.
 
 ## Where things are
@@ -41,7 +41,15 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - Brain skill (2026-12-23): suggestions match a note's topic, not its text; all notes are in `02-Research/_INDEX.md`
   (tested); car-sheet Blender scripts left out of ruff. `skills/jerry-brain/scripts/remind.py` is on (Mason, 2026-12-23).
 
+- Memory upgrade (2026-12-27): hooks hand over note summaries (messages and web searches), 36/40 right, 20/20 silent, 0% dead ends.
+  Score: `scripts/score_brain.py --test` (needs the private messages on this PC). On/off/back: `scripts/install_brain.py`.
+  Compare: `scripts/compare_brain.py` (uses allowance). Results and what failed: `docs/ROADMAP.md`.
+- Skills (2026-12-27): `realistic-mechanical-models`, `lived-in-game-maps` (on trial), `movement-that-feels-good`, in `skills/`, installed in
+  `~/.claude/skills`. Made with `scripts/skill_maker.py`; the rule is section 9 of Vault-Rules, the material `05-Preferences/Corrections.md`.
+
 ## Unverified / gaps
+- Whether the brain saves money: one run per side on five tasks showed equal cost. More runs would be needed.
+- The skills have not been used on real work yet; the car trailer and Tokyo map chats were asked to report.
 - Two real-symlink tests need an elevated or Developer Mode shell — Mason
 - Hybrid-hashing without rerank is below fts at R@1; eval is small (26 per split) — BACKLOG
 - Floor misses "topic present, fact missing" questions; the caller judges those — by design
@@ -51,7 +59,9 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - none
 
 ## Next task (exact)
-1. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
+1. After the red bar in the movement shooter: keep or remove `lived-in-game-maps`
+   (`python scripts/skill_maker.py remove lived-in-game-maps`).
+2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole
    hits; paraphrase misses ("wake word engine", "really finished"). Offline LLM-judge eval only if
    Mason OKs API cost (they deferred it 2026-12-21).
-2. Which project comes first: `01-Projects/_INDEX.md`.
+3. Which project comes first: `01-Projects/_INDEX.md`.
