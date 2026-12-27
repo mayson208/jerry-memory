@@ -13,6 +13,7 @@
 | Movement shooter (working name) | Competitive 1v1 shooter with fast movement and a grungy anime look | Private, started 2026-12-26. The gray room, a practice dummy and an online duel against a bot are playable. Mason approved how the online duel feels with fake delay. The first map, a gray Tokyo back street, is playable; and Mason approved its size. Its first corner is modelled in Blender in the final painted style; a second pass with small details and real light fixtures is not judged yet, and neither is the new border: a city skyline and alleys shut by black mist. Unity with Photon Fusion. Why: [[Game-Engine-for-a-1v1-Movement-Shooter]] |
 | Car trailer (working name) | A 15 to 30 second, super realistic car release trailer made in Blender | Private, started 2026-12-27. Trailer paused the same day; building our own accurate Toyota GR86 model first, down to the engine. Version 2, with the engine rebuilt from real sizes, is built and waiting for Mason's notes |
 | [soc-log-classifier](https://github.com/mayson208/soc-log-classifier) | Machine learning on SSH security logs | Works and is tested. Next: independently labeled attack scenarios |
+| Pral | A joke desktop app for pretending to be rich, under a made-up brand | Private. Built and finished in one go on 2026-12-27, nothing planned |
 | [jerry-memory](https://github.com/mayson208/jerry-memory) | This vault and its search engine | In use. See `docs/STATE.md` |
 
 ## Stopped
