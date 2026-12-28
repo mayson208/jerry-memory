@@ -40,6 +40,6 @@ When researching anything, save findings to `02-Research/` in the vault.
 Before adding or changing any note, follow [[Vault-Rules]]: search first, one place per fact, the same form every time,
 a line in the index, then `python scripts/check_vault.py`.
 
-### 8. One 3D Model at a Time
-Across all agents, only one Blender job (build or render) runs at once. Two at once needs Mason's OK. Why:
+### 8. Up to Three 3D Models at a Time
+Across all agents, at most three Blender jobs (build or render) run at once (Mason, 2026-12-28; it was one). More needs Mason's OK. Numbers:
 [[Blender-Memory-Running-Several-at-Once]]

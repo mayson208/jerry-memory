@@ -39,7 +39,7 @@ Checked 2026-12-26 by searching the ten Dec 9 to 24 VOD transcripts for files, r
 3. Build, then render from the same camera every round.
 4. A fresh agent sees only the reference and the render, and lists differences.
 5. Fix them. Keep the new version only if it beats the last best one. Stop after 4 rounds.
-6. One Blender job at a time. Test it on one car, with and without the skill.
+6. At most three Blender jobs at a time. Test it on one car, with and without the skill.
 
 ## Sources
 - https://github.com/gamedev-skills/awesome-gamedev-agent-skills

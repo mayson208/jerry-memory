@@ -13,7 +13,7 @@ voice. He shows what is going on by moving and acting, for example when Claude C
 - **Room:** React, three.js and TypeScript in `companion/`, shown in a small desktop window (`desktop/room.py`, pywebview)
 - **Decorating:** furniture moves on a grid; a wardrobe, a wallet and a shop. The goal is that everything in the room
   can be moved or removed, down to the bare floor
-- **Models:** built in Blender, one job at a time
+- **Models:** built in Blender, at most three jobs at a time on this PC
 - **His brain:** this vault. Research is saved once in `02-Research/`, and the `jerry-brain` skill points any project to
   it, so it isn't looked up and paid for again
 - **Current task and next step:** `docs/STATE.md` in the repo · plan: `docs/companion/PLAN.md`

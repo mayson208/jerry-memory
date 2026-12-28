@@ -6,8 +6,8 @@
 **Asked as:** how many Blenders at once · two Blenders running · Blender RAM · render in parallel · subagents using Blender
 
 ## Answer first
-**Two is safe, one is the rule.** Going to two at once needs Mason's OK (global rule 6).
-A second Blender takes about 3 GB more RAM and 1.6 GB more graphics memory, and is hardly faster: two pictures took 70 s together, against 39 s each. A startup script makes the second one wait.
+**Up to three is the rule** (Mason, 2026-12-28, so three models can be worked on side by side; it was one). More needs Mason's OK (global rule 6).
+A second Blender takes about 3 GB more RAM and 1.6 GB more graphics memory, and is hardly faster: two pictures took 70 s together, against 39 s each. A startup script makes the fourth one wait.
 
 ## Measured
 JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run each, so read them as rough.
@@ -19,7 +19,7 @@ JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run eac
 
 - Two at once saved about 8 seconds out of 78: they share one graphics card, so it is hardly faster.
 - Three or more was not measured. Heavier scenes need more than this one.
-- One at a time is enforced by a startup script (JERRYBOT `tools/blender/one_at_a_time.py`): a second Blender waits its turn.
+- Three at a time is enforced by a startup script (JERRY repo `tools/blender/blender_turns.py`): a fourth background Blender waits its turn. Blenders with a window are not counted.
 - It is loaded through `BLENDER_SYSTEM_SCRIPTS`. The user startup folder does not work, because `--factory-startup` skips it.
 
 ## Sources

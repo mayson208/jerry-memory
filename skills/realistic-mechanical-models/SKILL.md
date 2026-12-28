@@ -15,7 +15,7 @@ The numbers come first and the shapes second. A machine that looks good and move
 5. **Make it move on paper.** Write the motion as formulas from one angle: crank, then pistons, then cams at half speed, then valves. *Done when* the check script passes on `motion` for two full crank turns.
 6. **Build the parts that pass force.** Follow it from the first part to the last (piston, pin, rod, crank; chain, cam, rocker, valve). Each part touches the next one. *Done when* you can name what holds, pushes and guides every part.
 7. **Add the shell and the small parts,** then materials and wear. Hide the shell to show the inside; do not leave it out.
-8. **Look once, from six sides** and from one close view per moving group, at four crank angles. One Blender job at a time on this PC.
+8. **Look once, from six sides** and from one close view per moving group, at four crank angles. At most three Blender jobs at a time on this PC.
 
 ## Mistakes already made
 - **Spacing made up to fit the parts.** The first GR86 engine had 170 mm between cylinders. The real one has 113, so the whole engine was too long and had to be redone.
