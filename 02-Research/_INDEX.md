@@ -10,7 +10,7 @@
 |---|---:|---|
 | [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
 | [[#Movement shooter: engine, moves & maps]] | 6 | Which engine, moves with numbers, how to code and test them, map design, props and lights |
-| [[#Roblox]] | 1 | Limits, saves, sales, cheaters, and asking Studio Assistant |
+| [[#Roblox]] | 4 | Limits, SAO MMO stats and classes, weapon and armor 3D models, multi-floor maps |
 | [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 5 | Car workflow, tires, styles, paint, engine sounds |
 | [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
@@ -36,6 +36,9 @@
 
 ## Roblox
 - [[Roblox-Design-Prompting]] — make a Roblox game: player saves (data stores), game passes and developer products, cheaters and remote events, streaming, phone controls and UI, funnels, limits, and prompts for Studio Assistant
+- [[Roblox-SAO-MMO-Stats-Classes-and-Systems]] — make a Sword Art Online style MMO in Roblox: retention and conversion stats, comparable MMO numbers, good vs bad features, three-class Switch combat, server memory and netcode limits
+- [[Roblox-Weapon-and-Armor-3D-Modeling]] — model and rig Roblox MMO weapons and armor in Blender: 0.28 m stud scale, triangle and texture budgets, sword Motor6D, Massless traps, modular R15 plates vs skinned coats
+- [[Roblox-MMO-Map-Creation-and-Streaming]] — build multi-floor Roblox MMO maps and boss rooms: multi-Place Universe split, Smooth Terrain vs modular MeshParts, CollisionFidelity, CanQuery camera traps, and StreamingMode rules
 
 ## Blender: models, animation & light
 - [[Blender-Model-Design-Fundamentals]] — quad topology, modifier stack order, Object vs UV coordinates, EEVEE Next vs Cycles
