@@ -18,7 +18,8 @@ JERRY's room picture at 100% on the RTX 4070 (12 GB) with 32 GB RAM. One run eac
 | 2 | +6.2 GB | +3.6 GB | 70 s for both |
 
 - Two at once saved about 8 seconds out of 78: they share one graphics card, so it is hardly faster.
-- Three or more was not measured. Heavier scenes need more than this one.
+- Three at once (2026-12-28, one 131,000-triangle model, Cycles): graphics memory went from 4.7 to at most 8.3 GB of 12, sampled three times. A heavier scene needs more.
+- The first use of motion blur in Cycles took about 105 s for one frame while Blender prepared it, then about 2 s a frame.
 - Three at a time is enforced by a startup script (JERRY repo `tools/blender/blender_turns.py`): a fourth background Blender waits its turn. Blenders with a window are not counted.
 - It is loaded through `BLENDER_SYSTEM_SCRIPTS`. The user startup folder does not work, because `--factory-startup` skips it.
 
