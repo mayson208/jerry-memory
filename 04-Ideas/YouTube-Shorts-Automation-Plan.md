@@ -12,7 +12,7 @@ All four can be made without filming and with a voice. The evidence is in the re
 
 | Style | Why it is in | Main risk |
 |---|---|---|
-| **3D "what would happen"** | Strongest proof: a 2025 channel passed 1.5 billion views, mostly Shorts. A 3D comedy one passed 1 billion | Crowded; animation takes the most work |
+| **3D "what would happen"** | Zack D. Films, the leader, gets 0.3M to 6.5M on new Shorts. Two 3D channels from 2025 passed 1 billion views, both leaning on comedy | Crowded; animation takes the most work |
 | Illustrated history stories | Endless true stories, strong scripts matter most | Slideshow look, which YouTube does not pay for |
 | Nature told like a thriller | Real facts with a built-in villain and ending | Realistic AI animals must be marked as AI |
 | Countries or objects as characters | Own characters are hard to copy | The same joke over and over |
@@ -55,3 +55,4 @@ Stick figures wait: the channels found are mostly long videos. 3D car questions 
 
 ## Waiting for Mason
 A free YouTube Data API key, for phase 0. The old project has only a login file, no key.
+Public channel feeds already give the 15 newest videos, so phase 0 can start without it.

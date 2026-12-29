@@ -7,7 +7,7 @@
 **Asked as:** what YouTube Shorts are doing best · YouTube automation · upload to YouTube automatically · faceless YouTube channel · how much do Shorts pay
 
 ## Answer first
-Automatic public uploads are allowed: since 2026-11-02 apps Google has not checked may post publicly, 100 a day. The danger is sameness: mass-made, template-like videos can end a channel. The best-proven voiced style for newcomers is 3D animation: a "what would happen" channel and a comedy one, both from 2025, passed 1 billion views. No style is chosen yet. Shorts pay little, about $0.07 to $0.20 per 1,000 views, and from 2027-02-01 only above 10M views in 90 days.
+Automatic public uploads are allowed: since 2026-11-02 apps Google has not checked may post publicly, 100 a day. The danger is sameness: mass-made, template-like videos can end a channel. The best-proven voiced style for newcomers is 3D animation: two channels from 2025, both leaning on comedy, passed 1 billion views. No style is chosen yet. Shorts pay little, about $0.07 to $0.20 per 1,000 views, and from 2027-02-01 only above 10M views in 90 days.
 
 ## Which subjects break out
 Returbe, 3,588 breakouts, English channels of 1,000 to 200,000 subscribers, 90 days to 2026-12-04. A breakout is a Short with 5 times the channel's usual views.
@@ -38,13 +38,16 @@ Proof that a new channel can still win. These are picked winners, not averages, 
 
 | Style | Channel | Started | Result |
 |---|---|---|---|
-| 3D "what would happen" | NYKentertain | Apr 2025 | 888K subscribers, 462 videos, 1.59B views, mostly Shorts |
+| 3D comedy tricks and life hacks | NYKentertain | Apr 2025 | 888K subscribers, 462 videos, 1.59B views, mostly Shorts |
 | 3D comedy, "no AI" | Zeck Felms | Feb 2025 | 1.34M subscribers, 345 videos, 1.18B views, mostly Shorts |
 | Roblox-style 3D stories, made with AI | Zaylento | Oct 2026 | 43K subscribers, 71 videos, 20.5M views |
 | Illustrated battles | Verdane | under 6 months | 18K subscribers, 14 videos, 402K views a day |
 | Countries as characters | Signal & Nonsense | under 6 months | 31K subscribers, 121 videos, 290K views a day |
 | Insects as a thriller | Colony Rule | under 6 months | 4.2K subscribers, 20 videos, 133K views a day |
 
+- NYKentertain's average is 3.4M views a video, but its 15 newest had a middle value of 81K (2K to 676K, 2026-12-29). Averages hide that old hits carry a channel.
+- Zack D. Films' 15 newest, up to three days old: 0.3M to 6.5M. Nearly Norman, a 3D "can you survive" channel whose first Short is from 2026-12-24: 1.4K to 7.7K on its first six.
+- No key needed for this: `youtube.com/feeds/videos.xml?channel_id=UC...` gives a channel's 15 newest videos with dates and views.
 - Whether the last three are mostly Shorts is not stated. Stick figure channels found (EverythingProfessor and others) are mostly long videos.
 - Length: a second study, 16,537 videos, found a median of 21,913 views at 1 to 15 s and 36,970 at 16 to 30 s, against EchoEtch's "shorter is better". So 15 to 30 s is a fair start, not a law. Read as a search summary.
 
