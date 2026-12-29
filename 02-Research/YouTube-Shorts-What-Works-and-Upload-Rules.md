@@ -7,7 +7,7 @@
 **Asked as:** what YouTube Shorts are doing best · YouTube automation · upload to YouTube automatically · faceless YouTube channel · how much do Shorts pay
 
 ## Answer first
-Automatic public uploads are allowed: since 2026-11-02 apps Google has not checked may post publicly, 100 a day. The danger is sameness: mass-made, template-like videos can end a channel. The best-proven voiced style for newcomers is 3D "what would happen": two channels from 2025 passed 1 billion views. No style is chosen yet. Shorts pay little, about $0.07 to $0.20 per 1,000 views, and from 2027-02-01 only above 10M views in 90 days.
+Automatic public uploads are allowed: since 2026-11-02 apps Google has not checked may post publicly, 100 a day. The danger is sameness: mass-made, template-like videos can end a channel. The best-proven voiced style for newcomers is 3D animation: a "what would happen" channel and a comedy one, both from 2025, passed 1 billion views. No style is chosen yet. Shorts pay little, about $0.07 to $0.20 per 1,000 views, and from 2027-02-01 only above 10M views in 90 days.
 
 ## Which subjects break out
 Returbe, 3,588 breakouts, English channels of 1,000 to 200,000 subscribers, 90 days to 2026-12-04. A breakout is a Short with 5 times the channel's usual views.
