@@ -32,7 +32,7 @@ Counted from saved chats on 2026-12-27. The older counts are Claude's reading of
 | Interfaces | Big bars, pop-ups, a screen with no way out | Small, out of the way, always closable | 3 | | new UI · UI design · HUD · menu screen · interface design · pop up |
 | Tests | Test copies make noise on the PC | Silent tests | 1 | `movement-that-feels-good` | playtest · test build · run the game |
 | Prompts | Started the work when only the master prompt was asked for | Write the prompt, show it, and wait for the go | 1 | | master prompt |
-| Guns | The scope ring is big and blocks the view | A small sight that is easy to see through | 1 | | scope · gun sight · gun design · new gun |
-| Guns | The reticle does not look natural | A natural reticle, tested while aiming down the sight | 1 | | reticle · scope · gun sight |
-| Guns | The style does not match the rest of that world | Match the game's starter gun before adding ideas | 1 | | gun design · new gun · weapon design · make a pistol · shotgun |
-| Guns | Went to Blender before the look was approved | Finished-looking concept pictures first, Blender after the yes | 1 | | gun design · new gun · weapon design |
+| Guns | The scope ring is big and blocks the view | A small sight that is easy to see through | 1 | | scope · gun sight · gun design · new gun · shotgun · pistol · rifle |
+| Guns | The reticle does not look natural | A natural reticle, tested while aiming down the sight | 1 | | reticle · scope · gun sight · shotgun · pistol · rifle |
+| Guns | The style does not match the rest of that world | Match the game's starter gun before adding ideas | 1 | | gun design · new gun · weapon design · shotgun · pistol · rifle |
+| Guns | Went to Blender before the look was approved | Finished-looking concept pictures first, Blender after the yes | 1 | | gun design · new gun · weapon design · shotgun · pistol · rifle |
