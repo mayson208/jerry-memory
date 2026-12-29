@@ -73,7 +73,6 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - none
 
 ## Next task (exact)
-00. Mason's yes or no on the waiting lessons: `lesson.py list`, then `approve` or `drop`.
 0. Mason's answer on the seven doubtful notes (list: `06-Sessions/2026-12-27.md`). If CT-Civic-Dashboard, Discord-Bot or
    Jerry-Voice-Clone go, remove their questions from `evals/golden.jsonl`.
 1. After the red bar in the movement shooter: keep or remove `lived-in-game-maps`
