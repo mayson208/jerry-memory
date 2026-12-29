@@ -17,7 +17,7 @@
 | [[#ASCII & drawing in code]] | 8 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 1 | Search, false answers, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
-| [[#Windows & desktop apps]] | 2 | Changing how Windows looks, web pages as apps |
+| [[#Windows & desktop apps]] | 3 | Changing how Windows looks, web pages as apps, game tweaks |
 | [[#YouTube Shorts]] | 1 | What does well, upload rules, pay |
 | [[#Ideas researched]] | 1 | What to build next |
 
@@ -91,6 +91,7 @@
 ## Windows & desktop apps
 - [[Desktop-Window-for-a-Web-App]] — show a web page as a Windows desktop app: pywebview and WebView2 vs PyQt WebEngine vs Edge, measured
 - [[Windows-11-Bubble-and-Mac-Style-UI]] — make the Windows 11 taskbar a floating bubble or Mac-style dock: Windhawk, MyDockFinder, Seelen UI, anti-cheat risk, update breakage, 23H2 end of support
+- [[PC-Game-Tweaks-What-Works-and-How-to-Test]] — which Windows tweaks for more FPS do nothing, how many runs a fair test needs, PresentMon, rival optimizers
 
 ## YouTube Shorts
 - [[YouTube-Shorts-What-Works-and-Upload-Rules]] — which YouTube Shorts do best at the end of 2026, by subject and length; whether automatic uploads are allowed, what gets a channel closed, what Shorts pay, API traps
