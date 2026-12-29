@@ -2,7 +2,7 @@
 
 | Idea | Status | Notes |
 |------|--------|-------|
-| [[YouTube-Shorts-Automation-Plan\|YouTube Shorts that post themselves]] | 🔄 Waiting for a yes | 3D car questions in 15 to 25 seconds; six by hand before any automation |
+| [[YouTube-Shorts-Automation-Plan\|YouTube Shorts that post themselves]] | 🔄 Picking the style | Four voiced styles compete; samples by hand before any automation |
 | [[Next-Project-Options\|Next big project]] | ✅ Chosen 2026-12-26 | 1v1 movement shooter: [[Game-Engine-for-a-1v1-Movement-Shooter]]. The racing game and the other ideas stay here for later |
 | [[Game-and-3D-Agent-Skills\|Game and 3D skills]] | 🔄 Waiting for a yes | Four skills to install, plus our own `yoink` |
 | [[Windows-11-Bubble-and-Mac-Style-UI\|Bubble-style Windows]] | 🔄 Waiting for a yes | Update Windows first; mock-ups before installing anything |

@@ -29,7 +29,7 @@ Or ask any agent: "check JERRY's brain for ...".
 | Seven lessons JERRY learned: approve or drop? | ask any chat for "the waiting lessons" |
 | Install four game skills and build our own `yoink` for 3D | [[Game-and-3D-Agent-Skills]] |
 | Delete seven doubtful notes? JERRY recommends all seven: Blender fundamentals, prompt caching, CT Civic Dashboard, Discord bot, voice clone, skills from research, `car-sheets/` | [[2026-12-27]] |
-| YouTube Shorts: car questions in 3D? With a voice? Budget? | [[YouTube-Shorts-Automation-Plan]] |
+| YouTube Shorts: a free YouTube key, so the style can be picked from real numbers | [[YouTube-Shorts-Automation-Plan]] |
 | Bubble-style Windows taskbar: mock up first? | [[Windows-11-Bubble-and-Mac-Style-UI]] |
 
 ---
