@@ -17,8 +17,6 @@ Depth and learning value come first, and polish for recruiters can wait until ab
 | [`jerry`](https://github.com/mayson208/jerry) | **#3.** The 3D cat on the desktop: React, Three.js, Python, and models built in Blender from code |
 | [`jerry-memory`](https://github.com/mayson208/jerry-memory) | **#4.** This vault and its search, tested on hand-labelled questions |
 | [`asciimuse`](https://github.com/mayson208/asciimuse) | Glowing 3D letter animation |
-| [`property-evaluator`](https://github.com/mayson208/property-evaluator) | TypeScript and React product work |
-| `Game-Ready-Toolkit` | Windows app that gets a PC ready for gaming |
 
 ## Weaknesses & Growth Areas (Track & Close)
 
@@ -27,7 +25,6 @@ Depth and learning value come first, and polish for recruiters can wait until ab
 | **AI evaluation and benchmarking** | **The biggest gap for AI engineering.** Started: this vault measures how often search finds the right note. Missing: tests for prompts and model answers, cost per call, and checks for made-up facts |
 | **Measured retrieval** | Done here: results by search type in `docs/ENGINE.md`, plus two proof rounds in `evals/proof/` |
 | **Independent test data** | `soc-log-classifier` still needs attack logs labelled by someone else |
-| **Demos** | `property-evaluator` has no live page |
 
 ## Next, by learning value
 
@@ -36,5 +33,6 @@ Depth and learning value come first, and polish for recruiters can wait until ab
 3. Open up `command-center` (private): 118 tests on 2026-12-21, the best full-stack piece.
 
 ## Done
+- 2026-12-29: made `property-evaluator` and `Game-Ready-Toolkit` private and took both off the profile page. The toolkit goes public again when it is ready. Mason kept `asciimuse` public.
 - 2026-12-21: made 17 empty or early repos private, wrote the profile page, and gave the main repos descriptions and topics.
 - 2026-12-21: made `ct-civic-dashboard` private. It did not build, and most of its data links were dead.
