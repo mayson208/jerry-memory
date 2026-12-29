@@ -6,7 +6,7 @@
 **Asked as:** what should I build next · next project ideas · project we should do next · new project idea · ideas for my GitHub portfolio
 
 ## Answer first
-For the GitHub portfolio (2026-12-29), the pick is a cheat detector for shooters: train on the public CS2CD replay data, judge it by how rarely it accuses honest players, later test it on Mason's own shooter. Second: a live SSH trap that feeds the existing security tools. Gaps these fill: no public repo trains a neural network or runs live online. For a big game project, the older pick is a Godot racing game with drivers that learn. Mason has not chosen. Statuses: `01-Projects/_INDEX.md`.
+For the GitHub portfolio (2026-12-29), the pick is a cheat detector for shooters: train on the public CS2CD replay data, judge it by how rarely it accuses honest players, later test it on Mason's own shooter. Second: a live SSH trap that feeds the existing security tools. Gaps these fill: no public repo trains a neural network or runs live online. For a big game project, the older pick is a Godot racing game with drivers that learn. Mason chose the AGENTS.md tester to plan first. Statuses: `01-Projects/_INDEX.md`.
 
 Sources were read as search summaries and GitHub pages, not in full. Effort levels are judgement, not measured.
 
@@ -18,7 +18,7 @@ Public repos then: jerry, asciimuse, soc-assistant, soc-log-classifier, jerry-me
 |---|---|---|
 | Cheat detector for shooters | Deep learning, sequence data, honest evaluation | Not first: [AntiCheatPT](https://arxiv.org/html/2508.06348v1) exists. Its data (CS2CD) has 795 matches, 317 with a banned player, CC BY 4.0. [XGuardian](https://www.arxiv.org/pdf/2601.18068) reports 4.1% false alarms |
 | Live SSH trap plus public dashboard | Running a service, cloud, real data | Must run on a rented server kept apart from home; monthly cost; hide visitor addresses |
-| Does your AGENTS.md help? A fair tester | Agent evaluation, statistics | [Studies disagree](https://arxiv.org/html/2602.11988v1) on whether these files help; each test run costs tokens |
+| Does your AGENTS.md help? A fair tester. **Mason picked this one on 2026-12-29** | Agent evaluation, statistics | At least six tools exist, so the plan is now to check those tools: [[Testing-Agent-Rules-Files]] |
 | Small language model from scratch, shown in the browser | Transformers, coursework | Common project; needs its own angle, such as log lines |
 | Netcode lab: feel lag and its fixes in the browser | Networking, systems language | Smaller audience |
 

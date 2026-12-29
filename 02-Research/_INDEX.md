@@ -8,7 +8,7 @@
 
 | Topic | Notes | What is in it |
 |---|---:|---|
-| [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
+| [[#Agent skills & Claude Code]] | 5 | Skills to install, what streamers use, how this lookup works, testing rules files |
 | [[#Movement shooter: engine, moves & maps]] | 6 | Which engine, moves with numbers, how to code and test them, map design, props and lights |
 | [[#Roblox]] | 4 | Limits, SAO MMO stats and classes, weapon and armor 3D models, multi-floor maps |
 | [[#Blender: models, animation & light]] | 7 | Animation, checks, lighting, memory |
@@ -26,6 +26,7 @@
 - [[xQc-Vibe-Coding-Skills]] — the skills xQc made on vibe coding streams (yoink, observe, enhance, hypercook, sweatshop, zerg, swarm), hill climb loop with a fresh auditor, which to copy
 - [[Agent-Skills-Shortlist]] — which public agent skills are installed, their safety audits, what was skipped, and whether skills help
 - [[Claude-Code-Local-Research-Lookup]] — how the jerry-brain skill and its UserPromptSubmit hook work, install and token budget
+- [[Testing-Agent-Rules-Files]] — does a CLAUDE.md or AGENTS.md file help: studies, six tools that test it, a clean Claude or Codex run, how many runs, cost
 
 ## Movement shooter: engine, moves & maps
 - [[Game-Engine-for-a-1v1-Movement-Shooter]] — which game engine for a competitive 1v1 movement shooter (FPS): Unity with Photon Fusion vs Unreal, Godot and s&box; netcode, lag, anti-cheat, cost, token use, grungy anime look

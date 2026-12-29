@@ -28,6 +28,7 @@ Or ask any agent: "check JERRY's brain for ...".
 |---|---|
 | Install four game skills and build our own `yoink` for 3D | [[Game-and-3D-Agent-Skills]] |
 | YouTube Shorts: a free YouTube key, so the style can be picked from real numbers | [[YouTube-Shorts-Automation-Plan]] |
+| Testing the testers: go ahead with the changed idea? | [[Testing-Agent-Rules-Files]] |
 | Bubble-style Windows taskbar: mock up first? | [[Windows-11-Bubble-and-Mac-Style-UI]] |
 
 ---
