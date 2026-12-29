@@ -13,6 +13,8 @@ Many popular Windows game tweaks do nothing: Microsoft's own docs rule out Syste
 - SystemResponsiveness: values below 10 are treated as 20. "GPU Priority" is "not yet used", "SFIO Priority" is "not used" (Microsoft).
 - `timeBeginPeriod` stopped changing the timer for other programs in Windows 10 2004 (Microsoft).
 - Smallest change caught 8 times in 10, at 1% noise: 3 runs a side 3.5%, 5 runs 2.1%, 8 runs 1.5%, 12 runs 1.2%, 20 runs 0.9% (simulated).
+- Shuffled pairs alone still fail when the PC slows 10% during a short test: 4 pairs called a useless tweak real 9.8% of the time. Starting exactly half the pairs with "on" and taking the slow-down out brought it to 5% (simulated).
+- `Win32PrioritySeparation` 26 in decimal is 0x1A: long and equal turns, so the game loses its extra share. Guides mix it up with hex 26 (Microsoft, written for Windows XP).
 - Testing 20 useless tweaks gives a 64% chance of at least one false winner at the usual 5% limit.
 - PresentMon 2.6.1 (2026-12-04, MIT) has a 1 MB console version. It needs admin rights or the "Performance Log Users" group.
 - Framecalm, FrameProof and OpenTweaks already do undo plus before/after tests with PresentMon. I did not see shuffled runs in any of them.
@@ -22,7 +24,11 @@ Many popular Windows game tweaks do nothing: Microsoft's own docs rule out Syste
 - No anti-cheat maker was found that clears PresentMon. Test offline games first.
 - Memory Integrity off gained about 2% on Zen 4 in published tests (search summary), and some anti-cheats may ask for it. Leave it on.
 
+- PresentMon records nothing on a virtual machine unless `--no_track_gpu --no_track_input --no_track_display` are given.
+- Several `reg export` commands at the same time gave files with each other's keys. Run them one by one (seen on GitHub, cause not confirmed).
+
 ## Sources
+- [Microsoft: Master your quantum](https://learn.microsoft.com/en-us/archive/blogs/embedded/master-your-quantum), read 2026-12-29
 - [Microsoft: Multimedia Class Scheduler](https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service), [timeBeginPeriod](https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod)
 - [PresentMon](https://github.com/GameTechDev/PresentMon), [Framecalm](https://github.com/krezio/framecalm), [FrameProof](https://github.com/siiplasplas/FrameProof), [OpenTweaks](https://github.com/roshansrikanth21/OpenTweaks), read 2026-12-29
 - [Memory Integrity on Zen 4](https://windowsforum.com/news/windows-11-memory-integrity-costs-about-2-fps-in-xda-zen-4-tests.445614/), search summary only
