@@ -86,5 +86,4 @@ SILENCE_THRESHOLD=500
 
 ## Related
 
-- [[04-Ideas/Jerry-Voice-Clone]] — Voice selection options
 - [[07-Reference/API-Key-Locations]] — Where to find/store all keys

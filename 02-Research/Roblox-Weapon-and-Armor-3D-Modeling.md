@@ -3,8 +3,8 @@
 **Topic:** Roblox
 **Researched:** 2026-12-28
 **Why:** Exact Blender-to-Roblox scale, triangle, PBR texture, `Motor6D` and modular vs skinned armor rules so 25 equipped MMO fighters stay fast on mobile and clean in motion.
-**Related:** [[Roblox-SAO-MMO-Stats-Classes-and-Systems]] · [[Blender-Model-Design-Fundamentals]] · [[Blender-Model-QA-and-Polish-Prompting]]
-**Asked as:** Roblox weapon modeling · Roblox armor modeling · sword Motor6D · WrapLayer armor · Roblox 3D Importer
+**Related:** [[Roblox-SAO-MMO-Stats-Classes-and-Systems]] · [[Blender-Model-QA-and-Polish-Prompting]]
+**Asked as:** gun design · Roblox weapon modeling · Roblox armor modeling · sword Motor6D · WrapLayer armor · Roblox 3D Importer
 
 ---
 

@@ -20,11 +20,10 @@
 
 | Project | Note |
 |---|---|
-| [[01-Projects/CT-Civic-Dashboard\|CT Civic Dashboard]] | Dropped and made private 2026-12-21 |
+| CT Civic Dashboard | Dropped and made private 2026-12-21 |
 | YouTube AI Studio | Dropped 2026-12-21 |
 | JERRY's voice assistant | Paused. Described in [[01-Projects/JERRY\|JERRY]] |
 
 ## Material
 
 - [[Retro-JDM-Style-Car-Modeling-Design]] — the car list: which cars are built, with sizes and mods
-- `car-sheets/` — turnaround sheets for the DB12, M4, GT500 and MR2, and the scripts that made them

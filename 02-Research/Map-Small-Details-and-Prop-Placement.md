@@ -3,7 +3,7 @@
 **Topic:** Movement shooter: engine, moves & maps
 **Researched:** 2026-12-26
 **Why:** Mason wants very small details in the maps, with items that look naturally placed, so the whole place flows and makes sense
-**Related:** [[Map-Light-Fixtures-and-Night-Lighting]] · [[Deadlock-New-York-Map-Art-and-Layout]] · [[Blender-Model-Design-Fundamentals]]
+**Related:** [[Map-Light-Fixtures-and-Night-Lighting]] · [[Deadlock-New-York-Map-Art-and-Layout]]
 **Asked as:** small details in the map · naturally placed items · make the map feel real · prop placement · set dressing · clutter in the alley · map looks empty · dystopian Tokyo
 
 ## Answer first

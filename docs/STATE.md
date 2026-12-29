@@ -58,10 +58,13 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
   `~/.claude/jerry-brain/lessons.jsonl` for Mason's yes. On 517 past messages: 104 would get a lesson, 31 sound like a correction. Note scores unchanged (37/40, 20/20).
 - Usefulness log (2026-12-29): `scripts/brain_report.py` reads the saved chats, no hook. First count, real work since 2026-12-27: 5 of 74 messages
   got a note, 3 of 9 notes handed over show a sign of use.
+- Short messages (2026-12-29): when a message matches nothing, `by_subject` in `suggest.py` uses words found in 3 of the last 6 messages and replies.
+  Replayed on 515 past messages: 77 got a note before, 11 more now. About 20 ms on the largest chats. Matching on one reply, or lessons this way, was about half wrong.
+- Mason's seven doubtful notes deleted (2026-12-29); nine golden questions replaced, so older golden results do not compare one to one.
 
 ## Unverified / gaps
 - Whether lessons stop repeat corrections: not tested. Watch the "Times" column and the report.
-- Most messages are short follow-ups ("run it for me") that name no subject, so no note can match. Biggest gap the report shows.
+- Short messages: 9 of the 10 hits on held-out chats were on the right subject, judged by JERRY, not by Mason. Not measured: whether they help.
 - Whether the brain saves money: one run per side on five tasks showed equal cost. More runs would be needed.
 - The skills have not been used on real work yet; the car trailer and Tokyo map chats were asked to report.
 - Two real-symlink tests need an elevated or Developer Mode shell — Mason
@@ -73,8 +76,6 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - none
 
 ## Next task (exact)
-0. Mason's answer on the seven doubtful notes (list: `06-Sessions/2026-12-27.md`). If CT-Civic-Dashboard, Discord-Bot or
-   Jerry-Voice-Clone go, remove their questions from `evals/golden.jsonl`.
 1. After the red bar in the movement shooter: keep or remove `lived-in-game-maps`
    (`python scripts/skill_maker.py remove lived-in-game-maps`).
 2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole

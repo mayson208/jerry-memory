@@ -3,7 +3,7 @@ name: jerry-brain
 description: Reuse Mason's existing research in any project. Use before repeating technical research, when a JERRY summary is not enough, when asked to recall prior findings, or before saving a finding.
 ---
 
-Mason's research notes are in `C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/`. When a message or a web search matches a note, its summary arrives by itself.
+Mason's research notes are in `C:/Users/Rachel/Desktop/JERRY-MEMORY/02-Research/`. When a message or a web search matches a note, its summary arrives by itself. A short message ("run it") is matched on what the chat keeps coming back to.
 
 **A summary arrived.** Use what fits and skip the rest. Open the lines named after "More:" only if you need details the summary does not have, and read just those lines.
 

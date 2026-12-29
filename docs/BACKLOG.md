@@ -14,5 +14,5 @@ Deferred / out-of-scope items. Format: `- [id] item — why deferred`
 - [B-11] Done 2026-12-27: `evals/proof/`. Memory against none: better answers. New against old: no difference shown.
 - [B-13] Done 2026-12-27: the search weighs the whole note text, 111/178 on new questions (old memory 51), `evals/proof/round-2/`.
 - [B-14] Casual questions that share few words with a note: right note 26/89. Idea: more "Asked as" phrases, or matching by meaning. Needs new questions to score.
-- [B-15] Short follow-ups name no subject. Idea: match on the chat's earlier messages or its project folder too. Score with `scripts/brain_report.py`.
+- [B-15] Done 2026-12-29: a short message is matched on the words the chat keeps repeating. Left: a new chat that starts with "pick up where we stopped" has no words yet.
 - [B-12] The four missed messages (three about the 3D cat) — left alone so the score is not tuned to its own test.

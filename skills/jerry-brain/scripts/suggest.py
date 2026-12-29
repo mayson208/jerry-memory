@@ -60,6 +60,12 @@ SKIPPED = re.compile(
 )
 INTRO = "From JERRY's saved research. Skip it if it does not fit the task."
 
+# A short message ("run it for me") names no subject, so the chat's own words say what it is about.
+RECENT = 6  # of the last messages and replies
+REPEATED = 3  # of those must hold a word before it counts: a passing remark is not the subject
+SUBJECT = 12  # words, the most repeated first
+TAIL = 4_000_000  # bytes from the end of the chat file: a chat can be 700 MB
+
 # Lessons: rows of 05-Preferences/Corrections.md that Mason approved.
 LESSONS = 4  # at most this many with one message; the next message brings the rest
 LESSON_INTRO = "Mason corrected this before. Get it right the first time, where it applies:"
@@ -314,12 +320,75 @@ def by_text(prompt: str, notes: list[Note]) -> list[tuple[float, Note]]:
     return sorted(found, key=lambda pair: -pair[0])
 
 
+def recent(transcript: Path, prompt: str) -> list[str]:
+    """Mason's last messages and the replies that ended each turn, oldest first."""
+    with transcript.open("rb") as file:
+        start = max(0, file.seek(0, os.SEEK_END) - TAIL)
+        file.seek(start)
+        lines = file.read().split(b"\n")[1 if start else 0 :]  # the first one may be cut in half
+    said: list[str] = []
+    reply = ""
+    for line in lines:
+        if b'"message"' not in line or b'"tool_result"' in line:
+            continue
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        kind = entry.get("type")
+        if kind not in ("user", "assistant") or entry.get("isMeta") or entry.get("isSidechain"):
+            continue
+        content = (entry.get("message") or {}).get("content") or []
+        blocks = [{"type": "text", "text": content}] if isinstance(content, str) else content
+        text = "\n".join(
+            block.get("text", "")
+            for block in blocks
+            if isinstance(block, dict) and block.get("type") == "text"
+        ).strip()
+        if not text:
+            continue
+        if kind == "assistant":
+            reply = text
+        elif not (AUTOMATIC.match(text) or text.startswith(("/", "[Request"))):
+            said += [part for part in (reply, text[:LONG]) if part]
+            reply = ""
+    said += [reply] if reply else []
+    if said and said[-1] == prompt.strip():
+        said.pop()
+    return said[-RECENT:]
+
+
+def by_subject(prompt: str, notes: list[Note], said: list[str]) -> list[Note]:
+    """The note on what the chat keeps coming back to, if the new message fits that too."""
+
+    def terms(text: str) -> list[str]:
+        found = dict.fromkeys(words(plain(text)))
+        return [word for word in found if word not in STOPPED and not word.isdecimal()]
+
+    count = Counter(word for text in said for word in terms(text))
+    holding = {word: sum(word in note.count for note in notes) for word in count}
+    repeated = [w for w in count if count[w] >= REPEATED and 0 < holding[w] <= 0.4 * len(notes)]
+    repeated.sort(key=lambda word: (-count[word], holding[word]))
+    if len(repeated) < LEAST:
+        return []
+    mine = terms(prompt)[:40]
+    # The words of the message count too, so one that leads elsewhere gets nothing.
+    found = by_fit(" ".join([*repeated[:SUBJECT], *mine]), notes)[:1]
+    new = [word for word in mine if word not in count and found and word not in found[0].count]
+    return [] if len(mine) > LEAST and len(new) > len(mine) / 2 else found
+
+
 def suggest(
-    prompt: str, root: Path, shown: frozenset[str] = frozenset(), asked: bool = False
+    prompt: str,
+    root: Path,
+    shown: frozenset[str] = frozenset(),
+    asked: bool = False,
+    transcript: Path | None = None,
 ) -> str:
     """At most two summaries, each with the place to read more, or nothing.
 
     `shown`: notes this session was given before. `asked`: someone is looking something up.
+    `transcript`: the chat so far, for a message that matches nothing by itself.
     """
     if not root.is_dir() or prompt.lstrip().startswith("/") or AUTOMATIC.match(prompt.lstrip()):
         return ""
@@ -330,6 +399,8 @@ def suggest(
     if not top:
         ranked = rank(prompt, notes, asked) or (by_text(prompt, notes) if asked else [])
         top = [note for score, note in ranked[:2] if score >= CLOSE * ranked[0][0]]
+    if not top and transcript and transcript.is_file():
+        top = by_subject(prompt, notes, recent(transcript, prompt))
     parts = []
     for note in top:
         if note.path not in shown and (text := summary(note)):
@@ -395,12 +466,18 @@ def teach(prompt: str, root: Path, shown: frozenset[str]) -> tuple[str, list[str
     return "\n".join(parts), new
 
 
-def once(prompt: str, session: str, root: Path, lessons: bool = False) -> str:
+def once(
+    prompt: str,
+    session: str,
+    root: Path,
+    lessons: bool = False,
+    transcript: Path | None = None,
+) -> str:
     """As suggest(), but a session hears of each note and each lesson one time only."""
     name = re.sub(r"\W", "", session)[:64]
     memo = Path(tempfile.gettempdir()) / f"jerry-brain-{name}.txt"
     shown = memo.read_text(encoding="utf-8").split("\n") if name and memo.exists() else []
-    text = suggest(prompt, root, frozenset(shown))
+    text = suggest(prompt, root, frozenset(shown), transcript=transcript)
     new = re.findall(r"^\[(02-Research/[^\]]+)\]", text, flags=re.M)
     if lessons:
         lesson, keys = teach(prompt, root, frozenset(shown))
@@ -415,8 +492,10 @@ def answer(message: dict, root: Path) -> str:
     """What a hook prints for a message, or for a web search about to run."""
     event = message.get("hook_event_name", "UserPromptSubmit")
     prompt = message["prompt"] if "prompt" in message else message["tool_input"]["query"]
-    # A web search is Claude's own wording, so only a message brings lessons.
-    text = once(prompt, message.get("session_id", ""), root, lessons="prompt" in message)
+    # A web search is Claude's own wording and names its subject: no lessons, no look at the chat.
+    mine = "prompt" in message
+    chat = Path(message["transcript_path"]) if mine and message.get("transcript_path") else None
+    text = once(prompt, message.get("session_id", ""), root, lessons=mine, transcript=chat)
     if not text:
         return ""
     return json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}})

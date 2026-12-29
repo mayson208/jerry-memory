@@ -1,6 +1,6 @@
 # Roadmap: JERRY's memory upgrade and first skills
 
-Started 2026-12-27, at Mason's request. Why: `docs/TOKEN-REPORT.md` and `04-Ideas/Skills-From-Research.md`.
+Started 2026-12-27, at Mason's request. Why: `docs/TOKEN-REPORT.md`.
 Progress is ticked here. Real numbers go in the "Result" lines, including the bad ones.
 
 **Goal:** when a message needs something JERRY already knows, the answer arrives with it, in a few lines. When it

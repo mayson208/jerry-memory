@@ -11,11 +11,11 @@
 | [[#Agent skills & Claude Code]] | 4 | Skills to install, what streamers use, how this lookup works |
 | [[#Movement shooter: engine, moves & maps]] | 6 | Which engine, moves with numbers, how to code and test them, map design, props and lights |
 | [[#Roblox]] | 4 | Limits, SAO MMO stats and classes, weapon and armor 3D models, multi-floor maps |
-| [[#Blender: models, animation & light]] | 8 | Modeling, animation, checks, lighting, memory |
+| [[#Blender: models, animation & light]] | 7 | Animation, checks, lighting, memory |
 | [[#Vehicles: general]] | 5 | Car workflow, tires, styles, paint, engine sounds |
 | [[#Vehicles: one car each]] | 13 | Sizes, lamps, sound and details per car |
 | [[#ASCII & drawing in code]] | 8 | Letter art, edges, glow, motion, people |
-| [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
+| [[#Retrieval, memory & tokens]] | 1 | Search, false answers, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
 | [[#Windows & desktop apps]] | 2 | Changing how Windows looks, web pages as apps |
 | [[#YouTube Shorts]] | 1 | What does well, upload rules, pay |
@@ -42,7 +42,6 @@
 - [[Roblox-MMO-Map-Creation-and-Streaming]] — build multi-floor Roblox MMO maps and boss rooms: multi-Place Universe split, Smooth Terrain vs modular MeshParts, CollisionFidelity, CanQuery camera traps, and StreamingMode rules
 
 ## Blender: models, animation & light
-- [[Blender-Model-Design-Fundamentals]] — quad topology, modifier stack order, Object vs UV coordinates, EEVEE Next vs Cycles
 - [[Blender-Animation-Fundamentals-and-Prompting]] — rig and armature basics, keyframes, walk cycle and idle loops, squash and stretch, NLA and glTF export
 - [[Blender-Model-QA-and-Polish-Prompting]] — words for model defects (z-fighting, shading seams, flipped normals) and prompts for a polish pass
 - [[Blender-Version-Traps-and-Unity-Export]] — Python errors after the change to Blender 4 and 5 (sockets, fcurves, compositor, glare), glow code that works, painted look, baking, and FBX export from Blender to Unity
@@ -85,7 +84,6 @@
 
 ## Retrieval, memory & tokens
 - [[Hybrid-Search-BM25-vs-RRF]] — keyword search against embeddings and hybrid search, measured on this vault; reranking, false answers and saying "I don't know", saving tokens
-- [[Claude-Prompt-Caching-and-Context-Layering]] — prompt caching with the Claude API: prefix order, cost math, cache-busting bugs
 
 ## Professional AI prompts
 - [[High-Specificity-Prompting-Keywords]] — write a better professional prompt: exact words for code, tests, debugging and honesty, how known developers work with AI, and the form of a master prompt

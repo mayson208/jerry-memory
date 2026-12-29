@@ -19,7 +19,7 @@ The brain is cheap to carry and cheap to search. It loses its savings at the las
 | All research notes | 122,000 |
 | **Context re-sent with every request, any project** | **median 160,000**, 10% above 300,000 |
 
-Cached context is billed at 0.10x (`02-Research/Claude-Prompt-Caching-and-Context-Layering.md`). So one extra
+Cached context is billed at 0.10x (Anthropic's prompt caching docs). So one extra
 request at the median costs about 16,000 full-price tokens, more than ten typical notes. Request count
 matters more than note length.
 
