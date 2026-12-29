@@ -97,4 +97,4 @@
 - [[YouTube-Shorts-What-Works-and-Upload-Rules]] — which YouTube Shorts do best at the end of 2026, by subject and length; whether automatic uploads are allowed, what gets a channel closed, what Shorts pay, API traps
 
 ## Ideas researched
-- [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
+- [[Next-Project-Options]] — what to build next: five GitHub portfolio ideas (cheat detector first), a racing game with learning drivers, and more
