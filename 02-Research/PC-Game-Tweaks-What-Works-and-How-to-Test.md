@@ -25,6 +25,7 @@ Many popular Windows game tweaks do nothing: Microsoft's own docs rule out Syste
 - Memory Integrity off gained about 2% on Zen 4 in published tests (search summary), and some anti-cheats may ask for it. Leave it on.
 
 - PresentMon records nothing on a virtual machine unless `--no_track_gpu --no_track_input --no_track_display` are given.
+- Windows deletes `EnablePrefetcher` by itself 0.1 to 40 seconds after the SysMain service starts, so that tweak does not last (measured on GitHub's Windows machines, 2026-12-29, not on Mason's PC).
 - Several `reg export` commands at the same time gave files with each other's keys. Run them one by one (seen on GitHub, cause not confirmed).
 
 ## Sources
