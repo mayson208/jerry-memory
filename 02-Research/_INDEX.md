@@ -18,6 +18,7 @@
 | [[#Retrieval, memory & tokens]] | 2 | Search, false answers, caching, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
 | [[#Windows & desktop apps]] | 2 | Changing how Windows looks, web pages as apps |
+| [[#YouTube Shorts]] | 1 | What does well, upload rules, pay |
 | [[#Ideas researched]] | 1 | What to build next |
 
 ## Agent skills & Claude Code
@@ -92,6 +93,9 @@
 ## Windows & desktop apps
 - [[Desktop-Window-for-a-Web-App]] — show a web page as a Windows desktop app: pywebview and WebView2 vs PyQt WebEngine vs Edge, measured
 - [[Windows-11-Bubble-and-Mac-Style-UI]] — make the Windows 11 taskbar a floating bubble or Mac-style dock: Windhawk, MyDockFinder, Seelen UI, anti-cheat risk, update breakage, 23H2 end of support
+
+## YouTube Shorts
+- [[YouTube-Shorts-What-Works-and-Upload-Rules]] — which YouTube Shorts do best at the end of 2026, by subject and length; whether automatic uploads are allowed, what gets a channel closed, what Shorts pay, API traps
 
 ## Ideas researched
 - [[Next-Project-Options]] — what to build after JERRY's room: racing game with learning drivers, plus five alternatives
