@@ -61,9 +61,25 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - Short messages (2026-12-29): when a message matches nothing, `by_subject` in `suggest.py` uses words found in 3 of the last 6 messages and replies.
   Replayed on 515 past messages: 77 got a note before, 11 more now. About 20 ms on the largest chats. Matching on one reply, or lessons this way, was about half wrong.
 - Mason's seven doubtful notes deleted (2026-12-29); nine golden questions replaced, so older golden results do not compare one to one.
+- Repeat corrections (2026-12-29): `lesson.py approve` keeps the day Mason said each correction, and the chat, in the private
+  `~/.claude/jerry-brain/corrections.jsonl`. The report counts new ones, repeats, and repeats although that chat already had the lesson.
+
+## Stage 1: JERRY reliably helps in daily use (built 2026-12-29, not proven)
+Two weeks of normal use decide. Check around **2027-01-12**: `.venv/Scripts/python scripts/brain_report.py --days 14`.
+
+| Starting point, 2026-12-27 to 2026-12-29 | |
+|---|---:|
+| Messages that got a note | 5 of 78 (6%) |
+| Notes handed over that show a sign of use | 4 of 10 |
+| Corrections approved: new, repeats | 5, 2 |
+| Repeats although that chat already had the lesson | 0 |
+
+- Read it with care: nearly all of this is from before lessons and short-message matching went live (both 2026-12-29), so no chat of real work
+  had been handed a lesson yet. The seven dates were filled in afterwards from Mason's messages. It is three days against fourteen: compare shares, not counts.
+- A correction that no chat saved, or that Mason did not approve, is not counted. A low number of repeats can also mean they were not saved.
 
 ## Unverified / gaps
-- Whether lessons stop repeat corrections: not tested. Watch the "Times" column and the report.
+- Whether lessons stop repeat corrections: not tested; the stage 1 check decides.
 - Short messages: 9 of the 10 hits on held-out chats were on the right subject, judged by JERRY, not by Mason. Not measured: whether they help.
 - Whether the brain saves money: one run per side on five tasks showed equal cost. More runs would be needed.
 - The skills have not been used on real work yet; the car trailer and Tokyo map chats were asked to report.
@@ -76,6 +92,7 @@ Notes: `05-Preferences/Vault-Rules.md`, checked by `scripts/check_vault.py` (pre
 - none
 
 ## Next task (exact)
+0. Around 2027-01-12: the stage 1 check above. Until then no new brain features.
 1. After the red bar in the movement shooter: keep or remove `lived-in-game-maps`
    (`python scripts/skill_maker.py remove lived-in-game-maps`).
 2. Engine backlog, smallest first: "N more results left out" note when the budget drops whole

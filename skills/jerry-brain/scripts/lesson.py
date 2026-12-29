@@ -6,8 +6,9 @@ Usage: lesson.py add SUBJECT WRONG WANTS "phrase · phrase"   a new lesson
        lesson.py approve 1 3        put these in the table (or: approve all)
        lesson.py drop 2             throw these away (or: drop all)
 
-Waiting: ~/.claude/jerry-brain/lessons.jsonl, private. Approved: 05-Preferences/Corrections.md,
-which is public. Only `approve` writes there.
+Waiting: ~/.claude/jerry-brain/lessons.jsonl, private. Beside it, corrections.jsonl keeps the date
+and chat of every approved one, for scripts/brain_report.py.
+Approved: 05-Preferences/Corrections.md, which is public. Only `approve` writes there.
 """
 
 import json
@@ -15,12 +16,13 @@ import os
 import re
 import runpy
 import sys
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 WAITING = Path.home() / ".claude" / "jerry-brain" / "lessons.jsonl"
 VAULT = Path.home() / "Desktop" / "JERRY-MEMORY"
 BRAIN = runpy.run_path(str(Path(__file__).with_name("suggest.py")))
+HISTORY = "corrections.jsonl"  # beside the waiting file
 LONGEST = 160  # characters of a cell: a lesson is a sentence
 PRIVATE = re.compile(
     r"\b(?:sk[-_][\w-]{16,}|gh[pousr]_\w{20,}|github_pat_\w{20,}|AIza[\w-]{30,})"
@@ -104,15 +106,27 @@ def approve(rows: list[dict], table: Path) -> None:
     table.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def history(row: dict) -> dict:
+    """What to keep of an approved lesson: when Mason said it and in which chat, not at approval."""
+    kept = {key: row[key] for key in ("when", "at", "session") if key in row}
+    if "again" in row:
+        return {**kept, "kind": "again", "lesson": row["again"]}
+    return {**kept, "kind": "new", "lesson": f"{row['cells'][0]}: {row['cells'][1]}"}
+
+
 def main(args: list[str], waiting: Path = WAITING, root: Path = VAULT) -> int:
     action, *rest = args or ["help"]
-    today = date.today().isoformat()
+    said = {
+        "when": date.today().isoformat(),
+        "at": datetime.now(UTC).isoformat(),
+        "session": os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
+    }
     if action == "add":
         cells = [re.sub(r"\s+", " ", cell.replace("|", "/")).strip() for cell in rest]
         if found := problems(cells):
             print("Not saved: " + "; ".join(found))
             return 1
-        append(waiting, {"when": today, "cells": cells})
+        append(waiting, {**said, "cells": cells})
         same = [one for one in BRAIN["read_lessons"](root) if one.subject == cells[0]]
         print(f"Saved. {len(read(waiting))} waiting for Mason's yes. Tell Mason in one line.")
         if same:
@@ -124,7 +138,7 @@ def main(args: list[str], waiting: Path = WAITING, root: Path = VAULT) -> int:
             print(f"{len(found)} lessons hold those words. Give words that fit exactly one:")
             print("\n".join(f"- {one.subject}: {one.wrong}" for one in found))
             return 1
-        append(waiting, {"when": today, "again": f"{found[0].subject}: {found[0].wrong}"})
+        append(waiting, {**said, "again": f"{found[0].subject}: {found[0].wrong}"})
         print(f"Saved: '{found[0].wrong}' came up again. It counts after Mason's yes.")
     elif action == "list":
         rows = read(waiting)
@@ -134,6 +148,8 @@ def main(args: list[str], waiting: Path = WAITING, root: Path = VAULT) -> int:
         chosen = picked(rest, rows)
         if action == "approve":
             approve([rows[n] for n in chosen], root / "05-Preferences" / "Corrections.md")
+            for n in chosen:
+                append(waiting.with_name(HISTORY), history(rows[n]))
         write(waiting, [row for n, row in enumerate(rows) if n not in chosen])
         print(f"{len(chosen)} {'approved' if action == 'approve' else 'dropped'}.")
         if action == "approve":

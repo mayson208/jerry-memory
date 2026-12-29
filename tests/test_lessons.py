@@ -109,6 +109,27 @@ def test_a_repeated_lesson_counts_up_after_approval(vault):
     assert "| Paint is hazy | Deep and glossy | 2 |" in table(vault)
 
 
+def test_the_history_keeps_the_day_mason_said_it_and_no_dropped_ones(vault, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "chat-1")
+    run(vault, "add", "Guns", "Scope too big", "A small sight", "gun scope")
+    run(vault, "add", "Maps", "Too dark", "Readable at night", "night map")
+    run(vault, "again", "lamps flat")
+    waiting = vault / "waiting.jsonl"
+    rows = [json.loads(line) for line in waiting.read_text("utf-8").splitlines()]
+    waiting.write_text(
+        "".join(json.dumps({**row, "when": "2026-12-01"}) + "\n" for row in rows), "utf-8"
+    )
+    assert not (vault / "corrections.jsonl").exists()
+    run(vault, "drop", "2")
+    run(vault, "approve", "all")
+    kept = [json.loads(x) for x in (vault / "corrections.jsonl").read_text("utf-8").splitlines()]
+    assert [(row["when"], row["session"], row["kind"], row["lesson"]) for row in kept] == [
+        ("2026-12-01", "chat-1", "new", "Guns: Scope too big"),
+        ("2026-12-01", "chat-1", "again", "Cars: Lamps look flat"),
+    ]
+    assert all(row["at"] for row in kept)
+
+
 @pytest.mark.parametrize(
     "cells",
     [

@@ -8,6 +8,8 @@ note names, web searches and counts, not messages. --all: every line instead of 
 
 "Used" is a sign, not proof: later in that chat the note was opened or named, or at least two exact
 details of the summary (a number with a unit, a code word) turned up that nobody had said before.
+Corrections count when a chat saved them (`lesson.py`) and Mason approved them, by the day Mason
+said it. One that no chat saved is not counted.
 Left out: test chats, chats that work on the vault itself, and copies of a chat.
 """
 
@@ -35,6 +37,7 @@ READS = ("Read", "Bash", "PowerShell", "Grep")
 WRITES = ("Write", "Edit")
 DETAIL = re.compile(r"`([^`\n]{3,40})`|\b(\d+\.\d+|\d{3,}|[A-Za-z]+\d[\w.]*|\d+[a-z]{1,4})\b")
 FROM = "2026-12-27T08"  # the brain hands over summaries since then, so earlier counts differ
+LESSONS_LIVE = "2026-12-29"  # before that day no chat was handed a lesson
 TEST = "scratchpad"  # in the folder name of a test chat
 UPKEEP = 10  # a chat that names this many notes is working on the vault, not using it
 PROOF = 2  # exact details of a summary that must turn up
@@ -61,6 +64,8 @@ def read_chat(entries: Iterable[dict], automatic: re.Pattern[str]) -> dict:
         "helped": 0,
         "handed": {},
         "lessons": [],
+        "told": {},  # each lesson, with the time of the message it came with
+        "said": [],  # the times of Mason's messages
         "found_alone": [],
         "named": 0,
         "web": [],
@@ -90,7 +95,9 @@ def read_chat(entries: Iterable[dict], automatic: re.Pattern[str]) -> dict:
                     chat["handed"][note] = ""
                     facts[note] = {word for word in details(body) if word not in said}
                     seen[note] = set()
-            chat["lessons"] += [f"{subject}: {wrong}" for subject, wrong in LESSON.findall(text)]
+            for lesson in (f"{subject}: {wrong}" for subject, wrong in LESSON.findall(text)):
+                chat["lessons"].append(lesson)
+                chat["told"].setdefault(lesson, chat["said"][-1] if chat["said"] else "")
             continue
         if kind not in ("user", "assistant") or entry.get("isMeta"):
             continue
@@ -111,6 +118,7 @@ def read_chat(entries: Iterable[dict], automatic: re.Pattern[str]) -> dict:
                 text = str(block.get("text") or "")
                 if text.strip() and not automatic.match(text.lstrip()):
                     chat["messages"] += 1
+                    chat["said"].append(entry.get("timestamp", ""))
                 said += text.lower()
                 continue
             name = block.get("name", "")
@@ -156,7 +164,8 @@ def collect(log: Path, chats: Path, automatic: re.Pattern[str]) -> list[dict]:
         rows = {row["chat"]: row for row in map(json.loads, log.read_text("utf-8").splitlines())}
     for path in chats.glob("*/*.jsonl"):
         size = path.stat().st_size
-        if rows.get(path.stem, {}).get("size") != size:
+        known = rows.get(path.stem, {})
+        if known.get("size") != size or "said" not in known:
             about = {"chat": path.stem, "size": size, "folder": path.parent.name}
             rows[path.stem] = {**about, **read_chat(entries(path), automatic)}
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -175,6 +184,39 @@ def real_work(rows: list[dict]) -> list[dict]:
         if row["messages"] and TEST not in row["folder"] and row["named"] < UPKEEP:
             longest[row["start"]] = row
     return list(longest.values())
+
+
+def failed(repeat: dict, chats: dict[str, dict]) -> bool | None:
+    """Whether the chat had the lesson before the message that repeated it. None: cannot be told.
+
+    A lesson that only arrived together with that message had no chance to help, so it did not fail.
+    """
+    if repeat["when"] < LESSONS_LIVE:
+        return False
+    chat = chats.get(repeat.get("session", ""), {})
+    before = [when for when in chat.get("said", []) if when <= repeat.get("at", "")]
+    if not before:
+        return None
+    told = chat["told"].get(repeat["lesson"])
+    return told is not None and told < before[-1]
+
+
+def corrections(history: list[dict], chats: dict[str, dict]) -> list[str]:
+    """`history`: the approved corrections of the period. `chats`: every chat, by id."""
+    repeats = [row for row in history if row["kind"] == "again"]
+    verdicts = [failed(row, chats) for row in repeats]
+    out = [
+        f"Corrections from Mason: {len(history) - len(repeats)} new, {len(repeats)} repeats",
+        f"Repeats although that chat already had the lesson: {verdicts.count(True)}"
+        + (f" ({verdicts.count(None)} more cannot be told)" if None in verdicts else ""),
+    ]
+    if late := sum(bool(row.get("backfilled")) for row in history):
+        out.append(f"  ({late} of these dates were filled in afterwards)")
+    marks = {True: " (had the lesson)", None: " (cannot be told)", False: ""}
+    return out + [
+        f"  {row['when']} {row['lesson']}{marks[verdict]}"
+        for row, verdict in zip(repeats, verdicts, strict=True)
+    ]
 
 
 def share(part: int, whole: int) -> str:
@@ -231,15 +273,23 @@ def main() -> int:
     parser.add_argument("--all", action="store_true")
     options = parser.parse_args()
     brain = runpy.run_path(str(VAULT / "skills/jerry-brain/scripts/suggest.py"))
-    rows = collect(PRIVATE / "usage.jsonl", CHATS, brain["AUTOMATIC"])
+    every = collect(PRIVATE / "usage.jsonl", CHATS, brain["AUTOMATIC"])
     since = (datetime.now(UTC) - timedelta(days=options.days)).isoformat()
-    rows = [row for row in real_work(rows) if row["when"] >= since]
+    rows = [row for row in real_work(every) if row["when"] >= since]
     notes = [p.stem for p in (VAULT / "02-Research").glob("*.md") if p.stem != "_INDEX"]
     lessons = PRIVATE / "lessons.jsonl"
     waiting = len(lessons.read_text("utf-8").splitlines()) if lessons.exists() else 0
     print(
         f"The last {options.days} days, {len(rows)} chats of real work (counted from {FROM[:10]})\n"
     )
+    kept = PRIVATE / "corrections.jsonl"
+    history = (
+        [json.loads(line) for line in kept.read_text("utf-8").splitlines()]
+        if (kept.exists())
+        else []
+    )
+    history = [row for row in history if row["when"] >= since[:10]]
+    print("\n".join(corrections(history, {row["chat"]: row for row in every})) + "\n")
     print(report(rows, notes, waiting, None if options.all else 10))
     return 0
 

@@ -89,3 +89,27 @@ def test_the_log_keeps_deleted_chats_and_holds_no_messages(tmp_path):
     text = brain.report(rows, ["Car-Paint", "Car-Wax"], 2, 10)
     assert "0/1 Car-Paint" in text
     assert "Never came up\n  Car-Wax" in text
+
+
+def test_a_lesson_failed_only_if_the_chat_had_it_before_the_message_that_repeats_it():
+    lesson = "Mason corrected this before.\n- [Cars] Deep (was: Lamps look flat)"
+
+    def at(minute, text):
+        stamp = f"2026-12-30T10:{minute}:00.000Z"
+        return {"type": "user", "timestamp": stamp, "message": {"content": text}}
+
+    chat = brain.read_chat([at(10, "headlights"), handed(lesson), at(20, "still flat")], NEVER)
+    row = {"when": "2026-12-30", "kind": "again", "lesson": "Cars: Lamps look flat"}
+    first = {**row, "session": "c", "at": "2026-12-30T10:11:00.000000+00:00"}
+    later = {**first, "at": "2026-12-30T10:21:00.000000+00:00"}
+    chats = {"c": chat}
+    assert brain.failed(first, chats) is False  # it came with the correction itself
+    assert brain.failed(later, chats) is True
+    assert brain.failed({**later, "lesson": "Cars: Paint"}, chats) is False
+    assert brain.failed({**later, "session": "gone"}, chats) is None
+    assert brain.failed({**row, "when": "2026-12-28"}, chats) is False
+    new = {"when": "2026-12-28", "kind": "new", "lesson": "Guns: x", "backfilled": True}
+    text = "\n".join(brain.corrections([new, later, {**later, "session": "gone"}], chats))
+    assert "1 new, 2 repeats" in text
+    assert "already had the lesson: 1 (1 more cannot be told)" in text
+    assert "1 of these dates were filled in" in text
