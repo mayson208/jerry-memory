@@ -57,6 +57,7 @@
 
 ## 5. Keep it true
 - After changing notes that others look up, run `.venv/Scripts/python scripts/score_brain.py --test`. A shorter note that is no longer found is worse.
+- Once a month, run `python scripts/brain_report.py`: it shows which notes help, which never do, and what was not found.
 - When something changes, fix the old line. Do not add a second one that disagrees.
 - A project's status is written in `01-Projects/_INDEX.md` only. The details are in that repo's `docs/STATE.md`.
 - When Mason decides something, remove it from "Waiting for a decision" in `00-HOME.md`.
@@ -76,7 +77,8 @@
 
 ## 9. When a topic becomes a skill
 A note stores what we know. A skill says what to do with it. Skills are few and short, because every description loads in every chat.
-- When Mason says a result is wrong, add it to [[05-Preferences/Corrections|Corrections]] or raise its count.
+- When Mason says a result is wrong, save the lesson with `lesson.py` (`jerry-brain` skill). It enters [[05-Preferences/Corrections|Corrections]] after
+  Mason's yes, and is then handed to every chat it fits.
 - A topic becomes a skill when **two or more** are true: it was used in two tasks or projects; Mason corrected the same thing twice; getting
   it wrong costs a long render or a rebuild; a script or a short list can check it.
 - First look for a skill that exists and fits. Adding five lines to it beats a new one.

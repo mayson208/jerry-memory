@@ -4,7 +4,7 @@
 
 **Vault:** `C:\Users\Rachel\Desktop\JERRY-MEMORY`
 **GitHub:** https://github.com/mayson208/jerry-memory (public: no keys, no private details)
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
 
 ---
 
@@ -26,6 +26,7 @@ Or ask any agent: "check JERRY's brain for ...".
 
 | What | Where |
 |---|---|
+| Seven lessons JERRY learned: approve or drop? | ask any chat for "the waiting lessons" |
 | Install four game skills and build our own `yoink` for 3D | [[Game-and-3D-Agent-Skills]] |
 | Delete seven doubtful notes? JERRY recommends all seven: Blender fundamentals, prompt caching, CT Civic Dashboard, Discord bot, voice clone, skills from research, `car-sheets/` | [[2026-12-27]] |
 | Bubble-style Windows taskbar: mock up first? | [[Windows-11-Bubble-and-Mac-Style-UI]] |

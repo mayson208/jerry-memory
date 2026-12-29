@@ -6,6 +6,7 @@
 
 | Date | Summary |
 |------|---------|
+| [[2026-12-29\|2026-12-29]] | JERRY learns from corrections, and a report on which notes help |
 | [[2026-12-28\|2026-12-28]] | Three Blender jobs at a time instead of one |
 | [[2026-12-27\|2026-12-27]] | Memory upgrade and three skills, notes cleaned out, car trailer project started, car skill packed for a friend, Game Ready Toolkit packaged |
 | [[2026-12-26\|2026-12-26]] | xQc's skills, game and 3D skills, movement shooter started, Obsidian theme and graph lines, vault rules |

@@ -1,4 +1,5 @@
-"""Hands a research note's summary to Claude when a message needs it. No network, no prompt log.
+"""Hands a research note's summary, and what Mason corrected before, to Claude when a message needs
+it. No network, no prompt log.
 
 Run by Claude Code with a message (UserPromptSubmit) or a web search (PreToolUse) on standard input,
 or by the skill with search words as arguments. Says nothing when unsure.
@@ -58,6 +59,34 @@ SKIPPED = re.compile(
     re.I,
 )
 INTRO = "From JERRY's saved research. Skip it if it does not fit the task."
+
+# Lessons: rows of 05-Preferences/Corrections.md that Mason approved.
+LESSONS = 4  # at most this many with one message; the next message brings the rest
+LESSON_INTRO = "Mason corrected this before. Get it right the first time, where it applies:"
+LONG = 3000  # a message this long is a brief or a paste, not a remark on a result
+WRONG = re.compile(
+    r"\b(?:look|feel|sound|seem)(?:s|ing)? (?:\w+ ){0,2}(?:off|wrong|weird|bad|plain|flat|fake"
+    r"|stiff|messed|blurry|empty|random|cheap|boring|ugly|lumpy|hazy)\b"
+    r"|\b(?:does|did|is|are|was)(?:n'?t| not) (?:\w+ ){0,2}(?:look|feel|sound|work|match|fit|seem"
+    r"|right|accurate|connect\w*|what i)\b"
+    r"|\bnot (?:\w+ )?(?:accurate|right|what i (?:asked|want\w*|meant)|supposed to)\b"
+    r"|\bno,? no\b|\bwrong idea\b|\bnot up to par\b"
+    r"|\bno ?where near\b|\bmessed up\b|\bi (?:already |just )?(?:told you|asked (?:you )?for)\b"
+    r"|\byou (?:forgot|missed|ignored|didn'?t|did not|still)\b"
+    r"|\bstill (?:not|isn'?t|doesn'?t|wrong|broken|looks?)\b"
+    r"|\btoo (?:often|big|small|short|long|fast|slow|generous|bright|dark|loud|easy|hard|low|high"
+    r"|close|far|wide|thin|thick|\w+ive)\b"
+    r"|\bi (?:really )?(?:don'?t|do not|didn'?t) (?:really )?like\b"
+    r"|\bshould(?:n'?t| not) (?:be|have|look|go|do)\b|\bmore (?:accurate|realistic)\b"
+    r"|\bneeds? to be (?:more|less|way|a (?:lot|little|bit)|smaller|bigger)\b"
+    r"|\b(?:stop|quit) (?:doing|making|using|adding|putting)\b",
+    re.I,
+)
+LEARN = (
+    "Mason may be correcting a result here. If so, fix it first. Then, if the lesson would help "
+    "next time too, save it as the jerry-brain skill says under 'Mason corrects something'. The "
+    "same goes for later corrections in this chat. If it is not a correction, ignore this."
+)
 
 
 class Section(NamedTuple):
@@ -310,14 +339,74 @@ def suggest(
     return "\n".join([INTRO, *parts]) if parts else ""
 
 
-def once(prompt: str, session: str, root: Path) -> str:
-    """As suggest(), but a session hears of each note one time only."""
+class Lesson(NamedTuple):
+    subject: str
+    wrong: str
+    wants: str
+    times: int
+    asked: list[list[str]]  # the phrases in a message that bring it up
+
+
+def read_lessons(root: Path) -> list[Lesson]:
+    path = root / "05-Preferences" / "Corrections.md"
+    text = path.read_text(encoding="utf-8-sig", errors="ignore") if path.exists() else ""
+    found = []
+    for line in text.split("\n"):
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 6 and cells[3].isdecimal():
+            phrases = [phrase for phrase in map(spoken, cells[5].split("\u00b7")) if phrase]
+            found.append(Lesson(cells[0], cells[1], cells[2], int(cells[3]), phrases))
+    return found
+
+
+def by_lesson(prompt: str, lessons: list[Lesson]) -> list[Lesson]:
+    """The lessons whose phrases are in the message, best match first, then the most repeated."""
+    message = spoken(plain(prompt))
+    places: dict[str, list[int]] = {}
+    for at, word in enumerate(message):
+        places.setdefault(word, []).append(at)
+    found = []
+    for lesson in lessons:
+        hits = sum(said_in(phrase, message, places) for phrase in lesson.asked)
+        if hits:
+            found.append((-hits, -lesson.times, lesson))
+    return [lesson for *_, lesson in sorted(found, key=lambda row: row[:2])]
+
+
+def corrects(prompt: str) -> bool:
+    """Whether a message sounds like Mason saying a result is wrong. Claude makes the real call."""
+    text = plain(prompt).replace("\u2019", "'")
+    return len(prompt) <= LONG and bool(WRONG.search(re.sub(r"\s+", " ", text)))
+
+
+def teach(prompt: str, root: Path, shown: frozenset[str]) -> tuple[str, list[str]]:
+    """The lessons for a message, and the request to save a new one. Also what to remember."""
+    if not root.is_dir() or prompt.lstrip().startswith("/") or AUTOMATIC.match(prompt.lstrip()):
+        return "", []
+    found = {
+        f"lesson:{one.subject}: {one.wrong}": one for one in by_lesson(prompt, read_lessons(root))
+    }
+    new = [key for key in found if key not in shown][:LESSONS]
+    parts = [LESSON_INTRO] if new else []
+    parts += [f"- [{found[k].subject}] {found[k].wants} (was: {found[k].wrong})" for k in new]
+    if "learn" not in shown and corrects(prompt):
+        parts.append(LEARN)
+        new.append("learn")
+    return "\n".join(parts), new
+
+
+def once(prompt: str, session: str, root: Path, lessons: bool = False) -> str:
+    """As suggest(), but a session hears of each note and each lesson one time only."""
     name = re.sub(r"\W", "", session)[:64]
     memo = Path(tempfile.gettempdir()) / f"jerry-brain-{name}.txt"
     shown = memo.read_text(encoding="utf-8").split("\n") if name and memo.exists() else []
     text = suggest(prompt, root, frozenset(shown))
+    new = re.findall(r"^\[(02-Research/[^\]]+)\]", text, flags=re.M)
+    if lessons:
+        lesson, keys = teach(prompt, root, frozenset(shown))
+        text = "\n\n".join(part for part in (lesson, text) if part)
+        new += keys
     if text and name:
-        new = re.findall(r"^\[(02-Research/[^\]]+)\]", text, flags=re.M)
         memo.write_text("\n".join([*shown, *new]), encoding="utf-8")
     return text
 
@@ -326,7 +415,8 @@ def answer(message: dict, root: Path) -> str:
     """What a hook prints for a message, or for a web search about to run."""
     event = message.get("hook_event_name", "UserPromptSubmit")
     prompt = message["prompt"] if "prompt" in message else message["tool_input"]["query"]
-    text = once(prompt, message.get("session_id", ""), root)
+    # A web search is Claude's own wording, so only a message brings lessons.
+    text = once(prompt, message.get("session_id", ""), root, lessons="prompt" in message)
     if not text:
         return ""
     return json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}})
