@@ -19,7 +19,7 @@ def color(value):
         return [int(m[1][i : i + 2], 16) for i in (0, 2, 4)] + [1.0]
     if m := re.fullmatch(r"rgba?\(([^)]*)\)", value):
         parts = [float(x) for x in m[1].split(",")]
-        return parts if len(parts) == 4 else parts + [1.0]
+        return parts if len(parts) == 4 else [*parts, 1.0]
     return None
 
 
