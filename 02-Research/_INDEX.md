@@ -17,7 +17,7 @@
 | [[#ASCII & drawing in code]] | 8 | Letter art, edges, glow, motion, people |
 | [[#Retrieval, memory & tokens]] | 1 | Search, false answers, tokens |
 | [[#Professional AI prompts]] | 1 | Exact words and ways of working |
-| [[#Windows & desktop apps]] | 3 | Changing how Windows looks, web pages as apps, game tweaks |
+| [[#Windows & desktop apps]] | 4 | How Mason wants app screens, changing how Windows looks, web pages as apps, game tweaks |
 | [[#YouTube Shorts]] | 1 | What does well, upload rules, pay |
 | [[#Ideas researched]] | 1 | What to build next |
 
@@ -91,6 +91,7 @@
 
 ## Windows & desktop apps
 - [[Desktop-Window-for-a-Web-App]] — show a web page as a Windows desktop app: pywebview and WebView2 vs PyQt WebEngine vs Edge, measured
+- [[Mason-UI-Gold-Standard]] — how Mason wants app screens: dark dashboard, side menu, equal panels, rings, one wide chart; colors, sizes, fonts and what Mason said
 - [[Windows-11-Bubble-and-Mac-Style-UI]] — make the Windows 11 taskbar a floating bubble or Mac-style dock: Windhawk, MyDockFinder, Seelen UI, anti-cheat risk, update breakage, 23H2 end of support
 - [[PC-Game-Tweaks-What-Works-and-How-to-Test]] — which Windows tweaks for more FPS do nothing, how many runs a fair test needs, PresentMon, rival optimizers
 
