@@ -29,7 +29,7 @@ The picture is a stock image, so it is described here and not copied. Colors wer
 "Not exactly what I want to see, but it is the aesthetic": a tall black poster. A mountain of thousands of white points fills the upper half, a lower ridge
 below it, and two dotted charts at the foot. Around it columns of tiny numbers, thin rules, a few small boxes and two or three large numbers. No color at all.
 
-What turned it into a working screen in Game Ready Toolkit (Mason has not judged it yet):
+What turned it into a working screen in Game Ready Toolkit (Mason, 2027-01-02: "much better", "very happy with how they turned out"):
 - The mountain is data: one peak per processor thread, busiest in the middle, depth is the last minute. Live load is lively even on a resting PC.
 - 560 x 150 points, each shared over four pixels so that it moves without flicker. Steep sides need points *between* two columns, or a peak looks empty.
   More columns in the middle, and about one point in nine floats loose above the surface.
