@@ -91,7 +91,7 @@
 
 ## Windows & desktop apps
 - [[Desktop-Window-for-a-Web-App]] — show a web page as a Windows desktop app: pywebview and WebView2 vs PyQt WebEngine vs Edge, measured
-- [[Mason-UI-Gold-Standard]] — how Mason wants app screens: dark dashboard, side menu, equal panels, rings, one wide chart; colors, sizes, fonts and what Mason said
+- [[Mason-UI-Gold-Standard]] — how Mason wants app screens: strict grid, black and white, a live landscape of points; colors, sizes, fonts and what Mason said
 - [[Windows-11-Bubble-and-Mac-Style-UI]] — make the Windows 11 taskbar a floating bubble or Mac-style dock: Windhawk, MyDockFinder, Seelen UI, anti-cheat risk, update breakage, 23H2 end of support
 - [[PC-Game-Tweaks-What-Works-and-How-to-Test]] — which Windows tweaks for more FPS do nothing, how many runs a fair test needs, PresentMon, rival optimizers
 

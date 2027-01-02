@@ -1,6 +1,6 @@
 ---
 name: dashboard-ui
-description: Build or overhaul an app's screens to Mason's gold standard, a dark dashboard on a strict grid with a side menu, equal panels, rings and one wide chart. Use when Mason wants a UI, front end, dashboard, settings page or app window made, redesigned, cleaner or less messy, in any language. Not for game HUDs.
+description: Build or overhaul an app's screens to Mason's gold standard, a strict black and white grid around one living picture made of real data. Use when Mason wants a UI, front end, dashboard, settings page or app window made, redesigned, cleaner or less messy, in any language. Not for game HUDs.
 ---
 
 # Screens to Mason's gold standard
@@ -19,7 +19,16 @@ The skeleton comes first: a fixed frame, a grid, and one place for each kind of 
 9. **Take pictures** of every page, in both themes and three sizes, plus a problem message, an open question and an empty list, and look at each. *Done when* the checks below pass and you have looked, not only run them.
 10. **Show Mason** the running app and ask what feels off. Write the verdict in the note, in Mason's words.
 
+## Make it pull people in
+Mason on a correct but still dashboard: "needs to look more addicting", "immersed". So after the skeleton:
+- **One hero** made of the app's own live data, big, behind the readouts, and present on every page (small in the header). Ask what the app reads that never stands still.
+- **It answers the hand:** drag, point, and a visible reaction to every real change. Text may settle out of noise, in a quarter of a second at most.
+- **Say what it shows** in one plain line, and keep decoration out of the data.
+- **Pay for it honestly:** cap the frame rate, stop when not in front, stand still for people who switched animations off, and measure the processor time.
+- **Pull by being alive and useful,** never by streaks, fake urgency or made-up scores.
+
 ## Mistakes already made
+- **Correct but lifeless.** Navy panels and rings: "not bad", and Mason asked for an overhaul.
 - **Cards on a long scrolling page.** Pretty, but no structure: Mason answered with the gold standard. Pages fill the window, and only lists scroll.
 - **A message floating over the page.** It covered buttons. Messages have a fixed strip: good news leaves by itself, problems stay until closed.
 - **Recoloring in place of rebuilding.** A picture from Mason is about the layout first.
@@ -35,7 +44,7 @@ python "C:/Users/Rachel/Desktop/JERRY-MEMORY/skills/dashboard-ui/scripts/check_l
 ```
 
 It fails on text that is hard to read, colors outside the color block, and too many font sizes or corner sizes. Then:
-- A tool in the project takes the pictures and names every text that is cut off or leaves its panel. JavaFX example: `Look.java` and `look.ps1` in Game Ready Toolkit. Web: Playwright, comparing `scrollWidth` with `clientWidth`.
+- A tool in the project takes the pictures (with motion off, then a few more with it on) and names every text that is cut off or leaves its panel. JavaFX example: `Look.java` and `look.ps1` in Game Ready Toolkit. Web: Playwright, comparing `scrollWidth` with `clientWidth`.
 - Everything works with Tab, Enter and Escape, and the focus can be seen.
 - Every state has a word or an icon next to its color.
 - Chart colors pass the `dataviz` skill's check.
